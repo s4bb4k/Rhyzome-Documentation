@@ -1,23 +1,1643 @@
 \chapter{Gestión Ágil del Proyecto (SCRUM)}
 \label{cap:05_gestion_agil}
 
+La gestión de Rhyzome se fundamentó en una adaptación de Scrum al desarrollo individual y académico, mediante planificación iterativa, inspección de resultados y adaptación del trabajo \parencite{schwaber2020}. El proyecto evolucionó desde ClickUp hacia Jira, con Confluence como repositorio documental y GitHub como soporte del control de versiones y la integración continua.
+
+Este capítulo sintetiza la organización del backlog, la planificación, los indicadores de ejecución, las evidencias de seguimiento y las responsabilidades. El análisis cuantitativo comprende los cuatro sprints gestionados en Jira; los tres primeros se encuentran cerrados según los registros consolidados y el cuarto se presenta como escenario de cierre previsto, no como resultado verificado.
+
+\FloatBarrier
+
 \section{Backlog del producto}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:backlog_producto}
+
+\FloatBarrier
+
+\subsection{Organización del Product Backlog}
+\label{subsec:organizacion_product_backlog}
+
+El Product Backlog es una lista ordenada y evolutiva del trabajo necesario para el producto \parencite{schwaber2020}. En Rhyzome se organizó mediante épicas, historias de usuario y subtareas, como estrategia de gestión en Jira. La priorización respondió a las necesidades de evolución funcional, técnica y académica, sin aplicar un método formal de ponderación.
+
+La exportación analizada contiene 114 incidencias: nueve épicas, 45 historias y 60 subtareas (Tablas~\ref{tab:composicion_product_backlog} y \ref{tab:epicas_product_backlog}).
+
+\begin{table}[htbp]
+	\centering
+	\caption{Composición del Product Backlog registrado en Jira}
+	\label{tab:composicion_product_backlog}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{2.5cm}|
+			>{\centering\arraybackslash}p{3cm}|
+		}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Tipo de incidencia} &
+		\textbf{Cantidad} &
+		\textbf{Porcentaje} \\ \hline
+		Épicas &
+		9 & 7,89\% \\ \hline
+		Historias de usuario &
+		45 & 39,47\% \\ \hline
+		Subtareas &
+		60 & 52,63\% \\ \hline
+		\rowcolor{gray!10}
+		\textbf{Total} &
+		\textbf{114} &
+		\textbf{100\%} \\ \hline
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de la exportación de incidencias del proyecto Rhyzome en Jira. Los porcentajes individuales se presentan redondeados.
+	\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Distribución de historias de usuario por épica}
+	\label{tab:epicas_product_backlog}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\begin{tabularx}{\textwidth}{
+			|>{\centering\arraybackslash}p{1.5cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{2cm}|
+		}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{ID} &
+		\textbf{Épica} &
+		\textbf{Historias} \\ \hline
+		HU-45 &
+		Fundamentación y desarrollo inicial de Rhyzome &
+		16 \\ \hline
+		HU-61 &
+		Desarrollo inicial de Rhyzome &
+		3 \\ \hline
+		HU-65 &
+		Mejoras funcionales e integración del
+		componente inteligente &
+		4 \\ \hline
+		HU-70 &
+		Integración e inteligencia artificial &
+		7 \\ \hline
+		HU-1 &
+		Optimización y trazabilidad de la
+		gestión de Rhyzome &
+		6 \\ \hline
+		HU-15 &
+		Mejoramiento visual y fortalecimiento
+		de la calidad de Rhyzome &
+		5 \\ \hline
+		HU-33 &
+		Consolidación del generador Rhyzome &
+		2 \\ \hline
+		HU-34 &
+		Validación final del prototipo &
+		1 \\ \hline
+		HU-32 &
+		Consolidar la documentación académica &
+		1 \\ \hline
+		\rowcolor{gray!10}
+		\multicolumn{2}{|l|}{\textbf{Total}} &
+		\textbf{45} \\ \hline
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir
+		de las relaciones jerárquicas registradas
+		en Jira.
+	\end{minipage}
+\end{table}
+
+La cantidad de historias por épica refleja la organización del trabajo, no una medida directa de esfuerzo. Los registros históricos de ClickUp se conservaron como respaldo de la migración selectiva.
+
+\FloatBarrier
 
 \section{Historias de usuario, criterios de aceptación y DoD}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:historias_usuario_dod}
+
+\FloatBarrier
+
+\subsection{Estructura de las historias de usuario}
+\label{subsec:estructura_historias_usuario}
+
+Las historias se formularon mediante el formato \textit{Como [actor], quiero [necesidad], para [beneficio]}, complementado con criterios de aceptación, validación, DoD y subtareas. La Tabla~\ref{tab:estructura_historias_usuario} resume esta estructura.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Estructura de las historias de usuario en Rhyzome}
+	\label{tab:estructura_historias_usuario}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{4cm}|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Elemento} &
+		\textbf{Descripción} \\ \hline
+		Historia de usuario &
+		Formulación del requerimiento mediante la identificación
+		del actor, la necesidad y el beneficio esperado.
+		\\ \hline
+		Resumen &
+		Descripción general del propósito, alcance y resultados
+		esperados de la historia de usuario.
+		\\ \hline
+		Criterios de aceptación &
+		Condiciones específicas que deben satisfacerse para
+		considerar cumplido el requerimiento.
+		\\ \hline
+		Criterios de validación &
+		Actividades y mecanismos definidos para comprobar
+		el cumplimiento de los criterios de aceptación.
+		\\ \hline
+		Verificación del DoD &
+		Condiciones generales de calidad, implementación,
+		validación, documentación y trazabilidad aplicables
+		al cierre del trabajo.
+		\\ \hline
+		Subtareas &
+		Actividades específicas en las que se descompone
+		el trabajo necesario para ejecutar la historia
+		de usuario.
+		\\ \hline
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir del formato
+		utilizado para documentar las historias de usuario
+		del proyecto Rhyzome en Jira.
+	\end{minipage}
+\end{table}
+
+La HU-35, asociada a la épica HU-32, ilustra su aplicación: elaboración del informe final, Release 6.0, Sprint 4, 13 puntos, 14 criterios de aceptación, 11 criterios de validación y seis subtareas. La Figura~\ref{fig:estructura_hu35_jira} corresponde a una captura durante su ejecución.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[
+	width=\textwidth,
+	keepaspectratio
+	]{imagenes/estructura_hu35_jira.png}
+	\caption{Estructura y organización de la historia de usuario HU-35 en Jira}
+	\label{fig:estructura_hu35_jira}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Captura del proyecto Rhyzome en Jira, correspondiente al 28 de noviembre de 2026, durante la ejecución del Sprint 4. Los estados de las actividades corresponden al momento de captura de la evidencia.
+	\end{minipage}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Definición de criterios de aceptación}
+\label{subsec:criterios_aceptacion}
+
+Los criterios de aceptación establecen condiciones verificables del resultado; los criterios de validación determinan cómo comprobarlas. Un procedimiento puede verificar varias condiciones. Para la HU-35 se destacan los siguientes ejemplos:
+
+\begin{table}[htbp]
+	\centering\small
+	\caption{Ejemplos de criterios de aceptación y validación de la HU-35}
+	\label{tab:ejemplos_criterios_aceptacion}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Criterio de aceptación} & \textbf{Validación} \\ \hline 
+		Informe en LaTeX y PDF & Compilación sin errores que impidan generar el PDF. \\ \hline
+		Nueve apartados institucionales & Revisión del índice frente a la guía. \\ \hline
+		Arquitectura e IA documentadas & Contraste con implementación y evidencias experimentales. \\ \hline
+		Pruebas y gestión Scrum documentadas & Contraste con registros de pruebas y Jira. \\ \hline
+		
+	\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Definition of Done (DoD)}
+\label{subsec:definition_of_done}
+
+La definición de terminado (DoD) establece las condiciones comunes de calidad del incremento \parencite{schwaber2020}. Rhyzome adoptó seis condiciones en su versión 1.0 (Tabla~\ref{tab:definition_of_done}).
+
+\begin{table}[htbp]
+	\centering
+	\caption{Condiciones de la definición de terminado del proyecto Rhyzome}
+	\label{tab:definition_of_done}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\begin{tabularx}{\textwidth}{
+			|>{\centering\arraybackslash}p{1.6cm}|
+			>{\raggedright\arraybackslash}p{3cm}|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{ID} &
+		\textbf{Condición} &
+		\textbf{Requisitos de cumplimiento}
+		\\ \hline
+		DoD-01 &
+		Cumplimiento funcional &
+		Implementación de los requerimientos definidos
+		dentro del alcance, cumplimiento de todos los
+		criterios de aceptación y correspondencia entre
+		el comportamiento obtenido y el esperado.
+		\\ \hline
+		DoD-02 &
+		Calidad técnica &
+		Revisión de los cambios implementados, ausencia
+		de errores críticos conocidos que impidan el
+		funcionamiento esperado y conservación de la
+		compatibilidad con las funcionalidades existentes.
+		\\ \hline
+		DoD-03 &
+		Pruebas y validación &
+		Ejecución satisfactoria de las pruebas pertinentes,
+		comprobación de los resultados respecto a los
+		requisitos y corrección o gestión de los defectos
+		identificados.
+		\\ \hline
+		DoD-04 &
+		Integración &
+		Integración de los cambios de código en el
+		repositorio, cuando corresponda, verificación
+		de los componentes afectados y ausencia de
+		regresiones críticas identificadas.
+		\\ \hline
+		DoD-05 &
+		Documentación y evidencias &
+		Actualización de la documentación necesaria,
+		disponibilidad de evidencias verificables de
+		implementación y validación, y registro de los
+		resultados y hallazgos relevantes.
+		\\ \hline
+		DoD-06 &
+		Trazabilidad y cierre &
+		Correspondencia de la historia con los requerimientos,
+		disponibilidad de evidencias de cumplimiento de los
+		criterios de aceptación, verificación del DoD y
+		actualización del estado de la historia a Listo
+		en Jira (Finalizado en el DoD).
+		\\ \hline
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir del documento \textit{Definition of Done (DoD)}, versión 1.0, del proyecto Rhyzome. Las condiciones se presentan de manera sintetizada, conservando su identificación y alcance original.
+	\end{minipage}
+\end{table}
+
+El cierre requiere verificar los criterios particulares y las condiciones aplicables del DoD, conservar evidencias y actualizar el estado a Listo en Jira (denominado Finalizado en el documento del DoD).
+
+\FloatBarrier
+
+\subsection{Trazabilidad de las historias de usuario}
+\label{subsec:trazabilidad_historias_usuario}
+
+La trazabilidad relacionó requisitos, historias, subtareas, implementación, validación y evidencias. La Figura~\ref{fig:trazabilidad_historias_usuario} sintetiza el mecanismo; la Figura~\ref{fig:trazabilidad_github_hu111} muestra un ejemplo de vinculación técnica mediante solicitudes de integración.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[
+	width=0.95\textwidth,
+	height=0.70\textheight,
+	keepaspectratio
+	]{imagenes/trazabilidad_historias_usuario.png}
+	\caption{Modelo de trazabilidad de las historias de usuario	del proyecto Rhyzome}
+	\label{fig:trazabilidad_historias_usuario}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los mecanismos de trazabilidad utilizados en Rhyzome. La línea discontinua representa la vinculación parcial entre Jira y GitHub, mientras que la línea continua hacia Confluence representa la asociación documental de las actividades del proyecto.
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[
+	width=0.95\textwidth,
+	keepaspectratio
+	]{imagenes/trazabilidad_github_hu111.png}
+	\caption{Solicitudes de integración de cambios asociadas a la actividad HU-111}
+	\label{fig:trazabilidad_github_hu111}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Captura del apartado de desarrollo de la actividad HU-111 en Jira, donde se identifican las solicitudes de integración de cambios
+		\#17, \#18 y \#19.
+	\end{minipage}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Consolidación de las historias de usuario seleccionadas para el análisis de trazabilidad}
+	\label{tab:consolidado_trazabilidad_hu}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\begin{tabularx}{\textwidth}{
+			|>{\centering\arraybackslash}p{1.3cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{1.2cm}|
+			>{\centering\arraybackslash}p{1.7cm}|
+			>{\centering\arraybackslash}p{2.2cm}|
+			>{\centering\arraybackslash}p{1.3cm}|
+		}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{HU} &
+		\textbf{Ámbito} &
+		\textbf{Puntos} &
+		\textbf{Subtareas} &
+		\textbf{Referencias documentales} &
+		\textbf{Estado}
+		\\ \hline
+		HU-36 &
+		Implementación y consolidación del generador &
+		8 & 8 & 8 & Listo
+		\\ \hline
+		HU-37 &
+		Validación integral del prototipo &
+		5 & 4 & 4 & Listo
+		\\ \hline
+		HU-38 &
+		Consolidación de entregables técnicos &
+		5 & 4 & 4 & Listo
+		\\ \hline
+		\rowcolor{gray!10}
+		\textbf{Total} &
+		\textbf{Tres historias de usuario} &
+		\textbf{18} &
+		\textbf{16} &
+		\textbf{16} &
+		\textbf{Listo}
+		\\ \hline
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los registros de Jira y las referencias documentales asociadas en Confluence. Las tres historias presentan la totalidad de sus subtareas en estado finalizado.
+	\end{minipage}
+\end{table}
+
+Las HU-36, HU-37 y HU-38 reúnen 16 subtareas finalizadas con referencias documentales identificadas. Se presentan ejemplos de las tres historias en la Tabla~\ref{tab:matriz_trazabilidad_historias_usuario}.
+
+\begin{table}[htbp]
+	\centering\footnotesize
+	\caption{Matriz representativa de trazabilidad}
+	\label{tab:matriz_trazabilidad_historias_usuario}
+	\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{HU} & \textbf{Subtarea} & \textbf{Verificación o entregable} & \textbf{Evidencia} \\ \hline 
+		HU-36 & HU-111 & Algoritmos y pruebas & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/23396364}{Confluence} \\ \hline
+		HU-36 & HU-112 & Integración de IA & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/26738692}{Confluence} \\ \hline
+		HU-37 & HU-101 & Validación procedural y ML & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/36044801}{Confluence} \\ \hline
+		HU-38 & HU-98 & Inventario de entregables & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/36438045}{Confluence} \\ \hline
+		
+	\end{tabularx}
+\end{table}
+
+\begin{equation}
+	C_{\mathrm{doc}} =
+	\frac{N_{\mathrm{doc}}}{N_{\mathrm{total}}}
+	\times 100
+	\label{eq:cobertura_trazabilidad_documental}
+\end{equation}
+
+El indicador $C_{\mathrm{doc}}=16/16\times100=100\%$ corresponde exclusivamente a las subtareas analizadas, no al backlog completo ni al cumplimiento automático de los criterios de aceptación. La vinculación directa Jira--GitHub fue parcial; para otros cambios se recurrió a Confluence y a la revisión de repositorios.
+
+\FloatBarrier
 
 \section{Planificación de sprints}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:planificacion_sprints}
+
+\FloatBarrier
+
+\subsection{Estrategia de planificación}
+\label{subsec:estrategia_planificacion}
+
+La planificación partió de la revisión del backlog, la definición del objetivo, la selección y estimación de historias, la organización de actividades y la identificación de riesgos. Los registros de los dos primeros sprints se consolidaron retrospectivamente. El análisis no reconstruye las planificaciones históricas de ClickUp.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[
+	width=0.90\textwidth,
+	height=0.72\textheight,
+	keepaspectratio
+	]{imagenes/estrategia_planificacion_sprints.png}
+	\caption{Estrategia de planificación de sprints del proyecto Rhyzome}
+	\label{fig:estrategia_planificacion_sprints}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los elementos identificados en los documentos de Sprint Planning registrados en Confluence y la organización del trabajo en Jira. La figura representa una síntesis de la estrategia de planificación adoptada en el contexto del proyecto.
+	\end{minipage}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Release Plan}
+\label{subsec:release_plan}
+
+El Release Plan organiza los hitos de evolución del proyecto y no equivale a la numeración de las versiones del prototipo. Los releases 0.0 a 3.0 corresponden a etapas históricas; los posteriores reflejan la transición a Jira, las mejoras y el cierre. La Tabla~\ref{tab:release_plan_consolidado} y la Figura~\ref{fig:release_plan_jira} presentan el registro consolidado.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Release Plan consolidado del proyecto Rhyzome}
+	\label{tab:release_plan_consolidado}
+	\renewcommand{\arraystretch}{1.2}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\textwidth}{
+			|>{\centering\arraybackslash}p{0.9cm}
+			|>{\raggedright\arraybackslash}p{2.6cm}
+			|>{\raggedright\arraybackslash}X
+			|>{\centering\arraybackslash}p{2.1cm}
+			|>{\centering\arraybackslash}p{1.6cm}|
+		}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Release} &
+		\textbf{Objetivo} &
+		\textbf{Entregables principales} &
+		\textbf{Periodo (2026)} &
+		\textbf{Estado} \\ \hline
+		0.0 &
+		Fundamentación y desarrollo inicial &
+		Estado del arte, planificación, arquitectura,
+		generador procedural base, módulo de
+		adaptabilidad y métricas de evaluación. &
+		11/02 -- 26/04 &
+		Publicado \\ \hline
+		1.0 &
+		Desarrollo de la interfaz del prototipo &
+		Desarrollo de Login y diseño de las
+		interfaces Dashboard y Mis Mapas. &
+		01/06 -- 30/06 &
+		Publicado \\ \hline
+		2.0 &
+		Incorporación de técnicas de Machine Learning &
+		Selección de algoritmos ML e incorporación
+		de la selección del algoritmo recomendado. &
+		30/08 -- 19/09 &
+		Publicado \\ \hline
+		3.0 &
+		Integración funcional del prototipo &
+		Preparación del dataset, comparación de
+		modelos ML, integración de la generación,
+		almacenamiento, consulta y evaluación de mapas. &
+		20/09 -- 11/10 &
+		Publicado \\ \hline
+		4.0 &
+		Optimización de la gestión del proyecto &
+		Migración de ClickUp a Jira, configuración
+		del entorno de gestión, trazabilidad
+		e indicadores de seguimiento. &
+		17/10 -- 22/10 &
+		Publicado \\ \hline
+		5.0 &
+		Calidad y mejoramiento del producto &
+		Mejoramiento visual de los mapas,
+		automatización de pruebas y optimización
+		de los tiempos de respuesta. &
+		25/10 -- 31/10 &
+		Publicado \\ \hline
+		6.0 &
+		Cierre y entrega final del proyecto &
+		Consolidación de Rhyzome V2, validación
+		integral, entregables técnicos e informe
+		final de trabajo de grado. &
+		01/11 -- 13/12 &
+		Sin publicar \\ \hline
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los registros históricos de ClickUp, las publicaciones registradas en Jira y los documentos de planificación del proyecto Rhyzome. Los objetivos y entregables se presentan de manera sintetizada. La fecha de publicación del Release 6.0 corresponde a la fecha prevista de finalización.
+	\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[
+	width=\textwidth,
+	keepaspectratio
+	]{imagenes/release_plan_jira.png}
+	\caption{Release Plan consolidado del proyecto Rhyzome en Jira}
+	\label{fig:release_plan_jira}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Captura del apartado de publicaciones del proyecto Rhyzome en Jira. Los releases 0.0 a 3.0 corresponden a registros históricos procedentes de ClickUp. Los estados y los indicadores de progreso corresponden al momento de captura de la evidencia.
+	\end{minipage}
+\end{figure}
+
+El Release 3.0 aparece publicado sin actividades asociadas en Jira; su reconstrucción se apoya en ClickUp. El Release 6.0 permanecía sin publicar en la captura, con cierre previsto el 13 de diciembre de 2026.
+
+\FloatBarrier
+
+\subsection{Distribución de historias por sprint}
+\label{subsec:distribucion_historias_sprint}
+
+La Tabla~\ref{tab:distribucion_sprints} presenta el alcance final de los cuatro sprints. El compromiso inicial fue de once historias y 72 puntos; las HU-85 y HU-86 ampliaron el alcance a trece historias y 85 puntos. Las subtareas no se contabilizan por separado.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Distribución consolidada de historias de usuario por sprint}
+	\label{tab:distribucion_sprints}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.1cm}|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|c|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Periodo} &
+		\textbf{Objetivo} &
+		\textbf{Historias de usuario} &
+		\textbf{Puntos} \\ \hline
+		
+		Sprint 1 &
+		18/10/2026\newline
+		25/10/2026 (planificado) &
+		Migrar la gestión del proyecto desde
+		ClickUp hacia Jira, configurar el entorno
+		de trabajo y establecer mecanismos de
+		seguimiento y trazabilidad. &
+		HU-3 (5)\newline
+		HU-4 (5)\newline
+		HU-11 (5)\newline
+		HU-12 (5) &
+		20 \\ \hline
+		
+		Sprint 2 &
+		22/10/2026\newline
+		26/10/2026 &
+		Mejorar la representación visual de los
+		mapas, automatizar las pruebas del backend
+		y optimizar los tiempos de respuesta
+		del sistema. &
+		HU-16 (5)\newline
+		HU-20 (8)\newline
+		HU-78 (8)\newline
+		HU-85 (5)\newline
+		HU-86 (8) &
+		34 \\ \hline
+		
+		Sprint 3 &
+		Tres semanas &
+		Consolidar la versión definitiva del
+		generador procedural, validar integralmente
+		el prototipo y organizar los entregables
+		técnicos del proyecto. &
+		HU-36 (8)\newline
+		HU-37 (5)\newline
+		HU-38 (5) &
+		18 \\ \hline
+		
+		Sprint 4 &
+		22/11/2026\newline
+		13/12/2026 &
+		Elaborar, revisar y consolidar el informe
+		final de trabajo de grado de acuerdo
+		con los lineamientos académicos
+		establecidos por la Universidad del Valle. &
+		HU-35 (13) &
+		13 \\ \hline
+		
+		\rowcolor{gray!10}
+		
+		\multicolumn{3}{|l|}{
+			\textbf{Total consolidado}
+		} &
+		\textbf{13 historias} &
+		\textbf{85} \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los registros de Jira y los documentos de Sprint Planning consolidados en Confluence. Los valores entre paréntesis corresponden a las estimaciones individuales en puntos de historia. La consolidación comprende únicamente los sprints gestionados
+		en Jira y no incluye las iteraciones históricas desarrolladas en ClickUp.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Ajustes durante la ejecución}
+\label{subsec:ajustes_ejecucion}
+
+Los principales ajustes se resumen en la Tabla~\ref{tab:ajustes_ejecucion}. Se distinguieron los cambios de alcance de las decisiones de implementación y organización.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Principales ajustes realizados durante la ejecución del proyecto}
+	\label{tab:ajustes_ejecucion}
+	\footnotesize
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Ajuste realizado} &
+		\textbf{Justificación} &
+		\textbf{Implicación en la planificación} \\ \hline
+		
+		Migración de ClickUp a Jira &
+		Fortalecer los mecanismos de gestión,
+		seguimiento y trazabilidad de las
+		actividades del proyecto. &
+		Incorporación de actividades específicas
+		de configuración, migración y validación
+		de la información. \\ \hline
+		
+		Migración selectiva del Product Backlog &
+		Evitar duplicidades y conservar la
+		información histórica relevante para
+		la continuidad del proyecto. &
+		Reorganización de las historias de usuario
+		y revisión de su correspondencia con
+		los objetivos vigentes. \\ \hline
+		
+		Rediseño del Dashboard &
+		Mejorar la organización de la interfaz,
+		la presentación de los mapas y la
+		interpretación de las métricas. &
+		Incorporación de actividades de
+		mejoramiento visual y validación
+		de la interfaz. \\ \hline
+		
+		Simplificación de Mis Mapas &
+		Reducir la complejidad visual y facilitar
+		la consulta de los mapas almacenados. &
+		Ajuste del alcance de la interfaz,
+		eliminando elementos visuales y filtros
+		considerados innecesarios. \\ \hline
+		
+		Priorización de pruebas y optimización &
+		Atender necesidades de calidad técnica,
+		integración y rendimiento identificadas
+		durante el desarrollo. &
+		Asignación de historias y subtareas
+		específicas para pruebas automatizadas,
+		optimización y validación. \\ \hline
+		
+		Ampliación del alcance del Sprint 2 &
+		Fortalecer la seguridad y las pruebas del frontend. &
+		Incorporación de HU-85 y HU-86: 13 puntos adicionales. \\ \hline
+		
+		Consolidación de la versión definitiva &
+		Garantizar la coherencia funcional entre
+		los algoritmos procedurales, el componente
+		inteligente y la interfaz de usuario. &
+		Agrupación de las actividades de
+		implementación e integración en una
+		historia de usuario principal,
+		descompuesta en subtareas técnicas. \\ \hline
+		
+		Separación del cierre técnico y académico &
+		Diferenciar la consolidación del prototipo
+		de la elaboración del informe final
+		de trabajo de grado. &
+		Organización del Sprint 3 para el cierre
+		técnico y del Sprint 4 para el cierre
+		documental y académico. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los registros de planificación, las historias de usuario gestionadas en Jira y las decisiones técnicas documentadas durante el desarrollo del proyecto.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
 
 \section{Velocidad por sprint}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:velocidad_sprint}
+
+\FloatBarrier
+
+\subsection{Método de estimación}
+\label{subsec:metodo_estimacion}
+
+Los puntos de historia representaron estimaciones relativas de esfuerzo, complejidad e incertidumbre. La escala utilizada se sintetiza en la Tabla~\ref{tab:escala_estimacion}; no se documentó una aplicación formal de Planning Poker.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Interpretación de los puntos de historia utilizados en los sprints}
+	\label{tab:escala_estimacion}
+	\small
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Puntos} &
+		\textbf{Esfuerzo relativo} &
+		\textbf{Descripción de referencia} \\ \hline
+		
+		5 &
+		Moderado &
+		Actividades con alcance delimitado,
+		que requieren implementación,
+		validación o documentación específica. \\ \hline
+		8 &
+		Alto &
+		Actividades que requieren un mayor
+		esfuerzo técnico, integración de
+		componentes o ejecución de múltiples
+		tareas relacionadas. \\ \hline
+		13 &
+		Muy alto &
+		Actividades de alcance amplio,
+		cuya ejecución requiere la
+		descomposición del trabajo en
+		varias subtareas. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia. Los niveles presentados constituyen una interpretación relativa de las estimaciones registradas en Jira y no representan equivalencias temporales ni umbrales formalmente establecidos.
+	\end{minipage}
+\end{table}
+
+\begin{equation}
+	V_s = \sum_{i=1}^{n_s} p_i
+	\label{eq:velocidad_sprint}
+\end{equation}
+
+$V_s$ es la suma de los puntos $p_i$ de las $n_s$ historias terminadas en el sprint. La velocidad promedio considera $N$ sprints finalizados.
+
+\begin{equation}
+	\overline{V} =
+	\frac{1}{N}\sum_{s=1}^{N} V_s
+	\label{eq:velocidad_promedio}
+\end{equation}
+
+El cumplimiento se calcula respecto al alcance final, incluidas las incorporaciones:
+
+\begin{equation}
+	C_s =
+	\frac{P_{\mathrm{completados},s}}
+	{P_{\mathrm{comprometidos},s}}
+	\times 100
+	\label{eq:cumplimiento_sprint}
+\end{equation}
+
+\FloatBarrier
+
+\subsection{Resultados de velocidad}
+\label{subsec:resultados_velocidad}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados de velocidad y cumplimiento por sprint}
+	\label{tab:resultados_velocidad_sprints}
+	\small
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\shortstack{\textbf{Puntos}\\
+			\textbf{alcance final}} &
+		\shortstack{\textbf{Puntos}\\
+			\textbf{completados}} &
+		\textbf{Velocidad} &
+		\textbf{Cumplimiento} \\ \hline
+		
+		Sprint 1 & 20 & 20 & 20 & 100\% \\ \hline
+		Sprint 2 & 34 & 34 & 34 & 100\% \\ \hline
+		Sprint 3 & 18 & 18 & 18 & 100\% \\ \hline
+		Sprint 4 (proy.) & 13 & 13 & 13 & 100\% \\ \hline
+		
+		\rowcolor{gray!10}
+		
+		\textbf{Total} &
+		\textbf{85} &
+		\textbf{85} &
+		-- &
+		\textbf{100\%} \\ \hline
+		\rowcolor{gray!10}
+		\textbf{Promedio} &
+		\textbf{21,25} &
+		\textbf{21,25} &
+		\textbf{21,25} &
+		\textbf{100\%} \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de las estimaciones y los registros de finalización de las historias de usuario gestionadas en Jira. Sprint 4 y totales de cuatro sprints: escenario proyectado.
+	\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[
+	width=0.95\textwidth,
+	keepaspectratio
+	]{imagenes/velocidad_sprints.png}
+	\caption{Comparación de puntos comprometidos y completados por sprint}
+	\label{fig:velocidad_sprints}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los resultados consolidados de los cuatro sprints gestionados en Jira.
+	\end{minipage}
+\end{figure}
+
+Los tres sprints cerrados suman 72 puntos completados y una velocidad promedio observada de 24 puntos. Si la HU-35 finaliza según lo previsto, el promedio de los cuatro sprints será:
+
+\begin{equation}
+	\overline{V} =
+	\frac{20 + 34 + 18 + 13}{4}
+	= 21{,}25
+	\label{eq:resultado_velocidad_promedio}
+\end{equation}
+
+\begin{equation}
+	C_{\mathrm{total}} =
+	\frac{85}{85} \times 100
+	= 100\%
+	\label{eq:cumplimiento_total_sprints}
+\end{equation}
+
+\FloatBarrier
+
+\subsection{Análisis de capacidad y cumplimiento}
+\label{subsec:analisis_capacidad_cumplimiento}
+
+Los tres sprints cerrados alcanzaron el 100\% de su alcance final. El Sprint 2 registró la mayor velocidad (34 puntos), en parte por la ampliación del alcance. Las diferencias de duración y naturaleza del trabajo, el desarrollo individual y el reducido número de sprints impiden interpretar estos valores como una medida directa de productividad o capacidad futura.
+
+\FloatBarrier
 
 \section{Burndown charts}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:burndown_charts}
+
+\FloatBarrier
+
+\subsection{Seguimiento del trabajo comprometido}
+\label{subsec:seguimiento_trabajo_comprometido}
+
+Los gráficos Burndown comparan la reducción ideal del trabajo con la evolución del trabajo pendiente. Para un instante $t$, se considera el compromiso inicial $P_0$, las incorporaciones acumuladas $A_t$ y los puntos completados acumulados $C_t$.
+
+\begin{equation}
+	R_t = P_0 + A_t - C_t
+	\label{eq:trabajo_pendiente_sprint}
+\end{equation}
+
+Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando no existen registros temporales completos; no constituyen reproducciones exactas del historial diario de Jira.
+
+\FloatBarrier
+
+\subsection{Resultados por sprint}
+\label{subsec:resultados_burndown_sprints}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Consolidación del trabajo pendiente por sprint}
+	\label{tab:resultados_burndown_sprints}
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Iniciales} &
+		\textbf{Añadidos} &
+		\textbf{Finales} &
+		\textbf{Completados} &
+		\textbf{Pendientes} \\ \hline
+		
+		Sprint 1 & 20 & 0  & 20 & 20 & 0 \\ \hline
+		Sprint 2 & 21 & 13 & 34 & 34 & 0 \\ \hline
+		Sprint 3 & 18 & 0  & 18 & 18 & 0 \\ \hline
+		Sprint 4 & 13 & 0  & 13 & 13 & 0 \\ \hline
+		
+		\rowcolor{gray!10}
+		
+		\textbf{Total} &
+		\textbf{72} &
+		\textbf{13} &
+		\textbf{85} &
+		\textbf{85} &
+		\textbf{0} \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los registros de planificación y seguimiento del proyecto Rhyzome. Los valores del Sprint 4 corresponden al escenario de cierre satisfactorio de la historia HU-35.
+	\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]\centering
+	
+	\begin{minipage}[t]{0.48\textwidth}\centering
+		\includegraphics[width=\linewidth]{imagenes/burndown_sprint_1.png}
+		\caption{Trabajo pendiente del Sprint 1}\label{fig:burndown_sprint_1}
+	\end{minipage}\hfill
+	
+	\begin{minipage}[t]{0.48\textwidth}\centering
+		\includegraphics[width=\linewidth]{imagenes/burndown_sprint_2.png}
+		\caption{Trabajo pendiente del Sprint 2}\label{fig:burndown_sprint_2}
+	\end{minipage}
+	
+	\par\smallskip\footnotesize\textit{Nota.} Elaboración propia. Curvas ilustrativas; el Sprint 4 representa un cierre proyectado.\end{figure}
+
+\begin{figure}[htbp]\centering
+	
+	\begin{minipage}[t]{0.48\textwidth}\centering
+		\includegraphics[width=\linewidth]{imagenes/burndown_sprint_3.png}
+		\caption{Trabajo pendiente del Sprint 3}\label{fig:burndown_sprint_3}
+	\end{minipage}\hfill
+	
+	\begin{minipage}[t]{0.48\textwidth}\centering
+		\includegraphics[width=\linewidth]{imagenes/burndown_sprint_4.png}
+		\caption{Trabajo pendiente del Sprint 4}\label{fig:burndown_sprint_4}
+	\end{minipage}
+	
+	\par\smallskip\footnotesize\textit{Nota.} Elaboración propia. Curvas ilustrativas; el Sprint 4 representa un cierre proyectado.\end{figure}
+
+\FloatBarrier
+
+\subsection{Análisis de desviaciones}
+\label{subsec:analisis_desviaciones_burndown}
+
+El Sprint 1 cerró el 21 de octubre, antes del 25 previsto. En el Sprint 2 se añadieron cinco puntos el 24 de octubre (HU-85) y ocho el 25 (HU-86). El Sprint 3 mantuvo sus 18 puntos. Para el Sprint 4, los 13 puntos se reconocen únicamente al finalizar la HU-35, no al cerrar cada subtarea.
+
+\begin{equation}
+	\Delta A =
+	\frac{34-21}{21}\times 100
+	= 61{,}90\%
+	\label{eq:variacion_alcance_sprint2}
+\end{equation}
+
+\begin{equation}
+	\Delta A_{\mathrm{total}} =
+	\frac{85-72}{72}\times 100
+	= 18{,}06\%
+	\label{eq:variacion_alcance_total}
+\end{equation}
+
+La ampliación del Sprint 2 fue del 61,90\%, equivalente al 18,06\% del compromiso inicial global. Los gráficos permiten interpretar estas variaciones, sin atribuir precisión histórica a los valores intermedios reconstruidos.
+
+\FloatBarrier
 
 \section{Evidencias de dailies, retrospectivas y revisiones}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:evidencias_eventos_scrum}
+
+\FloatBarrier
+
+\subsection{Seguimiento diario}
+\label{subsec:seguimiento_diario}
+
+El seguimiento se apoyó en Jira, Confluence y GitHub mediante registros individuales y periódicos. La Tabla~\ref{tab:evidencias_seguimiento_sprints} identifica los documentos disponibles. No se dispone de actas que demuestren reuniones Daily Scrum formales ni una frecuencia diaria durante todos los periodos.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Evidencias documentales del seguimiento de los sprints}
+	\label{tab:evidencias_seguimiento_sprints}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.2cm}|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Contenido de la evidencia} &
+		\textbf{Referencia} \\ \hline
+		
+		Sprint 1 &
+		Seguimiento de historias de usuario,
+		actividades complementarias,
+		cumplimiento y cierre de la migración. &
+		\href{https://rhyzome.atlassian.net/wiki/x/DQBdAg}
+		{Seguimiento Sprint 1} \\ \hline
+		
+		Sprint 2 &
+		Seguimiento de historias de usuario,
+		cambios de alcance y resultados
+		del sprint. &
+		\href{https://rhyzome.atlassian.net/wiki/x/A4BjAg}
+		{Seguimiento Sprint 2} \\ \hline
+		
+		Sprint 3 &
+		Seguimiento semanal, actividades
+		complementarias, desviaciones,
+		Burndown Chart e historial de commits. &
+		\href{https://rhyzome.atlassian.net/wiki/x/FYBrAQ}
+		{Seguimiento Sprint 3} \\ \hline
+		
+		Sprint 4 &
+		Seguimiento de las actividades de
+		elaboración y revisión del informe
+		final de trabajo de grado. &
+		En elaboración. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Los enlaces corresponden a los registros internos del proyecto Rhyzome en Confluence. Su consulta puede requerir permisos de acceso.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Sprint Review}
+\label{subsec:sprint_review}
+
+Las revisiones permitieron inspeccionar los incrementos y contrastarlos con los objetivos y criterios de aceptación. Los resultados y evidencias se sintetizan en las tablas siguientes; la revisión del Sprint 4 permanece en desarrollo.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados consolidados de las revisiones de los sprints}
+	\label{tab:resultados_sprint_review}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{1.8cm}|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Tipo de incremento} &
+		\textbf{Resultado de la revisión} &
+		\textbf{Estado} \\ \hline
+		
+		Sprint 1 &
+		Organizacional y metodológico &
+		Migración de ClickUp hacia Jira,
+		configuración del entorno de gestión
+		y establecimiento de mecanismos
+		de trazabilidad y seguimiento. &
+		Finalizado \\ \hline
+		
+		Sprint 2 &
+		Funcional y técnico &
+		Mejoramiento visual del prototipo,
+		optimización del rendimiento,
+		protección de rutas privadas y
+		automatización de pruebas del
+		frontend y backend. &
+		Finalizado \\ \hline
+		
+		Sprint 3 &
+		Funcional, técnico y documental &
+		Consolidación de Rhyzome V2,
+		validación integral del prototipo
+		y organización de los entregables
+		técnicos definitivos. &
+		Finalizado \\ \hline
+		
+		Sprint 4 &
+		Académico y documental &
+		Elaboración, revisión y consolidación
+		del informe final de trabajo de grado. &
+		En desarrollo \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los documentos de Sprint Review registrados en Confluence y las historias de usuario gestionadas en Jira.
+	\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Evidencias representativas de las revisiones de los sprints}
+	\label{tab:evidencias_sprint_review}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.5cm}|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Evidencias representativas} &
+		\textbf{Ubicación} \\ \hline
+		
+		Sprint 1 &
+		Documentación de la migración,
+		configuración de Jira, historias
+		migradas y registros históricos. &
+		Jira, Confluence y ClickUp. \\ \hline
+		
+		Sprint 2 &
+		Mejoras visuales, código fuente,
+		resultados de pruebas automatizadas
+		y evidencias de rendimiento. &
+		Jira, Confluence, GitHub y
+		GitHub Actions. \\ \hline
+		
+		Sprint 3 &
+		Prototipo desplegado, Dashboard
+		definitivo, generación procedural,
+		clasificación ML, matrices de
+		validación e inventario de
+		entregables técnicos. &
+		Jira, Confluence, GitHub,
+		Vercel y Render. \\ \hline
+		
+		Sprint 4 &
+		Código fuente LaTeX, informe
+		compilado y registros de revisión
+		del documento académico. &
+		Repositorio del informe,
+		Jira y Confluence.
+		Evidencias en consolidación. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de las evidencias identificadas en los documentos de Sprint Review del proyecto.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Sprint Retrospective}
+\label{subsec:sprint_retrospective}
+
+Las retrospectivas identificaron fortalezas, dificultades y oportunidades de mejora. El registro del Sprint 3 es preliminar y las observaciones del Sprint 4 no constituyen una retrospectiva de cierre verificada.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados consolidados de las retrospectivas de los sprints}
+	\label{tab:resultados_retrospectivas}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Aspectos positivos} &
+		\textbf{Dificultades identificadas} &
+		\textbf{Oportunidades de mejora} \\ \hline
+		
+		Sprint 1 &
+		Cumplimiento del alcance,
+		cierre anticipado y consolidación
+		de la migración hacia Jira. &
+		Necesidad de organizar los registros
+		históricos y fortalecer la vinculación
+		entre actividades y evidencias. &
+		Estandarizar la documentación
+		de los sprints y fortalecer
+		la trazabilidad. \\ \hline
+		
+		Sprint 2 &
+		Cumplimiento del alcance final,
+		mejoras visuales, optimización,
+		seguridad y pruebas automatizadas. &
+		Incorporación de actividades
+		adicionales de seguridad y
+		pruebas durante la ejecución. &
+		Identificar anticipadamente
+		las dependencias técnicas y
+		fortalecer la planificación
+		inicial. \\ \hline
+		
+		Sprint 3 &
+		Organización de actividades,
+		aplicación de criterios de
+		aceptación, consolidación de
+		evidencias y ejecución de pruebas. &
+		Redundancia de actividades,
+		dispersión documental,
+		dificultades de despliegue
+		y gestión del tiempo. &
+		Reutilizar evidencias, simplificar
+		la documentación y verificar
+		los ambientes de despliegue. \\ \hline
+		
+		Sprint 4 &
+		Organización del trabajo mediante subtareas,
+		reutilización de evidencias y control de
+		versiones del informe académico. &
+		Extensión del documento, organización
+		de la información y coherencia entre
+		los capítulos. &
+		Documentar progresivamente, evitar
+		duplicidades y realizar revisiones
+		periódicas de los entregables. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los documentos de Sprint Retrospective registrados en Confluence. Los resultados del Sprint 3 corresponden al registro preliminar disponible; los del Sprint 4 son observaciones preliminares.
+	\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Seguimiento de las acciones de mejora continua del Sprint 3}
+	\label{tab:acciones_mejora_continua}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Identificador} &
+		\textbf{Acción de mejora} &
+		\textbf{Estado registrado} \\ \hline
+		
+		AM-S03-01 &
+		Simplificar la estructura documental
+		y centralizar las referencias a
+		las evidencias. &
+		Implementada parcialmente \\ \hline
+		
+		AM-S03-02 &
+		Revisar y eliminar redundancias
+		en las actividades pendientes. &
+		Implementada \\ \hline
+		
+		AM-S03-03 &
+		Verificar el estado y la versión
+		del backend antes de realizar
+		pruebas en producción. &
+		Implementada \\ \hline
+		
+		AM-S03-04 &
+		Mantener la elaboración progresiva
+		del informe final sin afectar
+		las actividades comprometidas. &
+		En curso \\ \hline
+		
+		AM-S03-05 &
+		Consolidar un inventario final
+		que facilite la localización
+		de los entregables técnicos. &
+		Implementada \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir del plan de mejora continua documentado en la retrospectiva del Sprint 3. Los estados corresponden al momento de elaboración del registro y no necesariamente a su estado definitivo al cierre del proyecto.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Impedimentos y decisiones}
+\label{subsec:impedimentos_decisiones}
+
+La inspección y adaptación del trabajo permitió atender dificultades técnicas, organizativas y documentales \parencite{schwaber2020}. No todas las dificultades constituyeron bloqueos completos. Las tablas siguientes distinguen los impedimentos de las decisiones adoptadas para mejorar el producto y su gestión.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Principales impedimentos y dificultades identificados durante la ejecución de los sprints}
+	\label{tab:principales_impedimentos}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Sprint} &
+		\textbf{Dificultad identificada} &
+		\textbf{Acción adoptada} &
+		\textbf{Resultado obtenido} \\ \hline
+		
+		Sprint 1 &
+		Necesidad de organizar y conservar
+		la información histórica procedente
+		de ClickUp. &
+		Migración selectiva de historias
+		de usuario y conservación de los
+		registros históricos. &
+		Continuidad de la gestión del
+		proyecto mediante Jira. \\ \hline
+		
+		Sprint 2 &
+		Tiempos de respuesta del sistema
+		susceptibles de optimización. &
+		Revisión del comportamiento del
+		backend y ejecución de las
+		actividades de optimización
+		correspondientes a la HU-78. &
+		Mejoras de rendimiento y
+		consolidación de evidencias
+		técnicas. \\ \hline
+		
+		Sprint 3 &
+		Dificultades con el despliegue
+		automático del backend en Render. &
+		Ejecución de un despliegue manual
+		y verificación del funcionamiento
+		del servicio. &
+		Restablecimiento de las condiciones
+		necesarias para continuar las
+		actividades de validación. \\ \hline
+		
+		Sprint 3 &
+		Redundancia entre algunas subtareas
+		y actividades previamente ejecutadas. &
+		Revisión del alcance de las
+		subtareas y reutilización de
+		evidencias existentes. &
+		Reducción de actividades
+		redundantes y mejor aprovechamiento
+		del esfuerzo disponible. \\ \hline
+		
+		Sprint 3 &
+		Dispersión de la documentación
+		y las evidencias técnicas. &
+		Consolidación de referencias
+		documentales y elaboración de
+		un inventario de entregables
+		mediante la HU-38. &
+		Organización de los entregables
+		técnicos y facilidad para su
+		localización. \\ \hline
+		
+		Sprint 4 &
+		Extensión y complejidad de la
+		documentación académica. &
+		Descomposición de la HU-35 en
+		subtareas, reutilización de
+		evidencias y revisión progresiva
+		del documento. &
+		Organización del proceso de
+		elaboración y revisión del
+		informe final. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de los registros de seguimiento, revisiones y retrospectivas de los sprints, así como de las evidencias documentadas en Jira y Confluence.
+	\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Consolidación de decisiones técnicas y de gestión del proyecto}
+	\label{tab:decisiones_tecnicas_gestion}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.5cm}|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Tipo} &
+		\textbf{Decisión adoptada} &
+		\textbf{Justificación} &
+		\textbf{Referencia documental} \\ \hline
+		
+		Gestión &
+		Migración de ClickUp hacia Jira. &
+		Fortalecer la organización del
+		Product Backlog, el seguimiento
+		de los sprints y la trazabilidad
+		de las actividades. &
+		HU-27 y documentación
+		de migración. \\ \hline
+		
+		Gestión &
+		Migración selectiva de las
+		historias de usuario. &
+		Conservar la información histórica
+		relevante y evitar duplicidades
+		en la nueva estructura de gestión. &
+		HU-4 y registros
+		históricos de ClickUp. \\ \hline
+		
+		Técnica &
+		Optimización de los tiempos
+		de respuesta del backend. &
+		Mejorar el comportamiento del
+		sistema durante las solicitudes
+		de generación de mapas. &
+		HU-78 y evidencias
+		de rendimiento. \\ \hline
+		
+		Técnica y de gestión &
+		Incorporación de actividades
+		adicionales de seguridad y
+		pruebas automatizadas. &
+		Fortalecer la protección de
+		rutas privadas y la calidad
+		técnica del frontend. &
+		HU-85, HU-86 y
+		seguimiento del Sprint 2. \\ \hline
+		
+		Técnica &
+		Rediseño visual del Dashboard de Rhyzome. &
+		Mejorar la organización de los parámetros
+		de generación, la visualización de los
+		mapas y la presentación de las métricas
+		de evaluación. &
+		HU-36 y \href{
+			https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/37224449
+		}{Rediseño visual del Dashboard de Rhyzome}. \\ \hline
+		
+		
+		
+		Técnica &
+		Simplificación visual del apartado Mis Mapas. &
+		Priorizar la información relevante de los
+		registros almacenados y reducir la complejidad
+		visual de la interfaz. &
+		HU-36 y \href{
+			https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/29556737
+		}{Simplificación visual de Mis Mapas}. \\ \hline
+		
+		Gestión &
+		Consolidación de la versión
+		definitiva del prototipo
+		mediante una historia de
+		usuario integradora. &
+		Coordinar las actividades del
+		frontend, backend y componente
+		de Machine Learning como parte
+		de un mismo objetivo funcional. &
+		HU-36 y planificación
+		del Sprint 3. \\ \hline
+		
+		Gestión &
+		Reutilización de evidencias
+		técnicas y eliminación de
+		actividades redundantes. &
+		Optimizar el esfuerzo de
+		validación y documentación,
+		evitando repetir actividades
+		previamente ejecutadas. &
+		HU-37, HU-38 y
+		retrospectiva del
+		Sprint 3. \\ \hline
+		
+		Gestión &
+		Separación del cierre técnico
+		y del cierre académico. &
+		Priorizar la consolidación
+		y validación del prototipo
+		antes de finalizar el
+		informe de trabajo de grado. &
+		Planificación de los
+		sprints 3 y 4;
+		HU-35, HU-36,
+		HU-37 y HU-38. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de las historias de usuario registradas en Jira, los documentos de decisiones técnicas y los registros de seguimiento y retrospectiva disponibles en Confluence.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
 
 \section{Responsabilidades y colaboración del equipo}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:responsabilidades_equipo}
+
+\FloatBarrier
+
+\subsection{Roles y responsabilidades}
+\label{subsec:roles_responsabilidades}
+
+El desarrollo individual concentró las responsabilidades de planificación, implementación, validación y documentación en el estudiante, con acompañamiento académico. La distribución representa una adaptación de las responsabilidades de Scrum, no la existencia de un equipo formal con roles independientes.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Distribución de responsabilidades durante el desarrollo de Rhyzome}
+	\label{tab:roles_responsabilidades_rhyzome}
+	\small
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Responsabilidad} &
+		\textbf{Participante} &
+		\textbf{Actividades desarrolladas} \\ \hline
+		
+		Gestión del producto
+		(Product Owner) &
+		Estudiante responsable &
+		Definición de objetivos, organización
+		y priorización del Product Backlog,
+		establecimiento de criterios de
+		aceptación y revisión del alcance. \\ \hline
+		
+		Gestión metodológica
+		(Scrum Master) &
+		Estudiante responsable &
+		Organización de los sprints,
+		seguimiento del progreso,
+		identificación de impedimentos
+		y adaptación de las prácticas
+		de gestión ágil. \\ \hline
+		
+		Desarrollo
+		(Developers) &
+		Estudiante responsable &
+		Diseño de la arquitectura,
+		implementación del frontend y backend,
+		experimentación e integración de
+		Machine Learning, pruebas, despliegue
+		y documentación técnica. \\ \hline
+		
+		Acompañamiento académico &
+		Docentes y asesor académico &
+		Orientación académica, revisión
+		de avances, formulación de
+		observaciones y recomendaciones
+		para el desarrollo y documentación
+		del proyecto. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia. Las responsabilidades asociadas con Scrum corresponden a una adaptación metodológica al contexto individual del proyecto y no a una asignación formal de roles entre diferentes integrantes.
+	\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Herramientas de gestión y colaboración}
+\label{subsec:herramientas_gestion_colaboracion}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Herramientas de gestión y colaboración utilizadas en Rhyzome}
+	\label{tab:herramientas_gestion_rhyzome}
+	\small
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\rowcolor{gray!15}
+		\textbf{Herramienta} &
+		\textbf{Propósito} &
+		\textbf{Contribución al proyecto} \\ \hline
+		
+		ClickUp &
+		Gestión inicial del Product Backlog,
+		actividades e iteraciones. &
+		Organización de las primeras etapas
+		del proyecto y conservación de
+		los registros históricos. \\ \hline
+		
+		Jira &
+		Gestión de historias de usuario,
+		subtareas, sprints, estimaciones
+		y releases. &
+		Seguimiento del progreso,
+		control del alcance, trazabilidad
+		de actividades y generación de
+		indicadores de gestión ágil. \\ \hline
+		
+		Confluence &
+		Documentación técnica, metodológica
+		y funcional del proyecto. &
+		Consolidación de evidencias,
+		matrices de pruebas, decisiones
+		técnicas, registros de seguimiento,
+		revisiones y retrospectivas. \\ \hline
+		
+		GitHub &
+		Control de versiones y gestión
+		de repositorios de código fuente. &
+		Registro de cambios, organización
+		de ramas, revisión de modificaciones,
+		automatización de pruebas mediante
+		GitHub Actions y control de versiones
+		del informe académico. \\ \hline
+		
+	\end{tabularx}
+	\vspace{0.2cm}
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota.} Elaboración propia a partir de las herramientas utilizadas durante las diferentes etapas del proyecto.
+	\end{minipage}
+\end{table}
+
+Las herramientas facilitaron la conservación de evidencias y el control de versiones, aunque la integración entre Jira y GitHub no fue sistemática para todos los cambios.
+
+\FloatBarrier
+
+\subsection{Adaptación de Scrum al contexto académico}
+\label{subsec:adaptacion_scrum_contexto_academico}
+
+La adaptación de Scrum permitió organizar incrementos, inspeccionar resultados y ajustar prioridades conforme a los compromisos académicos \parencite{schwaber2020}. Sus limitaciones incluyen la concentración de responsabilidades, la documentación retrospectiva de parte del trabajo y la ausencia de evidencia de todos los eventos formales de un equipo Scrum.
+
+En conjunto, la gestión proporcionó una base de planificación y trazabilidad para la consolidación de Rhyzome V2 y su validación técnica. Los resultados de pruebas se desarrollan en el capítulo siguiente; el cierre académico definitivo queda condicionado a la verificación de la HU-35 y la publicación del Release 6.0.
+\FloatBarrier
