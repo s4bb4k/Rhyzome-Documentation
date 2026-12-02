@@ -1,120 +1,651 @@
+% ==============================================================================================
 \chapter{Pruebas y Validación del Sistema}
 \label{cap:06_pruebas_validacion}
+% ==============================================================================================
 
+Este capítulo presenta la estrategia de pruebas y validación aplicada al prototipo Rhyzome, con el propósito de verificar el cumplimiento de los requisitos funcionales y técnicos establecidos para la versión definitiva del sistema.
+
+El proceso de validación comprende la evaluación de las funcionalidades del prototipo, los algoritmos de generación procedural, la integración del componente de aprendizaje
+automático, la comunicación entre los servicios, las pruebas automatizadas y el comportamiento del sistema en los entornos de ejecución.
+
+Las evidencias obtenidas durante este proceso se encuentran registradas en las herramientas de gestión del proyecto, los repositorios de código fuente y la documentación
+técnica asociada a las actividades de validación.
+
+% ==============================================================================================
 \section{Plan de pruebas}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:plan_pruebas}
+% ==============================================================================================
 
-\section{Cobertura de pruebas}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+El plan de pruebas de Rhyzome establece las actividades de verificación y validación necesarias para comprobar el cumplimiento de los requisitos funcionales y técnicos del
+prototipo. Su definición se realizó de manera incremental durante el desarrollo del proyecto, incorporando pruebas automatizadas, verificaciones funcionales y evaluaciones
+de integración de los diferentes componentes del sistema.
 
-\section{Matriz de trazabilidad entre requisitos y pruebas}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+La consolidación del proceso de validación se realizó durante el Sprint 3, mediante la historia de usuario HU-37, correspondiente a la validación de la versión definitiva
+del prototipo. Este proceso permitió organizar los casos de prueba, establecer los criterios de validación y consolidar las evidencias obtenidas durante el desarrollo
+de Rhyzome.
 
-\begin{table}[htbp]\centering
-\caption{Matriz de trazabilidad (ejemplo editable)}\label{tab:trazabilidad}
-\begin{tabularx}{\textwidth}{@{}lXll@{}}\toprule
-Requisito & Caso de prueba & Resultado & Evidencia \\\midrule
-HU-XX & TC-XX: descripción & Pendiente & EV-XX \\\bottomrule
-\end{tabularx}\end{table}
+% ==============================================================================================
+\subsection{Objetivo y alcance de las pruebas}
+\label{subsec:objetivo_alcance_pruebas}
+% ==============================================================================================
 
-\section{Resultados de las pruebas}
+El objetivo de las pruebas es verificar que Rhyzome cumpla los requisitos funcionales y técnicos establecidos para el prototipo, comprobando el comportamiento de sus
+componentes de manera individual y su funcionamiento integrado.
+
+La validación comprende la generación procedural de mapas bidimensionales, la clasificación de complejidad mediante aprendizaje automático, la generación adaptativa, el
+cálculo de métricas estructurales, la gestión de usuarios y mapas, así como la comunicación entre los servicios que conforman la arquitectura del sistema.
+
+El alcance de las pruebas fue definido durante la preparación del entorno y de la matriz de validación final, correspondiente a la subtarea HU-99. Esta planificación permitió identificar los componentes, las funcionalidades y los aspectos técnicos que debían ser considerados durante la validación del prototipo.
+
+La Tabla~\ref{tab:alcance_pruebas} presenta los componentes incluidos en el alcance del plan de pruebas y los aspectos considerados para su verificación.
 
 \begin{table}[htbp]
-    \centering
-
-    \caption{Matriz de verificación de la integración del componente inteligente}
-    \label{tab:resultados_integracion_ia}
-
-    \renewcommand{\arraystretch}{1.2}
-
-    \begin{tabularx}{\textwidth}{
-        |>{\raggedright\arraybackslash}p{3cm}|
-         >{\raggedright\arraybackslash}X|
-         >{\raggedright\arraybackslash}X|
-    }
-        \hline
-
-        \rowcolor{gray!15}
-        \textbf{Componente} &
-        \textbf{Comportamiento esperado} &
-        \textbf{Evidencia por vincular} \\
-
-        \hline
-
-        \textbf{Configuración de complejidad} &
-        Selección del nivel de complejidad requerido
-        desde la interfaz. &
-        Panel principal y solicitudes de generación. \\
-
-        \hline
-
-        \textbf{Generación procedural} &
-        Construcción de escenarios candidatos a
-        partir de los parámetros establecidos. &
-        Mapas generados y pruebas funcionales
-        de los algoritmos. \\
-
-        \hline
-
-        \textbf{Extracción de características} &
-        Obtención de representaciones numéricas
-        de los mapas candidatos. &
-        Código fuente y pruebas del procesamiento
-        de características. \\
-
-        \hline
-
-        \textbf{Clasificación ML} &
-        Estimación del nivel de complejidad de
-        los escenarios generados. &
-        Resultados experimentales y pruebas de
-        clasificación. \\
-
-        \hline
-
-        \textbf{Selección adaptativa} &
-        Selección de un escenario considerando
-        la complejidad solicitada y los resultados
-        de evaluación. &
-        Respuestas del servicio de generación
-        adaptativa. \\
-
-        \hline
-
-        \textbf{Evaluación estructural} &
-        Obtención de métricas asociadas a las
-        propiedades del mapa. &
-        Resultados de evaluación y pruebas
-        de cálculo de métricas. \\
-
-        \hline
-
-        \textbf{Integración de servicios} &
-        Intercambio de información entre el
-        frontend y el backend. &
-        Pruebas de integración y respuestas
-        de la API REST. \\
-
-        \hline
-
-        \textbf{Presentación de resultados} &
-        Visualización del escenario y de la
-        información proporcionada por el backend. &
-        Capturas del prototipo y pruebas
-        funcionales de la interfaz. \\
-
-        \hline
-
-    \end{tabularx}
-
-    \par\smallskip
-    \raggedright
-
-    \textit{Nota.} Matriz de planificación de la verificación. Los resultados y evidencias específicas deben incorporarse a partir de la ejecución registrada.
-
+	\centering
+	\caption{Alcance del plan de pruebas de Rhyzome}
+	\label{tab:alcance_pruebas}
+	
+	\renewcommand{\arraystretch}{1.2}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{3.5cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Componente} &
+		\textbf{Aspectos evaluados} &
+		\textbf{Propósito de la validación} \\
+		
+		\hline
+		
+		\textbf{Autenticación y acceso} &
+		Registro, inicio de sesión, recuperación de
+		contraseña y protección de rutas. &
+		Verificar el acceso autorizado a las
+		funcionalidades del sistema. \\
+		
+		\hline
+		
+		\textbf{Generación procedural} &
+		Perlin Noise, autómatas celulares, parámetros
+		de generación y semillas. &
+		Comprobar la construcción de mapas y la
+		reproducibilidad de los resultados. \\
+		
+		\hline
+		
+		\textbf{Componente inteligente} &
+		Extracción de características, clasificación
+		de complejidad y generación adaptativa. &
+		Verificar la integración de los modelos
+		de aprendizaje automático con los
+		algoritmos procedurales. \\
+		
+		\hline
+		
+		\textbf{Métricas estructurales} &
+		Cálculo y presentación de indicadores
+		asociados a las propiedades de los mapas. &
+		Comprobar la consistencia de los indicadores
+		utilizados para caracterizar los escenarios
+		generados. \\
+		
+		\hline
+		
+		\textbf{Servicios REST} &
+		Endpoints, parámetros de entrada,
+		estructuras de respuesta y manejo de errores. &
+		Verificar el cumplimiento de los contratos
+		de comunicación del backend. \\
+		
+		\hline
+		
+		\textbf{Interfaz de usuario} &
+		Configuración de parámetros, visualización
+		de mapas y presentación de resultados. &
+		Comprobar el funcionamiento de las
+		funcionalidades disponibles en el frontend. \\
+		
+		\hline
+		
+		\textbf{Persistencia de información} &
+		Almacenamiento y consulta de mapas
+		asociados al usuario. &
+		Verificar la disponibilidad y recuperación
+		de la información registrada. \\
+		
+		\hline
+		
+		\textbf{Integración de componentes} &
+		Comunicación entre frontend, backend
+		y servicios de autenticación y persistencia. &
+		Comprobar el funcionamiento conjunto
+		de los componentes del sistema. \\
+		
+		\hline
+		
+		\textbf{Calidad técnica} &
+		Pruebas automatizadas, regresión
+		y cobertura de código. &
+		Evaluar la estabilidad del software
+		y detectar posibles defectos derivados
+		de los cambios implementados. \\
+		
+		\hline
+		
+		\textbf{Rendimiento} &
+		Tiempos de respuesta y generación de mapas
+		en los entornos local y de producción. &
+		Caracterizar el comportamiento del
+		prototipo bajo las condiciones de
+		ejecución evaluadas. \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir del alcance de validación establecido en las historias de usuario HU-37 y HU-99.
+	
 \end{table}
-\FloatBarrier
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
 
-\section{Pruebas con usuarios (si aplica)}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\FloatBarrier
+
+El alcance de la validación se limita a las funcionalidades implementadas en Rhyzome y a las condiciones de ejecución consideradas durante el desarrollo del proyecto. Las
+mediciones de rendimiento tienen un carácter exploratorio y no constituyen una certificación de capacidad, escalabilidad o disponibilidad del sistema.
+
+Asimismo, la verificación de los mecanismos de autenticación y protección de rutas se concentra en su comportamiento funcional y no pretende sustituir una auditoría especializada de seguridad.
+
+La evaluación experimental de los modelos de aprendizaje automático se aborda en el Capítulo~\ref{cap:04_modelo_ia}. Por consiguiente, las pruebas descritas en este capítulo
+se concentran en verificar su funcionamiento e integración dentro del prototipo, evitando duplicar los resultados correspondientes al entrenamiento y selección de los modelos.
+
+% ==============================================================================================
+\subsection{Estrategia y tipos de pruebas}
+\label{subsec:estrategia_tipos_pruebas}
+% ==============================================================================================
+
+La estrategia de pruebas de Rhyzome se desarrolló mediante un enfoque incremental e iterativo, articulado con la metodología Scrum descrita en el capítulo anterior. Las actividades de verificación se incorporaron durante el desarrollo de las funcionalidades, permitiendo identificar defectos, validar los cambios implementados y comprobar la estabilidad de los componentes del sistema.
+
+La estrategia combina pruebas automatizadas y verificaciones manuales, considerando tanto el comportamiento individual de los componentes como su funcionamiento integrado.
+Esta combinación permite evaluar diferentes aspectos del prototipo, desde la lógica interna de los algoritmos hasta la interacción del usuario con la aplicación.
+
+Durante la evolución del sistema se incorporaron pruebas unitarias, funcionales, de integración, de servicios REST, de regresión y de rendimiento. Adicionalmente, se realizaron verificaciones específicas para comprobar la integración del componente de aprendizaje automático con los algoritmos de generación procedural.
+
+La Tabla~\ref{tab:estrategia_tipos_pruebas} presenta los tipos de pruebas considerados, su propósito y su aplicación dentro de Rhyzome.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Estrategia y tipos de pruebas aplicados en Rhyzome}
+	\label{tab:estrategia_tipos_pruebas}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{3.2cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Tipo de prueba} &
+		\textbf{Propósito} &
+		\textbf{Aplicación en Rhyzome} \\
+		
+		\hline
+		
+		\textbf{Pruebas unitarias} &
+		Verificar el comportamiento individual de
+		funciones, módulos y componentes de software. &
+		Algoritmos de generación procedural, validación
+		de parámetros, cálculo de métricas y componentes
+		del frontend. \\
+		
+		\hline
+		
+		\textbf{Pruebas funcionales} &
+		Comprobar el cumplimiento de los requisitos
+		funcionales desde la perspectiva del usuario. &
+		Autenticación, generación de mapas, configuración
+		de parámetros, visualización de resultados
+		y consulta de mapas almacenados. \\
+		
+		\hline
+		
+		\textbf{Pruebas de integración} &
+		Verificar la interacción y el intercambio
+		de información entre los componentes
+		del sistema. &
+		Comunicación entre frontend y backend,
+		integración con los servicios de autenticación
+		y persistencia, y procesamiento de las
+		solicitudes de generación. \\
+		
+		\hline
+		
+		\textbf{Pruebas de API REST} &
+		Comprobar el cumplimiento de los contratos
+		de comunicación de los servicios expuestos. &
+		Validación de endpoints, parámetros de entrada,
+		códigos de estado HTTP, estructuras JSON
+		y manejo de errores. \\
+		
+		\hline
+		
+		\textbf{Pruebas de regresión} &
+		Comprobar que los cambios implementados
+		no afecten negativamente las funcionalidades
+		previamente verificadas. &
+		Ejecución de las suites de pruebas automatizadas
+		después de modificaciones en los componentes
+		del backend y frontend. \\
+		
+		\hline
+		
+		\textbf{Pruebas de rendimiento} &
+		Caracterizar los tiempos de respuesta del
+		sistema bajo las condiciones de ejecución
+		evaluadas. &
+		Medición de tiempos de respuesta de los
+		servicios REST y de generación adaptativa
+		en los entornos local y de producción. \\
+		
+		\hline
+		
+		\textbf{Validación de la integración del
+			componente inteligente} &
+		Comprobar el funcionamiento de los modelos
+		de aprendizaje automático dentro del flujo
+		de generación de mapas. &
+		Extracción de características, predicción
+		de complejidad, evaluación de candidatos
+		y selección adaptativa de escenarios. \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir de las actividades de verificación y validación realizadas durante el desarrollo de Rhyzome.
+	
+\end{table}
+
+\FloatBarrier
+
+Las pruebas automatizadas se implementaron mediante Pytest para el backend y Vitest para el frontend. Su ejecución se incorporó a los flujos de integración continua mediante GitHub Actions, facilitando la detección de errores y la verificación de los cambios realizados en los repositorios de código fuente.
+
+Las verificaciones manuales complementaron las pruebas automatizadas mediante la interacción directa con el prototipo y la ejecución de solicitudes a los servicios REST utilizando Postman. Estas actividades permitieron comprobar el comportamiento funcional del sistema, la presentación de los mapas generados y la consistencia de las respuestas proporcionadas por el backend.
+
+La validación del componente inteligente se concentró en comprobar la correcta incorporación de los modelos seleccionados al flujo de generación adaptativa. Esta actividad es complementaria a la evaluación experimental presentada en el Capítulo~\ref{cap:04_modelo_ia}, dado que su propósito es verificar el funcionamiento del modelo dentro del sistema y no repetir el proceso de entrenamiento o selección de clasificadores.
+
+Finalmente, durante la validación de la versión definitiva del prototipo se consolidaron los resultados y las evidencias de las pruebas realizadas. La documentación de estas actividades en Jira, Confluence y los repositorios de código fuente permitió establecer la trazabilidad entre las funcionalidades implementadas, los criterios de aceptación y las verificaciones correspondientes.
+
+% ==============================================================================================
+\subsection{Entornos y herramientas de prueba}
+\label{subsec:entornos_herramientas_pruebas}
+% ==============================================================================================
+
+Las actividades de verificación y validación de Rhyzome se realizaron en los entornos local y de producción, utilizando herramientas de automatización, ejecución de pruebas y gestión de evidencias. Esta distribución permitió comprobar el comportamiento del sistema durante su desarrollo y verificar su funcionamiento en la infraestructura de despliegue.
+
+\subsubsection{Entorno local}
+
+El entorno local se utilizó principalmente para el desarrollo, la ejecución de pruebas automatizadas, la depuración de errores y la validación de los cambios implementados antes de su incorporación a los repositorios de código fuente.
+
+El backend se ejecutó mediante Flask, utilizando el puerto 5000, mientras que el frontend se ejecutó mediante el servidor de desarrollo de Vite, utilizando el puerto 5173. La configuración de este entorno permitió verificar los algoritmos de generación procedural, la integración del componente inteligente, los servicios REST y la comunicación entre los componentes de la aplicación.
+
+Adicionalmente, se realizaron mediciones de los tiempos de respuesta de los servicios con el propósito de caracterizar el comportamiento del sistema en condiciones de desarrollo.
+
+\subsubsection{Entorno de producción}
+
+El entorno de producción corresponde a la infraestructura utilizada para publicar la versión definitiva del prototipo. El frontend se encuentra desplegado en Vercel, el backend en Render y los servicios de autenticación y persistencia se encuentran gestionados mediante Supabase.
+
+En este entorno se realizaron verificaciones orientadas a comprobar la disponibilidad de los servicios, la comunicación entre los componentes desplegados y el funcionamiento de las funcionalidades del prototipo.
+
+Asimismo, se realizaron mediciones de los tiempos de respuesta para identificar diferencias respecto al entorno local y analizar las condiciones asociadas a la infraestructura de despliegue, incluyendo el arranque en frío (\textit{cold start}) del backend.
+
+Los resultados de estas mediciones se presentan en la Sección~\ref{subsec:resultados_rendimiento}, mientras que la configuración de la infraestructura se describe en el capítulo correspondiente al despliegue del sistema.
+
+\subsubsection{Herramientas de prueba y trazabilidad}
+
+Para la ejecución, automatización y documentación de las actividades de validación se utilizaron herramientas especializadas, seleccionadas de acuerdo con las tecnologías empleadas en el desarrollo del prototipo.
+
+La Tabla~\ref{tab:herramientas_pruebas} presenta las herramientas utilizadas y su aplicación dentro del proceso de verificación y validación de Rhyzome.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Herramientas utilizadas en el proceso de pruebas}
+	\label{tab:herramientas_pruebas}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{2.8cm}|
+			>{\raggedright\arraybackslash}p{3.5cm}|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Herramienta} &
+		\textbf{Propósito} &
+		\textbf{Aplicación en Rhyzome} \\
+		
+		\hline
+		
+		\textbf{Pytest} &
+		Automatización de pruebas del backend. &
+		Ejecución de pruebas unitarias, de integración
+		y regresión sobre los algoritmos, servicios
+		y componentes desarrollados en Python. \\
+		
+		\hline
+		
+		\textbf{Vitest} &
+		Automatización de pruebas del frontend. &
+		Verificación de componentes, servicios y
+		funcionalidades implementadas mediante React. \\
+		
+		\hline
+		
+		\textbf{Postman} &
+		Validación de servicios REST. &
+		Ejecución de solicitudes HTTP, verificación
+		de parámetros, estructuras JSON, códigos
+		de estado y tiempos de respuesta. \\
+		
+		\hline
+		
+		\textbf{GitHub Actions} &
+		Integración continua. &
+		Automatización de la ejecución de pruebas
+		y verificación de los cambios incorporados
+		en los repositorios del proyecto. \\
+		
+		\hline
+		
+		\textbf{GitHub} &
+		Control de versiones y trazabilidad técnica. &
+		Registro del código fuente, cambios,
+		solicitudes de incorporación de código
+		y resultados de integración continua. \\
+		
+		\hline
+		
+		\textbf{Jira} &
+		Gestión y seguimiento de actividades. &
+		Asociación de historias de usuario,
+		tareas técnicas, criterios de aceptación
+		y actividades de validación. \\
+		
+		\hline
+		
+		\textbf{Confluence} &
+		Documentación de pruebas y evidencias. &
+		Consolidación de matrices de validación,
+		resultados, hallazgos y evidencias
+		obtenidas durante las pruebas. \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir de las herramientas utilizadas durante el desarrollo y la validación de Rhyzome.
+	
+\end{table}
+
+\FloatBarrier
+
+La utilización conjunta de estas herramientas permitió complementar las verificaciones automatizadas con pruebas manuales y mantener la trazabilidad entre los cambios implementados, los criterios de aceptación y los resultados obtenidos.
+
+Los resultados de las pruebas automatizadas se encuentran asociados a las ejecuciones registradas en GitHub Actions, mientras que las verificaciones funcionales y las evidencias de validación se consolidaron mediante Jira y Confluence.
+
+% ==============================================================================================
+\subsection{Criterios de aceptación}
+\label{subsec:criterios_aceptacion_pruebas}
+% ==============================================================================================
+
+Los criterios de aceptación del proceso de pruebas establecen las condiciones utilizadas para determinar si el comportamiento del sistema corresponde a los requisitos funcionales y técnicos definidos para Rhyzome.
+
+La evaluación de los casos de prueba se realiza mediante la comparación entre el resultado esperado y el resultado obtenido durante su ejecución. Una prueba se considera
+satisfactoria cuando el comportamiento observado cumple las condiciones establecidas y no presenta defectos que comprometan la funcionalidad evaluada.
+
+La Tabla~\ref{tab:criterios_aceptacion_pruebas} presenta los criterios generales considerados durante la verificación y validación del prototipo.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Criterios generales de aceptación de las pruebas}
+	\label{tab:criterios_aceptacion_pruebas}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{3.5cm}|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Criterio} &
+		\textbf{Condición de aceptación} \\
+		
+		\hline
+		
+		\textbf{Cumplimiento funcional} &
+		El comportamiento observado corresponde
+		al requisito funcional y al resultado
+		esperado del caso de prueba. \\
+		
+		\hline
+		
+		\textbf{Consistencia de resultados} &
+		Los datos, métricas y estructuras generadas
+		cumplen las condiciones establecidas para
+		la funcionalidad evaluada. \\
+		
+		\hline
+		
+		\textbf{Integración de componentes} &
+		Los componentes intercambian información
+		de acuerdo con los contratos y flujos
+		definidos en la arquitectura del sistema. \\
+		
+		\hline
+		
+		\textbf{Manejo de errores} &
+		El sistema responde de manera controlada
+		ante parámetros inválidos o condiciones
+		de ejecución no permitidas. \\
+		
+		\hline
+		
+		\textbf{Estabilidad funcional} &
+		Los cambios implementados no introducen
+		defectos que afecten las funcionalidades
+		previamente verificadas. \\
+		
+		\hline
+		
+		\textbf{Integración del componente inteligente} &
+		El sistema ejecuta la extracción de
+		características, la clasificación de
+		complejidad y la selección adaptativa
+		conforme al flujo definido. \\
+		
+		\hline
+		
+		\textbf{Evidencia verificable} &
+		El resultado de la prueba cuenta con un
+		registro que permite comprobar su ejecución
+		y relacionarlo con la funcionalidad evaluada. \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir de los criterios de aceptación de las historias de usuario y las actividades de validación de Rhyzome.
+	
+\end{table}
+
+\FloatBarrier
+
+Los criterios específicos de aceptación se encuentran asociados a las historias de usuario gestionadas en Jira. Estos establecen las condiciones particulares que deben
+cumplirse para considerar satisfactoria la implementación de cada funcionalidad.
+
+La validación de dichos criterios se realiza mediante los casos de prueba correspondientes, cuyos resultados y evidencias permiten establecer la trazabilidad entre los requisitos, la implementación y la verificación del sistema.
+
+Asimismo, el proceso de aceptación se articula con la Definition of Done (DoD) presentada en el capítulo anterior, particularmente con las condiciones relacionadas con el cumplimiento funcional, la calidad técnica, la ejecución de pruebas y la documentación de evidencias.
+
+La aprobación de un caso de prueba constituye una evidencia del cumplimiento de la condición evaluada, pero no implica por sí sola la finalización de una historia de usuario. Para considerar una historia terminada, deben satisfacerse sus criterios de aceptación y las condiciones establecidas en la Definition of Done.
+
+En cuanto al rendimiento, las mediciones realizadas permiten caracterizar los tiempos de respuesta del prototipo. En ausencia de umbrales de aceptación formalmente establecidos, estos resultados se analizan de manera descriptiva y no como una certificación del rendimiento del sistema.
+
+La matriz de trazabilidad presentada en la Sección~\ref{sec:trazabilidad_requisitos_pruebas} establece la relación entre los requisitos, los casos de prueba, los resultados obtenidos y las evidencias correspondientes.
+
+% ==============================================================================================
+\section{Cobertura de pruebas}
+\label{sec:cobertura_pruebas}
+% ==============================================================================================
+
+\subsection{Cobertura funcional}
+\label{subsec:cobertura_funcional}
+
+% Identificar las funcionalidades evaluadas.
+% Autenticación.
+% Generación procedural.
+% Generación adaptativa.
+% Métricas estructurales.
+% Visualización de mapas.
+% Consulta de mapas.
+% Protección de rutas.
+
+\subsection{Cobertura de código del backend}
+\label{subsec:cobertura_backend}
+
+% Incorporar reporte final de Pytest.
+% Indicar porcentaje real de cobertura.
+% Identificar módulos principales evaluados.
+% Incorporar evidencia de GitHub Actions.
+
+\subsection{Cobertura de pruebas del frontend}
+\label{subsec:cobertura_frontend}
+
+% Incorporar resultados finales de Vitest.
+% Identificar componentes y servicios evaluados.
+% Incorporar porcentaje de cobertura si está disponible.
+% Incorporar evidencia de GitHub Actions.
+
+% ==============================================================================================
+\section{Matriz de trazabilidad entre requisitos y pruebas}
+\label{sec:trazabilidad_requisitos_pruebas}
+% ==============================================================================================
+
+% Relacionar requisitos e historias de usuario
+% con los casos de prueba ejecutados.
+%
+% Columnas sugeridas:
+% Requisito o HU.
+% Caso de prueba.
+% Resultado.
+% Evidencia.
+%
+% Mantener el formato de tablas utilizado
+% en los capítulos anteriores.
+
+% ==============================================================================================
+\section{Resultados de las pruebas}
+\label{sec:resultados_pruebas}
+% ==============================================================================================
+
+\subsection{Resultados de las pruebas funcionales}
+\label{subsec:resultados_pruebas_funcionales}
+
+% Incorporar matriz de validación funcional.
+% Utilizar las evidencias de HU-100.
+% Presentar resultados y observaciones.
+
+\subsection{Resultados de las pruebas de integración y API REST}
+\label{subsec:resultados_integracion_api}
+
+% Incorporar resultados de Postman.
+% Validar contratos de solicitud y respuesta.
+% Verificar comunicación frontend-backend.
+% Presentar resultados de los endpoints principales.
+
+\subsection{Validación de la generación procedural y el componente inteligente}
+\label{subsec:validacion_procedural_ia}
+
+% Incorporar resultados de HU-101.
+% Incorporar matriz TC-GPML.
+% Validar Perlin Noise y autómatas celulares.
+% Validar reproducibilidad.
+% Validar clasificación de complejidad.
+% Validar selección adaptativa.
+% Validar métricas estructurales.
+%
+% Incorporar aquí la matriz de verificación
+% de integración del componente inteligente
+% trasladada desde el capítulo 3.
+
+\subsection{Resultados de las pruebas automatizadas}
+\label{subsec:resultados_pruebas_automatizadas}
+
+% Presentar resultados de Pytest y Vitest.
+% Cantidad de pruebas aprobadas y fallidas.
+% Evidencias de ejecución en GitHub Actions.
+% Evitar repetir los porcentajes de cobertura
+% presentados en la sección 6.2.
+
+\subsection{Resultados de las pruebas de rendimiento}
+\label{subsec:resultados_rendimiento}
+
+% Utilizar las evidencias de HU-78.
+% Comparar tiempos de respuesta local y producción.
+% Analizar el comportamiento del cold start.
+% Analizar el efecto de la generación adaptativa.
+% Identificar las restricciones de infraestructura.
+
+\subsection{Hallazgos y limitaciones}
+\label{subsec:hallazgos_limitaciones_pruebas}
+
+% Documentar incidencias identificadas.
+% Describir las correcciones implementadas.
+% Identificar limitaciones que permanecen.
+% Establecer el alcance de los resultados obtenidos.
+
+% ==============================================================================================
+\section{Pruebas con usuarios}
+\label{sec:pruebas_usuarios}
+% ==============================================================================================
+
+% Determinar si se realizaron pruebas con usuarios externos.
+%
+% Si se realizaron:
+% - Participantes.
+% - Metodología.
+% - Escenarios evaluados.
+% - Resultados.
+%
+% Si no se realizaron:
+% - Justificar el alcance de la validación técnica.
+% - Reconocer la ausencia de evaluación con usuarios.
+% - Proponer esta actividad como trabajo futuro.
+
+\FloatBarrier
