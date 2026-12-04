@@ -1,184 +1,17 @@
-% ==============================================================================================
-\chapter{Pruebas y Validación del Sistema}
+\chapter{Pruebas y Validación de la Aplicación Inteligente}
 \label{cap:06_pruebas_validacion}
-% ==============================================================================================
 
-Este capítulo presenta la estrategia de pruebas y validación aplicada al prototipo Rhyzome, con el propósito de verificar el cumplimiento de los requisitos funcionales y técnicos establecidos para la versión definitiva del sistema.
+Este capítulo presenta la planeación, las evidencias de diseño, codificación y ejecución, los resultados y el análisis de las pruebas de Rhyzome V2. La validación técnica se complementa con una evaluación exploratoria con usuarios. Se distingue la comprobación funcional del componente inteligente de la evaluación estadística de los modelos.
 
-El proceso de validación comprende la evaluación de las funcionalidades del prototipo, los algoritmos de generación procedural, la integración del componente de aprendizaje
-automático, la comunicación entre los servicios, las pruebas automatizadas y el comportamiento del sistema en los entornos de ejecución.
-
-Las evidencias obtenidas durante este proceso se encuentran registradas en las herramientas de gestión del proyecto, los repositorios de código fuente y la documentación
-técnica asociada a las actividades de validación.
-
-% ==============================================================================================
-\section{Plan de pruebas}
+\section{Planeación de pruebas}
 \label{sec:plan_pruebas}
-% ==============================================================================================
-
-El plan de pruebas de Rhyzome establece las actividades de verificación y validación necesarias para comprobar el cumplimiento de los requisitos funcionales y técnicos del
-prototipo. Su definición se realizó de manera incremental durante el desarrollo del proyecto, incorporando pruebas automatizadas, verificaciones funcionales y evaluaciones
-de integración de los diferentes componentes del sistema.
-
-La consolidación del proceso de validación se realizó durante el Sprint 3, mediante la historia de usuario HU-37, correspondiente a la validación de la versión definitiva
-del prototipo. Este proceso permitió organizar los casos de prueba, establecer los criterios de validación y consolidar las evidencias obtenidas durante el desarrollo
-de Rhyzome.
-
-% ==============================================================================================
 \subsection{Objetivo y alcance de las pruebas}
 \label{subsec:objetivo_alcance_pruebas}
-% ==============================================================================================
+La planeación se orientó a verificar la generación procedural de los cuatro terrenos, la configuración de parámetros, la reproducibilidad, la clasificación de complejidad, la selección adaptativa, las métricas, la autenticación y la gestión de mapas. También se consideraron la comunicación REST, la representación gráfica y los tiempos de respuesta. No se planteó una auditoría de seguridad ni una evaluación de carga o escalabilidad.
 
-El objetivo de las pruebas es verificar que Rhyzome cumpla los requisitos funcionales y técnicos establecidos para el prototipo, comprobando el comportamiento de sus
-componentes de manera individual y su funcionamiento integrado.
-
-La validación comprende la generación procedural de mapas bidimensionales, la clasificación de complejidad mediante aprendizaje automático, la generación adaptativa, el
-cálculo de métricas estructurales, la gestión de usuarios y mapas, así como la comunicación entre los servicios que conforman la arquitectura del sistema.
-
-El alcance de las pruebas fue definido durante la preparación del entorno y de la matriz de validación final, correspondiente a la subtarea HU-99. Esta planificación permitió identificar los componentes, las funcionalidades y los aspectos técnicos que debían ser considerados durante la validación del prototipo.
-
-La Tabla~\ref{tab:alcance_pruebas} presenta los componentes incluidos en el alcance del plan de pruebas y los aspectos considerados para su verificación.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Alcance del plan de pruebas de Rhyzome}
-	\label{tab:alcance_pruebas}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.5cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\raggedright\arraybackslash}X|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Componente} &
-		\textbf{Aspectos evaluados} &
-		\textbf{Propósito de la validación} \\
-		
-		\hline
-		
-		\textbf{Autenticación y acceso} &
-		Registro, inicio de sesión, recuperación de
-		contraseña y protección de rutas. &
-		Verificar el acceso autorizado a las
-		funcionalidades del sistema. \\
-		
-		\hline
-		
-		\textbf{Generación procedural} &
-		Perlin Noise, autómatas celulares, parámetros
-		de generación y semillas. &
-		Comprobar la construcción de mapas y la
-		reproducibilidad de los resultados. \\
-		
-		\hline
-		
-		\textbf{Componente inteligente} &
-		Extracción de características, clasificación
-		de complejidad y generación adaptativa. &
-		Verificar la integración de los modelos
-		de aprendizaje automático con los
-		algoritmos procedurales. \\
-		
-		\hline
-		
-		\textbf{Métricas estructurales} &
-		Cálculo y presentación de indicadores
-		asociados a las propiedades de los mapas. &
-		Comprobar la consistencia de los indicadores
-		utilizados para caracterizar los escenarios
-		generados. \\
-		
-		\hline
-		
-		\textbf{Servicios REST} &
-		Endpoints, parámetros de entrada,
-		estructuras de respuesta y manejo de errores. &
-		Verificar el cumplimiento de los contratos
-		de comunicación del backend. \\
-		
-		\hline
-		
-		\textbf{Interfaz de usuario} &
-		Configuración de parámetros, visualización
-		de mapas y presentación de resultados. &
-		Comprobar el funcionamiento de las
-		funcionalidades disponibles en el frontend. \\
-		
-		\hline
-		
-		\textbf{Persistencia de información} &
-		Almacenamiento y consulta de mapas
-		asociados al usuario. &
-		Verificar la disponibilidad y recuperación
-		de la información registrada. \\
-		
-		\hline
-		
-		\textbf{Integración de componentes} &
-		Comunicación entre frontend, backend
-		y servicios de autenticación y persistencia. &
-		Comprobar el funcionamiento conjunto
-		de los componentes del sistema. \\
-		
-		\hline
-		
-		\textbf{Calidad técnica} &
-		Pruebas automatizadas, regresión
-		y cobertura de código. &
-		Evaluar la estabilidad del software
-		y detectar posibles defectos derivados
-		de los cambios implementados. \\
-		
-		\hline
-		
-		\textbf{Rendimiento} &
-		Tiempos de respuesta y generación de mapas
-		en los entornos local y de producción. &
-		Caracterizar el comportamiento del
-		prototipo bajo las condiciones de
-		ejecución evaluadas. \\
-		
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del alcance de validación establecido en las historias de usuario HU-37 y HU-99.
-	
-\end{table}
-
-\FloatBarrier
-
-El alcance de la validación se limita a las funcionalidades implementadas en Rhyzome y a las condiciones de ejecución consideradas durante el desarrollo del proyecto. Las
-mediciones de rendimiento tienen un carácter exploratorio y no constituyen una certificación de capacidad, escalabilidad o disponibilidad del sistema.
-
-Asimismo, la verificación de los mecanismos de autenticación y protección de rutas se concentra en su comportamiento funcional y no pretende sustituir una auditoría especializada de seguridad.
-
-La evaluación experimental de los modelos de aprendizaje automático se aborda en el Capítulo~\ref{cap:04_modelo_ia}. Por consiguiente, las pruebas descritas en este capítulo
-se concentran en verificar su funcionamiento e integración dentro del prototipo, evitando duplicar los resultados correspondientes al entrenamiento y selección de los modelos.
-
-% ==============================================================================================
 \subsection{Estrategia y tipos de pruebas}
 \label{subsec:estrategia_tipos_pruebas}
-% ==============================================================================================
-
-La estrategia de pruebas de Rhyzome se desarrolló mediante un enfoque incremental e iterativo, articulado con la metodología Scrum descrita en el capítulo anterior. Las actividades de verificación se incorporaron durante el desarrollo de las funcionalidades, permitiendo identificar defectos, validar los cambios implementados y comprobar la estabilidad de los componentes del sistema.
-
-La estrategia combina pruebas automatizadas y verificaciones manuales, considerando tanto el comportamiento individual de los componentes como su funcionamiento integrado.
-Esta combinación permite evaluar diferentes aspectos del prototipo, desde la lógica interna de los algoritmos hasta la interacción del usuario con la aplicación.
-
-Durante la evolución del sistema se incorporaron pruebas unitarias, funcionales, de integración, de servicios REST, de regresión y de rendimiento. Adicionalmente, se realizaron verificaciones específicas para comprobar la integración del componente de aprendizaje automático con los algoritmos de generación procedural.
-
-La Tabla~\ref{tab:estrategia_tipos_pruebas} presenta los tipos de pruebas considerados, su propósito y su aplicación dentro de Rhyzome.
-
+La estrategia se desarrolló de manera incremental durante las iteraciones Scrum, combinando verificaciones manuales y automatizadas. La Tabla~\ref{tab:estrategia_tipos_pruebas} resume los tipos de pruebas.
 \begin{table}[htbp]
 	\centering
 	\caption{Estrategia y tipos de pruebas aplicados en Rhyzome}
@@ -250,7 +83,7 @@ La Tabla~\ref{tab:estrategia_tipos_pruebas} presenta los tipos de pruebas consid
 		
 		\hline
 		
-		\textbf{Pruebas de rendimiento} &
+		\textbf{Pruebas de rendimiento (no funcionales)} &
 		Caracterizar los tiempos de respuesta del
 		sistema bajo las condiciones de ejecución
 		evaluadas. &
@@ -280,47 +113,10 @@ La Tabla~\ref{tab:estrategia_tipos_pruebas} presenta los tipos de pruebas consid
 	
 \end{table}
 
-\FloatBarrier
-
-Las pruebas automatizadas se implementaron mediante Pytest para el backend y Vitest para el frontend. Su ejecución se incorporó a los flujos de integración continua mediante GitHub Actions, facilitando la detección de errores y la verificación de los cambios realizados en los repositorios de código fuente.
-
-Las verificaciones manuales complementaron las pruebas automatizadas mediante la interacción directa con el prototipo y la ejecución de solicitudes a los servicios REST utilizando Postman. Estas actividades permitieron comprobar el comportamiento funcional del sistema, la presentación de los mapas generados y la consistencia de las respuestas proporcionadas por el backend.
-
-La validación del componente inteligente se concentró en comprobar la correcta incorporación de los modelos seleccionados al flujo de generación adaptativa. Esta actividad es complementaria a la evaluación experimental presentada en el Capítulo~\ref{cap:04_modelo_ia}, dado que su propósito es verificar el funcionamiento del modelo dentro del sistema y no repetir el proceso de entrenamiento o selección de clasificadores.
-
-Finalmente, durante la validación de la versión definitiva del prototipo se consolidaron los resultados y las evidencias de las pruebas realizadas. La documentación de estas actividades en Jira, Confluence y los repositorios de código fuente permitió establecer la trazabilidad entre las funcionalidades implementadas, los criterios de aceptación y las verificaciones correspondientes.
-
-% ==============================================================================================
+Las pruebas de rendimiento constituyen la validación no funcional considerada en este proyecto. Las pruebas de regresión y cobertura complementan la estrategia, sin constituir una garantía de ausencia de defectos.
 \subsection{Entornos y herramientas de prueba}
 \label{subsec:entornos_herramientas_pruebas}
-% ==============================================================================================
-
-Las actividades de verificación y validación de Rhyzome se realizaron en los entornos local y de producción, utilizando herramientas de automatización, ejecución de pruebas y gestión de evidencias. Esta distribución permitió comprobar el comportamiento del sistema durante su desarrollo y verificar su funcionamiento en la infraestructura de despliegue.
-
-\subsubsection{Entorno local}
-
-El entorno local se utilizó principalmente para el desarrollo, la ejecución de pruebas automatizadas, la depuración de errores y la validación de los cambios implementados antes de su incorporación a los repositorios de código fuente.
-
-El backend se ejecutó mediante Flask y el frontend mediante el servidor de desarrollo de Vite. La configuración de este entorno permitió verificar los algoritmos de generación procedural, la integración del componente inteligente, los servicios REST y la comunicación entre los componentes de la aplicación.
-
-Adicionalmente, se realizaron mediciones de los tiempos de respuesta de los servicios con el propósito de caracterizar el comportamiento del sistema en condiciones de desarrollo.
-
-\subsubsection{Entorno de producción}
-
-El entorno de producción corresponde a la infraestructura utilizada para publicar la versión definitiva del prototipo. El frontend se encuentra desplegado en Vercel, el backend en Render y los servicios de autenticación y persistencia se encuentran gestionados mediante Supabase.
-
-En este entorno se realizaron verificaciones orientadas a comprobar la disponibilidad de los servicios, la comunicación entre los componentes desplegados y el funcionamiento de las funcionalidades del prototipo.
-
-Asimismo, se realizaron mediciones de los tiempos de respuesta para identificar diferencias respecto al entorno local y analizar las condiciones asociadas a la infraestructura de despliegue, incluyendo el arranque en frío (\textit{cold start}) del backend.
-
-Los resultados de estas mediciones se presentan en la Sección~\ref{subsec:resultados_rendimiento}, mientras que la configuración de la infraestructura se describe en el capítulo correspondiente al despliegue del sistema.
-
-\subsubsection{Herramientas de prueba y trazabilidad}
-
-Para la ejecución, automatización y documentación de las actividades de validación se utilizaron herramientas especializadas, seleccionadas de acuerdo con las tecnologías empleadas en el desarrollo del prototipo.
-
-La Tabla~\ref{tab:herramientas_pruebas} presenta las herramientas utilizadas y su aplicación dentro del proceso de verificación y validación de Rhyzome.
-
+Se utilizaron un entorno local con Flask y React/Vite y un entorno desplegado con Render, Vercel y Supabase Auth. Los controles de disponibilidad se documentaron en Confluence 06.6 (ENT-01 a ENT-09). La configuración de los servicios se describe en el capítulo de despliegue.
 \begin{table}[htbp]
 	\centering
 	\caption{Herramientas utilizadas en el proceso de pruebas}
@@ -332,7 +128,7 @@ La Tabla~\ref{tab:herramientas_pruebas} presenta las herramientas utilizadas y s
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}p{2.8cm}|
-			>{\raggedright\arraybackslash}p{3.5cm}|
+			>{\raggedright\arraybackslash}p{3.7cm}|
 			>{\raggedright\arraybackslash}X|
 		}
 		\hline
@@ -408,158 +204,121 @@ La Tabla~\ref{tab:herramientas_pruebas} presenta las herramientas utilizadas y s
 	
 \end{table}
 
-\FloatBarrier
-
-La utilización conjunta de estas herramientas permitió complementar las verificaciones automatizadas con pruebas manuales y mantener la trazabilidad entre los cambios implementados, los criterios de aceptación y los resultados obtenidos.
-
-Los resultados de las pruebas automatizadas se encuentran asociados a las ejecuciones registradas en GitHub Actions, mientras que las verificaciones funcionales y las evidencias de validación se consolidaron mediante Jira y Confluence.
-
-% ==============================================================================================
 \subsection{Criterios de aceptación}
 \label{subsec:criterios_aceptacion_pruebas}
-% ==============================================================================================
-
-Los criterios de aceptación del proceso de pruebas establecen las condiciones utilizadas para determinar si el comportamiento del sistema corresponde a los requisitos funcionales y técnicos definidos para Rhyzome.
-
-La evaluación de los casos de prueba se realiza mediante la comparación entre el resultado esperado y el resultado obtenido durante su ejecución. Una prueba se considera
-satisfactoria cuando el comportamiento observado cumple las condiciones establecidas y no presenta defectos que comprometan la funcionalidad evaluada.
-
-La Tabla~\ref{tab:criterios_aceptacion_pruebas} presenta los criterios generales considerados durante la verificación y validación del prototipo.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Criterios generales de aceptación de las pruebas}
-	\label{tab:criterios_aceptacion_pruebas}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.5cm}|
-			>{\raggedright\arraybackslash}X|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Criterio} &
-		\textbf{Condición de aceptación} \\
-		
-		\hline
-		
-		\textbf{Cumplimiento funcional} &
-		El comportamiento observado corresponde
-		al requisito funcional y al resultado
-		esperado del caso de prueba. \\
-		
-		\hline
-		
-		\textbf{Consistencia de resultados} &
-		Los datos, métricas y estructuras generadas
-		cumplen las condiciones establecidas para
-		la funcionalidad evaluada. \\
-		
-		\hline
-		
-		\textbf{Integración de componentes} &
-		Los componentes intercambian información
-		de acuerdo con los contratos y flujos
-		definidos en la arquitectura del sistema. \\
-		
-		\hline
-		
-		\textbf{Manejo de errores} &
-		El sistema responde de manera controlada
-		ante parámetros inválidos o condiciones
-		de ejecución no permitidas. \\
-		
-		\hline
-		
-		\textbf{Estabilidad funcional} &
-		Los cambios implementados no introducen
-		defectos que afecten las funcionalidades
-		previamente verificadas. \\
-		
-		\hline
-		
-		\textbf{Integración del componente inteligente} &
-		El sistema ejecuta la extracción de
-		características, la clasificación de
-		complejidad y la selección adaptativa
-		conforme al flujo definido. \\
-		
-		\hline
-		
-		\textbf{Evidencia verificable} &
-		El resultado de la prueba cuenta con un
-		registro que permite comprobar su ejecución
-		y relacionarlo con la funcionalidad evaluada. \\
-		
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de los criterios de aceptación de las historias de usuario y las actividades de validación de Rhyzome.
-	
-\end{table}
-
+Los criterios se establecieron a partir de los requisitos, las historias de usuario y la definición de terminado del proyecto. Se consideró la correspondencia entre resultados esperados y obtenidos, la respuesta ante entradas inválidas y la disponibilidad de evidencia. Para rendimiento se exigió registrar y analizar tiempos, sin establecer un umbral contractual de latencia. Para generación adaptativa no se presupuso que todos los intentos alcanzaran la complejidad objetivo.
 \FloatBarrier
 
-Los criterios específicos de aceptación se encuentran asociados a las historias de usuario gestionadas en Jira. Estos establecen las condiciones particulares que deben
-cumplirse para considerar satisfactoria la implementación de cada funcionalidad.
+\section{Evidencias de diseño, codificación y ejecución}
+\label{sec:evidencias_pruebas}
+\subsection{Evidencias de diseño de pruebas}
+\label{subsec:evidencias_diseno_pruebas}
+El diseño de pruebas se documentó en Confluence mediante matrices que identifican casos, procedimientos, resultados esperados y referencias de evidencia. La preparación del entorno (06.6) definió nueve controles y catorce casos para ejecución posterior. La matriz del frontend (06.2) contiene dieciséis casos y la validación procedural y ML (06.7) siete casos. Estos conjuntos tienen alcances distintos y pueden solaparse; no se suman como casos independientes.
 
-La validación de dichos criterios se realiza mediante los casos de prueba correspondientes, cuyos resultados y evidencias permiten establecer la trazabilidad entre los requisitos, la implementación y la verificación del sistema.
+\begin{table}[htbp]
+	\centering\caption{Documentos de diseño y validación de pruebas}\label{tab:evidencias_diseno_pruebas}
+	\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\textwidth}{|p{2.2cm}|X|X|}\hline
+		\rowcolor{gray!15}\textbf{Documento} & \textbf{Contenido} & \textbf{Aporte a la validación} \\ \hline
+		06.1--06.2 & Interfaz gráfica y matriz frontend & Procedimientos, resultados esperados y estados de los casos. \\ \hline
+		06.3 & Integración, persistencia y exportación & Verificación del flujo de gestión de mapas. \\ \hline
+		06.4 & Reproducibilidad y trazabilidad experimental & Comparación de ejecuciones equivalentes. \\ \hline
+		06.5 & Pruebas funcionales, integración y rendimiento & Resultados de ocho casos y criterios de aceptación. \\ \hline
+		06.6 & Preparación del entorno y matriz de validación & Nueve controles del entorno y catorce casos definidos. \\ \hline
+		06.7 & Generación procedural y componente ML & Siete casos y comprobaciones del contrato experimental. \\ \hline
+	\end{tabularx}
+	\par\smallskip\raggedright\textit{Nota.} Elaboración propia a partir de las páginas de Confluence del proyecto. Las referencias remiten a los registros originales y sus evidencias asociadas.
+\end{table}
 
-Asimismo, el proceso de aceptación se articula con la Definition of Done (DoD) presentada en el capítulo anterior, particularmente con las condiciones relacionadas con el cumplimiento funcional, la calidad técnica, la ejecución de pruebas y la documentación de evidencias.
+\subsection{Evidencias de codificación de pruebas}
+\label{subsec:evidencias_codificacion_pruebas}
+Los repositorios Rhyzome-Back y Rhyzome-Front contienen las suites automatizadas. En el backend se separan pruebas unitarias, de integración y específicas de V2; en el frontend se organizan por autenticación, integración, componentes, formularios y servicios. La Figura~\ref{fig:estructura_pruebas} presenta ambas estructuras.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=.47\textwidth,height=.62\textheight,keepaspectratio]{imagenes/estructura_pruebas_backend.png}\hfill
+	\includegraphics[width=.47\textwidth,height=.62\textheight,keepaspectratio]{imagenes/estructura_pruebas_frontend.png}
+	\caption{Organización de las pruebas del backend (izquierda) y frontend (derecha)}\label{fig:estructura_pruebas}
+	\par\smallskip\raggedright\small\textit{Nota.} Capturas de los directorios de pruebas de los repositorios del proyecto.
+\end{figure}
 
-La aprobación de un caso de prueba constituye una evidencia del cumplimiento de la condición evaluada, pero no implica por sí sola la finalización de una historia de usuario. Para considerar una historia terminada, deben satisfacerse sus criterios de aceptación y las condiciones establecidas en la Definition of Done.
+Los siguientes fragmentos se extraen de los archivos originales. Se seleccionaron ejemplos de reproducibilidad, integración REST, selección adaptativa y protección de rutas. Los fragmentos no constituyen archivos ejecutables independientes; sus importaciones, fixtures y configuraciones se conservan en los repositorios.
 
-En cuanto al rendimiento, las mediciones realizadas permiten caracterizar los tiempos de respuesta del prototipo. En ausencia de umbrales de aceptación formalmente establecidos, estos resultados se analizan de manera descriptiva y no como una certificación del rendimiento del sistema.
+\paragraph{Prueba unitaria de reproducibilidad}\mbox{}\par
+Archivo: \texttt{test\_perlin\_noise.py}.
+{\small
+	\begin{verbatim}
+		def test_perlin_reproducibility():
+		first = generate_perlin_map(20, 20, seed=42)
+		second = generate_perlin_map(20, 20, seed=42)
+		
+		assert first == second
+	\end{verbatim}
+}
 
-La matriz de trazabilidad presentada en la Sección~\ref{sec:trazabilidad_requisitos_pruebas} establece la relación entre los requisitos, los casos de prueba, los resultados obtenidos y las evidencias correspondientes.
+\paragraph{Prueba de integración REST}\mbox{}\par
+Archivo: \texttt{test\_maps\_api.py}.
+{\small
+	\begin{verbatim}
+		def test_generate_map_invalid_parameters(client, payload):
+		response = client.post(
+		"/api/maps/generate",
+		json=payload,
+		)
+		
+		assert response.status_code == 400
+		assert response.get_json()["status"] == "error"
+	\end{verbatim}
+}
+El segundo fragmento utiliza una parametrización definida en el archivo original para comprobar el rechazo HTTP 400 de entradas inválidas.
 
-% ==============================================================================================
-\section{Cobertura de pruebas}
+\paragraph{Prueba de selección adaptativa}\mbox{}\par
+Archivo: \texttt{test\_adaptive\_service.py}.
+{\small
+	\begin{verbatim}
+		@patch(
+		"application.v2.services.adaptive_service.generate",
+		side_effect=fake_generate,
+		)
+		def test_selects_best_candidate(mock_generate, request_data):
+		result = generate_adaptive(request_data)
+		
+		assert result["seed"] == 102
+		assert result["adaptive"]["selected_attempt"] == 3
+		assert result["adaptive"]["target_matched"] is True
+		assert result["adaptive"]["exact_matches"] == 2
+		assert result["adaptive"]["attempts_executed"] == 4
+		assert mock_generate.call_count == 4
+	\end{verbatim}
+}
+La prueba adaptativa simula las predicciones mediante \texttt{patch}; verifica la selección del candidato, no la precisión del clasificador.
+
+\paragraph{Prueba de protección de rutas}\mbox{}\par
+Archivo: \texttt{ProtectedRoute.test.jsx}.
+{\small
+	\begin{verbatim}
+		it('redirige a login sin sesión', () => {
+			useAuth.mockReturnValue({session: null, loading: false});
+			renderRoute();
+			expect(screen.getByText('Login público')).toBeInTheDocument();
+		});
+	\end{verbatim}
+}
+
+La prueba del frontend utiliza un contexto de autenticación simulado. Complementariamente, \texttt{mapsApi.test.js} comprueba el consumo de servicios con respuestas simuladas, y \texttt{MapRenderer.test.jsx} verifica el comportamiento del componente gráfico. Las pruebas de optimización de HU-78 comprueban equivalencia de resultados, no tiempos de respuesta por sí mismas.
+\FloatBarrier
+\subsection{Evidencias de ejecución de pruebas}
+\label{subsec:evidencias_ejecucion_pruebas}
+Las ejecuciones locales se registraron mediante Pytest y Vitest, con reportes de cobertura. Los flujos de GitHub Actions y las verificaciones REST mediante Postman se encuentran referenciados en Confluence. Los registros 06.3--06.7 permiten localizar las evidencias de integración, reproducibilidad, rendimiento y generación procedural. Los resultados locales se presentan en la sección siguiente; no se atribuyen automáticamente a un commit o despliegue específico de producción.
+\FloatBarrier
+
+\section{Resultados de las pruebas automatizadas}
+\label{subsec:resultados_pruebas_automatizadas}
 \label{sec:cobertura_pruebas}
-% ==============================================================================================
-
-La cobertura de pruebas permite identificar el alcance de las verificaciones realizadas sobre los componentes y funcionalidades de Rhyzome. Su análisis considera tanto la cobertura funcional del prototipo como la cobertura de código asociada a las pruebas automatizadas.
-
-La cobertura funcional se orienta a identificar los requisitos y funcionalidades considerados durante la validación del sistema, mientras que la cobertura de código permite determinar qué proporción del código fuente fue ejecutada durante las pruebas automatizadas.
-
-Ambas perspectivas son complementarias y permiten caracterizar el alcance del proceso de verificación, sin que sus resultados constituyan por sí solos una garantía de ausencia de defectos.
-
-% ==============================================================================================
-\subsection{Cobertura funcional}
-\label{subsec:cobertura_funcional}
-% ==============================================================================================
-
-La cobertura funcional comprende las principales funcionalidades implementadas en Rhyzome, de acuerdo con el alcance establecido en la Tabla~\ref{tab:alcance_pruebas}. Las verificaciones abarcaron la autenticación, la protección de rutas, la generación procedural y adaptativa, la configuración de parámetros, la reproducibilidad, la evaluación estructural, la visualización, la gestión de mapas y el manejo de errores.
-
-Las funcionalidades se evaluaron mediante pruebas automatizadas, solicitudes REST y verificaciones manuales, según la estrategia descrita en la Sección~\ref{sec:plan_pruebas}. La relación entre requisitos, casos de prueba y evidencias se presenta en la Sección~\ref{sec:trazabilidad_requisitos_pruebas}, mientras que los resultados se consolidan en la Sección~\ref{sec:resultados_pruebas}.
-
-% ==============================================================================================
-\subsection{Cobertura de código del backend}
-\label{subsec:cobertura_backend}
-% ==============================================================================================
-
-La cobertura de código del backend se evaluó mediante Pytest y el complemento Pytest-cov, con el propósito de identificar las sentencias del código fuente ejecutadas durante las pruebas automatizadas.
-
-Las pruebas se incorporaron de manera incremental durante el desarrollo del proyecto, considerando los algoritmos de generación procedural, la validación de parámetros, el cálculo de métricas estructurales, la integración del componente inteligente y los servicios REST.
-
-La ejecución local se realizó mediante Python 3.11.9, Pytest 9.2.0 y Pytest-cov 7.1.0, generando reportes de cobertura en formatos HTML y XML.
-
-El reporte inicial incluyó tanto el código de la aplicación como los archivos correspondientes a las pruebas automatizadas. Para obtener una medición representativa del backend, se delimitó el análisis a las sentencias del archivo \texttt{app.py} y del directorio \texttt{application/} incluidas en el reporte, excluyendo los archivos de prueba.
-
-La Tabla~\ref{tab:resultados_cobertura_backend} presenta los resultados de cobertura correspondientes al código de la aplicación.
-
+Las ejecuciones locales registraron 464 pruebas aprobadas del backend y 78 del frontend, sin fallos. La Tabla~\ref{tab:resultados_pruebas_automatizadas} consolida los resultados. Los tiempos corresponden a la ejecución de las suites, no a la latencia de la aplicación.
 \begin{table}[htbp]
 	\centering
-	\caption{Resultados de cobertura de código del backend}
-	\label{tab:resultados_cobertura_backend}
+	\caption{Resultados consolidados de las pruebas automatizadas}
+	\label{tab:resultados_pruebas_automatizadas}
 	
 	\small
 	\renewcommand{\arraystretch}{1.1}
@@ -567,193 +326,34 @@ La Tabla~\ref{tab:resultados_cobertura_backend} presenta los resultados de cober
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{3.5cm}|
+			>{\centering\arraybackslash}p{2.7cm}|
+			>{\centering\arraybackslash}p{2.7cm}|
 		}
 		\hline
-		
 		\rowcolor{gray!15}
 		\textbf{Indicador} &
-		\textbf{Resultado} \\
-		
+		\textbf{Backend} &
+		\textbf{Frontend} \\
 		\hline
 		
-		Sentencias totales &
-		1008 \\
-		
+		Herramienta & Pytest & Vitest \\
 		\hline
 		
-		Sentencias cubiertas &
-		971 \\
-		
+		Pruebas ejecutadas & 464 & 78 \\
 		\hline
 		
-		Sentencias no cubiertas &
-		37 \\
-		
+		Pruebas aprobadas & 464 & 78 \\
 		\hline
 		
-		\textbf{Cobertura de código} &
-		\textbf{96,33\,\%} \\
-		
+		Pruebas fallidas & 0 & 0 \\
 		\hline
 		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Pytest-cov, considerando exclusivamente el código de la aplicación incluido en la medición.
-	
-\end{table}
-
-\FloatBarrier
-
-La cobertura de código se determinó mediante la relación entre el número de sentencias ejecutadas y el total de sentencias consideradas, como se presenta en la Ecuación~\ref{eq:cobertura_codigo}.
-
-\begin{equation}
-	C =
-	\frac{S_{t}-S_{n}}{S_{t}}
-	\times 100
-	\label{eq:cobertura_codigo}
-\end{equation}
-
-donde $C$ representa el porcentaje de cobertura, $S_{t}$ corresponde al número total de sentencias y $S_{n}$ al número de sentencias no cubiertas.
-
-Al aplicar esta expresión a los resultados obtenidos, se tiene:
-
-\begin{equation}
-	C = \frac{1008-37}{1008}\times 100
-	\approx 96{,}33\%
-\end{equation}
-
-Este resultado indica que las pruebas automatizadas ejecutaron el 96,33\,\% de las sentencias consideradas en el código de la aplicación.
-
-La Figura~\ref{fig:cobertura_backend} presenta la evidencia gráfica del reporte de cobertura generado mediante Pytest-cov.
-
-\begin{figure}[htbp]
-	\centering
-	
-	\includegraphics[
-	width=\textwidth,
-	height=0.70\textheight,
-	keepaspectratio
-	]{imagenes/cobertura_backend.png}
-	
-	\caption{Reporte de cobertura de código del backend generado mediante Pytest-cov}
-	\label{fig:cobertura_backend}
-	
-	\par\smallskip
-	\raggedright
-	\small
-	
-	\textit{Nota.} Captura del reporte HTML generado
-	durante la ejecución local de las pruebas automatizadas
-	del backend de Rhyzome. El porcentaje global del
-	98\,\% incluye los archivos de pruebas, mientras que
-	el 96,33\,\% corresponde exclusivamente al código
-	de la aplicación considerado en el análisis.
-	
-\end{figure}
-
-\FloatBarrier
-
-Además del resultado general, se analizaron los porcentajes individuales de cobertura con el propósito de identificar los componentes con mayor alcance de verificación y aquellos que presentan oportunidades de ampliación de las pruebas.
-
-La Tabla~\ref{tab:cobertura_modulos_backend} presenta una selección de los principales módulos evaluados.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Cobertura de los principales módulos del backend}
-	\label{tab:cobertura_modulos_backend}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{2cm}|
-			>{\centering\arraybackslash}p{2cm}|
-			>{\centering\arraybackslash}p{2cm}|
-		}
+		Porcentaje de aprobación &
+		100\,\% & 100\,\% \\
 		\hline
 		
-		\rowcolor{gray!15}
-		\textbf{Módulo} &
-		\textbf{Sentencias} &
-		\textbf{No cubiertas} &
-		\textbf{Cobertura} \\
-		
-		\hline
-		
-		Perlin Noise &
-		38 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Autómatas celulares &
-		21 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Extracción de características &
-		62 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Servicios de autenticación &
-		32 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Servicios experimentales &
-		52 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Métricas estructurales V2 &
-		21 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Generador optimizado V2 &
-		26 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Servicio de conectividad &
-		45 & 0 & 100\,\% \\
-		
-		\hline
-		
-		Generador semántico V2 &
-		102 & 1 & 99\,\% \\
-		
-		\hline
-		
-		Servicios REST de mapas &
-		119 & 1 & 99\,\% \\
-		
-		\hline
-		
-		Servicio de generación de mapas V2 &
-		61 & 2 & 97\,\% \\
-		
-		\hline
-		
-		Servicio de generación adaptativa V2 &
-		70 & 6 & 91\,\% \\
-		
-		\hline
-		
-		Adaptador del componente ML &
-		60 & 9 & 85\,\% \\
-		
-		\hline
-		
-		Rutas de mapas V2 &
-		23 & 9 & 61\,\% \\
-		
+		Tiempo de ejecución &
+		70,68 s & 8,33 s \\
 		\hline
 		
 	\end{tabularx}
@@ -761,264 +361,15 @@ La Tabla~\ref{tab:cobertura_modulos_backend} presenta una selección de los prin
 	\par\smallskip
 	\raggedright
 	
-	\textit{Nota.} Elaboración propia a partir del
-	reporte de cobertura generado mediante Pytest-cov.
-	Se presenta una selección de los principales módulos
-	del backend, utilizando los porcentajes redondeados
-	del reporte original.
+	\textit{Nota.} Elaboración propia a partir de los reportes de ejecución local de Pytest y Vitest. Los tiempos corresponden a las ejecuciones registradas.
 	
 \end{table}
 
-\FloatBarrier
-
-Los resultados muestran una cobertura elevada en los componentes relacionados con los algoritmos de generación procedural, la extracción de características, el cálculo de métricas estructurales y los servicios de autenticación.
-
-Por otra parte, los módulos correspondientes al adaptador del componente inteligente y a las rutas de mapas V2 presentan oportunidades de ampliación de las pruebas automatizadas.
-
-En términos generales, la cobertura obtenida respalda el alcance de las verificaciones realizadas sobre el código del backend. Sin embargo, este indicador representa la proporción de sentencias ejecutadas durante las pruebas y no garantiza por sí solo la ausencia de defectos ni
-la evaluación de todas las condiciones posibles de ejecución.
-
-Los resultados de ejecución de las pruebas automatizadas se presentan en la Sección~\ref{subsec:resultados_pruebas_automatizadas}.
-
-\FloatBarrier
-
-% ==============================================================================================
-\subsection{Cobertura de pruebas del frontend}
-\label{subsec:cobertura_frontend}
-% ==============================================================================================
-
-La cobertura de código del frontend se evaluó mediante Vitest y el proveedor de cobertura V8, con el propósito de identificar las sentencias, ramas, funciones y líneas de código ejecutadas durante las pruebas automatizadas.
-
-Las pruebas se incorporaron durante el desarrollo del proyecto, considerando los componentes de la interfaz gráfica, los mecanismos de autenticación, la protección de rutas, los formularios de acceso, la gestión de mapas y los servicios de comunicación con el backend.
-
-La ejecución local se realizó mediante Vitest 3.2.7, generando reportes de cobertura que permiten identificar el alcance de las pruebas automatizadas sobre los archivos incluidos en la medición.
-
-La Tabla~\ref{tab:resultados_cobertura_frontend} presenta los indicadores generales de cobertura obtenidos durante la ejecución de las pruebas.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Resultados de cobertura de código del frontend}
-	\label{tab:resultados_cobertura_frontend}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{2.5cm}|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Indicador} &
-		\textbf{Descripción} &
-		\textbf{Cobertura} \\
-		
-		\hline
-		
-		Sentencias &
-		Proporción de sentencias de código ejecutadas
-		durante las pruebas. &
-		91,50\,\% \\
-		
-		\hline
-		
-		Ramas &
-		Proporción de alternativas de ejecución
-		evaluadas en las estructuras de decisión. &
-		87,08\,\% \\
-		
-		\hline
-		
-		Funciones &
-		Proporción de funciones ejecutadas durante
-		las pruebas automatizadas. &
-		82,08\,\% \\
-		
-		\hline
-		
-		Líneas &
-		Proporción de líneas de código ejecutadas
-		durante las pruebas. &
-		91,50\,\% \\
-		
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Vitest y el proveedor V8.
-	
-\end{table}
-
-\FloatBarrier
-
-Los resultados muestran una cobertura de sentencias y líneas del 91,50\,\%, mientras que la cobertura de ramas y funciones alcanzó el 87,08\,\% y el 82,08\,\%, respectivamente.
-
-La diferencia entre estos indicadores permite identificar que, aunque una proporción considerable del código incluido en la medición fue ejecutada, existen funciones y alternativas de ejecución que no fueron evaluadas durante las pruebas automatizadas.
-
-La Figura~\ref{fig:cobertura_frontend} presenta la evidencia gráfica del reporte de cobertura generado mediante Vitest y el proveedor V8.
-
-\begin{figure}[htbp]
-	\centering
-	
-	\includegraphics[
-	width=\textwidth,
-	height=0.70\textheight,
-	keepaspectratio
-	]{imagenes/cobertura_frontend.png}
-	
-	\caption{Reporte de cobertura de código del frontend generado mediante Vitest}
-	
-	\label{fig:cobertura_frontend}
-	
-	\par\smallskip
-	\raggedright
-	\small
-	
-	\textit{Nota.} Captura del reporte HTML generado durante la ejecución local de las pruebas automatizadas del frontend de Rhyzome.
-	
-\end{figure}
-
-\FloatBarrier
-
-Además de los indicadores generales, se analizaron los resultados de cobertura por grupos de componentes, con el propósito de identificar las áreas con mayor alcance de verificación y aquellas que presentan oportunidades de ampliación de las pruebas.
-
-La Tabla~\ref{tab:cobertura_componentes_frontend} presenta la distribución de los resultados obtenidos.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Cobertura por grupos de componentes del frontend}
-	\label{tab:cobertura_componentes_frontend}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{1.7cm}|
-			>{\centering\arraybackslash}p{1.7cm}|
-			>{\centering\arraybackslash}p{1.7cm}|
-			>{\centering\arraybackslash}p{1.7cm}|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Componente} &
-		\textbf{Sentencias} &
-		\textbf{Ramas} &
-		\textbf{Funciones} &
-		\textbf{Líneas} \\
-		
-		\hline
-		
-		Componentes gráficos &
-		95,47\,\% &
-		92,10\,\% &
-		83,33\,\% &
-		95,47\,\% \\
-		
-		\hline
-		
-		Protección de rutas &
-		100\,\% &
-		100\,\% &
-		100\,\% &
-		100\,\% \\
-		
-		\hline
-		
-		Contexto de autenticación &
-		79,45\,\% &
-		82,14\,\% &
-		80,00\,\% &
-		79,45\,\% \\
-		
-		\hline
-		
-		Páginas de autenticación &
-		98,65\,\% &
-		97,29\,\% &
-		80,95\,\% &
-		98,65\,\% \\
-		
-		\hline
-		
-		Servicios &
-		77,63\,\% &
-		54,54\,\% &
-		80,00\,\% &
-		77,63\,\% \\
-		
-		\hline
-		
-		\rowcolor{gray!10}
-		\textbf{Total reportado} &
-		\textbf{91,50\,\%} &
-		\textbf{87,08\,\%} &
-		\textbf{82,08\,\%} &
-		\textbf{91,50\,\%} \\
-		
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Vitest. El resultado global corresponde al valor calculado por la herramienta y no al promedio aritmético de los porcentajes individuales.
-	
-\end{table}
-
-\FloatBarrier
-
-Los resultados muestran que los componentes asociados a la protección de rutas alcanzaron una cobertura del 100\,\% en los cuatro indicadores evaluados. Asimismo, los componentes gráficos y las páginas de autenticación presentaron una cobertura de líneas superior al 95\,\%.
-
-Entre los componentes gráficos evaluados se encuentran los asociados a la representación de mapas, las leyendas, el historial de mapas, los indicadores de generación y la presentación de información relacionada con las métricas estructurales.
-
-Por otra parte, se identificaron oportunidades de ampliación de las pruebas en el contexto de autenticación y en los servicios de comunicación y almacenamiento de mapas.
-
-En particular, el grupo de servicios presentó una cobertura de ramas del 54,54\,\%, lo que indica la existencia de alternativas de ejecución que no fueron verificadas mediante las pruebas automatizadas. También se identificó que el componente \texttt{Toast.jsx} no presentó cobertura durante la ejecución de la suite.
-
-Las pruebas de integración relacionadas con el consumo de la API REST utilizaron respuestas HTTP simuladas, permitiendo verificar el comportamiento del frontend ante respuestas satisfactorias, parámetros inválidos y errores de comunicación.
-
-Estas pruebas se complementaron con verificaciones funcionales y visuales sobre el prototipo, orientadas a evaluar la generación y representación de mapas, la presentación de métricas y la interacción con las funcionalidades disponibles en la interfaz.
-
-Al igual que en el backend, la cobertura obtenida constituye un indicador del alcance de las pruebas automatizadas, pero no garantiza la ausencia de defectos ni la evaluación exhaustiva de todas las condiciones de ejecución.
-
-Los porcentajes presentados corresponden a los archivos incluidos en el reporte de cobertura y no necesariamente a la totalidad del código fuente del frontend.
-
-Finalmente, la ejecución de las pruebas automatizadas se incorporó al flujo de integración continua mediante GitHub Actions. Los resultados de ejecución de las suites se presentan en la Sección~\ref{subsec:resultados_pruebas_automatizadas}.
-
-% ==============================================================================================
-\section{Matriz de trazabilidad entre requisitos y pruebas}
+\subsection{Matriz de trazabilidad entre requerimientos, casos de prueba y resultados}
 \label{sec:trazabilidad_requisitos_pruebas}
-% ==============================================================================================
-
-La trazabilidad entre requisitos y pruebas permite establecer la relación entre las funcionalidades definidas durante el desarrollo del proyecto y los mecanismos utilizados para verificar su cumplimiento.
-
-En Rhyzome, esta trazabilidad se estableció a partir de las historias de usuario, sus criterios de aceptación, los casos de prueba y las evidencias generadas durante las actividades de validación.
-
-La información registrada en Jira, Confluence y los repositorios de GitHub permite relacionar las actividades de desarrollo con los resultados obtenidos durante las pruebas del prototipo.
-
-Para facilitar su análisis, la trazabilidad se organiza en dos perspectivas: la verificación de los requisitos funcionales del sistema y la verificación de las historias de usuario asociadas a la calidad técnica y validación del prototipo.
-
-% ==============================================================================================
-\subsection{Trazabilidad de requisitos funcionales}
 \label{subsec:trazabilidad_requisitos_funcionales}
-% ==============================================================================================
-
-La trazabilidad funcional relaciona las principales capacidades de Rhyzome V2 con los casos de prueba utilizados para verificar su comportamiento.
-
-Para su construcción se consideraron las matrices de validación funcional, las pruebas de integración de los servicios REST y las pruebas automatizadas implementadas en los componentes del sistema.
-
-La Tabla~\ref{tab:trazabilidad_requisitos_funcionales} presenta la relación entre los requisitos funcionales asociados a la generación procedural, la evaluación estructural y la integración del componente inteligente.
-
+\label{subsec:cobertura_funcional}
+La matriz vincula las funcionalidades evaluadas con los casos y registros de evidencia. Se distinguen las verificaciones automatizadas de los casos funcionales documentados en Confluence; no se consideran conjuntos independientes para calcular un total de aprobación.
 \begin{table}[htbp]
 	\centering
 	\caption{Matriz de trazabilidad de requisitos funcionales de generación y evaluación de mapas}
@@ -1031,7 +382,7 @@ La Tabla~\ref{tab:trazabilidad_requisitos_funcionales} presenta la relación ent
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
 			>{\raggedright\arraybackslash}p{2.5cm}|
-			>{\centering\arraybackslash}p{1.8cm}|
+			>{\centering\arraybackslash}p{2.0cm}|
 			>{\raggedright\arraybackslash}p{3cm}|
 		}
 		\hline
@@ -1091,7 +442,7 @@ La Tabla~\ref{tab:trazabilidad_requisitos_funcionales} presenta la relación ent
 		Cálculo de métricas estructurales
 		de los mapas generados. &
 		TC-GPML-06 &
-		Cumple &
+		Parcial &
 		Matriz GPML y validación de métricas. \\
 		
 		\hline
@@ -1113,14 +464,7 @@ La Tabla~\ref{tab:trazabilidad_requisitos_funcionales} presenta la relación ent
 	\textit{Nota.} Elaboración propia a partir de la matriz de validación de generación procedural e integración del componente de aprendizaje automático de Rhyzome.
 	
 \end{table}
-
-\FloatBarrier
-
-La trazabilidad presentada permite identificar la correspondencia entre las funcionalidades principales de generación y evaluación de mapas y los casos de prueba definidos para verificar su comportamiento.
-
-De manera complementaria, se consideraron las pruebas automatizadas del frontend, orientadas a verificar los mecanismos de autenticación, la protección de rutas, la representación de mapas y los servicios utilizados por la interfaz.
-
-La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre estas funcionalidades y las suites de pruebas correspondientes.
+El documento 06.7 registra los siete casos como cumplidos en su matriz, pero su conclusión identifica seis cumplidos y uno parcial. Se adopta esta última interpretación para TC-GPML-06, porque el contrato experimental no expone todos los indicadores originalmente definidos. Para TC-GPML-07 se toma el resultado de las 24 comprobaciones aprobadas consignado en la conclusión, aunque el registro individual conserva texto pendiente. Estas diferencias deben conciliarse en el documento fuente.
 
 \begin{table}[htbp]
 	\centering
@@ -1134,7 +478,7 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
 			>{\raggedright\arraybackslash}p{4.3cm}|
-			>{\centering\arraybackslash}p{1.8cm}|
+			>{\centering\arraybackslash}p{2.0cm}|
 			>{\raggedright\arraybackslash}p{2cm}|
 		}
 		\hline
@@ -1148,8 +492,8 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		\hline
 		
 		Registro e inicio de sesión. &
-		\texttt{Register.test.jsx},
-		\texttt{Login.test.jsx} &
+		\texttt{Register.{\allowbreak}test.{\allowbreak}jsx},
+		\texttt{Login.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1157,8 +501,8 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		
 		Recuperación y restablecimiento
 		de contraseña. &
-		\texttt{ForgotPassword.test.jsx},
-		\texttt{ResetPassword.test.jsx} &
+		\texttt{ForgotPassword.{\allowbreak}test.{\allowbreak}jsx},
+		\texttt{ResetPassword.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1166,8 +510,8 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		
 		Gestión de sesiones y eventos
 		de autenticación. &
-		\texttt{AuthContext.test.jsx},
-		\texttt{AuthContext.additional.test.jsx} &
+		\texttt{AuthContext.{\allowbreak}test.{\allowbreak}jsx},
+		\texttt{AuthContext.{\allowbreak}additional.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1175,7 +519,7 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		
 		Protección de rutas de acceso
 		restringido. &
-		\texttt{ProtectedRoute.test.jsx} &
+		\texttt{ProtectedRoute.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1190,8 +534,8 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		\hline
 		
 		Representación gráfica de mapas. &
-		\texttt{MapRenderer.test.jsx},
-		\texttt{MapViewer.test.jsx} &
+		\texttt{MapRenderer.{\allowbreak}test.{\allowbreak}jsx},
+		\texttt{MapViewer.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1199,8 +543,8 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		
 		Presentación de leyendas e
 		información de métricas. &
-		\texttt{MapLegend.additional.test.jsx},
-		\texttt{MetricTooltip.test.jsx} &
+		\texttt{MapLegend.{\allowbreak}additional.{\allowbreak}test.{\allowbreak}jsx},
+		\texttt{MetricTooltip.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1208,7 +552,7 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		
 		Consulta del historial y gestión
 		del almacenamiento de mapas. &
-		\texttt{MapHistory.test.jsx},
+		\texttt{MapHistory.{\allowbreak}test.{\allowbreak}jsx},
 		\texttt{mapsStorage.test.js} &
 		Cumple &
 		Reporte Vitest. \\
@@ -1217,7 +561,7 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 		
 		Confirmación ante mapas no
 		guardados. &
-		\texttt{UnsavedMapDialog.test.jsx} &
+		\texttt{UnsavedMapDialog.{\allowbreak}test.{\allowbreak}jsx} &
 		Cumple &
 		Reporte Vitest. \\
 		
@@ -1231,26 +575,9 @@ La Tabla~\ref{tab:trazabilidad_funcional_frontend} presenta la relación entre e
 	\textit{Nota.} Elaboración propia a partir de las suites de pruebas automatizadas del frontend. El resultado corresponde a los escenarios evaluados por cada suite y no implica la validación exhaustiva del requisito funcional.
 	
 \end{table}
-
-\FloatBarrier
-
-Los resultados de las matrices permiten establecer una relación verificable entre las funcionalidades consideradas y las pruebas ejecutadas.
-
-En el caso del frontend, las pruebas automatizadas incluyen escenarios de ejecución satisfactoria y condiciones de error, permitiendo verificar el comportamiento de los componentes ante diferentes situaciones de interacción.
-
-Las pruebas de consumo de la API mediante respuestas HTTP simuladas se complementan con las verificaciones de integración realizadas sobre los servicios REST del backend.
-
-% ==============================================================================================
-\subsection{Trazabilidad de historias de usuario técnicas}
+Las pruebas de frontend acreditan los escenarios automatizados, no una conexión real con Supabase ni con el backend desplegado. La matriz 06.2 registra 16 casos cumplidos, pero conserva resultados individuales por registrar y una conclusión anterior de consolidación. Por ello se presenta como estado documental, sin afirmar una acreditación independiente de los dieciséis casos.
+\subsubsection{Trazabilidad de historias de usuario técnicas}
 \label{subsec:trazabilidad_historias_tecnicas}
-% ==============================================================================================
-
-Además de los requisitos funcionales, durante el desarrollo del proyecto se definieron historias de usuario orientadas a la calidad técnica, la optimización y la consolidación de la versión definitiva del prototipo.
-
-Estas historias permitieron organizar las actividades de verificación y establecer criterios de aceptación relacionados con el funcionamiento de los servicios, la estabilidad del sistema y la documentación de los resultados.
-
-La Tabla~\ref{tab:trazabilidad_historias_tecnicas} presenta una selección de las historias de usuario relacionadas directamente con las actividades de pruebas y validación.
-
 \begin{table}[htbp]
 	\centering
 	\caption{Matriz de trazabilidad de historias de usuario asociadas a pruebas y validación}
@@ -1349,245 +676,144 @@ La Tabla~\ref{tab:trazabilidad_historias_tecnicas} presenta una selección de la
 \end{table}
 
 \FloatBarrier
+\subsection{Cobertura de código del backend}
+\label{subsec:cobertura_backend}
+El reporte de Pytest incluye 2357 sentencias, de las cuales 40 no fueron cubiertas (98\,\% global redondeado). Este total incluye archivos de pruebas. Al restringir el cálculo a los archivos medidos de \texttt{app.py} y \texttt{application/}, se obtienen 1008 sentencias y 37 no cubiertas:
+\begin{equation}
+	C=\frac{S_t-S_n}{S_t}\times100
+	\label{eq:cobertura_codigo}
+\end{equation}
+\[
+C=\frac{1008-37}{1008}\times100\approx96{,}33\text{\%}.
+\]
+El resultado se refiere al código de aplicación incluido en la medición, no necesariamente a todos los archivos del repositorio.
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados de cobertura de código del backend}
+	\label{tab:resultados_cobertura_backend}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{3.7cm}|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Indicador} &
+		\textbf{Resultado} \\
+		
+		\hline
+		
+		Sentencias totales &
+		1008 \\
+		
+		\hline
+		
+		Sentencias cubiertas &
+		971 \\
+		
+		\hline
+		
+		Sentencias no cubiertas &
+		37 \\
+		
+		\hline
+		
+		\textbf{Cobertura de código} &
+		\textbf{96,33\,\%} \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Pytest-cov, considerando exclusivamente el código de la aplicación incluido en la medición.
+	
+\end{table}
 
-La relación entre las historias de usuario y los mecanismos de verificación permite identificar cómo las actividades de pruebas contribuyeron al cumplimiento de los criterios de aceptación establecidos durante el desarrollo del proyecto.
+\subsection{Cobertura de código del frontend}
+\label{subsec:cobertura_frontend}
+El reporte de Vitest con V8 registró 16 archivos de pruebas aprobados y los siguientes indicadores de cobertura para los archivos incluidos en el reporte.
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados de cobertura de código del frontend}
+	\label{tab:resultados_cobertura_frontend}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{3cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{2.5cm}|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Indicador} &
+		\textbf{Descripción} &
+		\textbf{Cobertura} \\
+		
+		\hline
+		
+		Sentencias &
+		Proporción de sentencias de código ejecutadas
+		durante las pruebas. &
+		91,50\,\% \\
+		
+		\hline
+		
+		Ramas &
+		Proporción de alternativas de ejecución
+		evaluadas en las estructuras de decisión. &
+		87,08\,\% \\
+		
+		\hline
+		
+		Funciones &
+		Proporción de funciones ejecutadas durante
+		las pruebas automatizadas. &
+		82,08\,\% \\
+		
+		\hline
+		
+		Líneas &
+		Proporción de líneas de código ejecutadas
+		durante las pruebas. &
+		91,50\,\% \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Vitest y el proveedor V8.
+	
+\end{table}
 
-Las evidencias documentales utilizadas para la construcción de las matrices de trazabilidad se encuentran organizadas en la sección \textit{06 -- Pruebas y validación} del espacio de documentación del proyecto en Confluence.
+La cobertura de sentencias y líneas fue de 91,50\,\%, mientras que las ramas y funciones presentan oportunidades de ampliación. En particular, el reporte identifica \texttt{Toast.jsx} sin cobertura y menor cobertura de ramas en servicios. No se interpreta la cobertura como prueba exhaustiva de todos los flujos de la aplicación.
+\FloatBarrier
 
-En particular, se consideran la matriz de casos de prueba (documento 06.2), la preparación del entorno y matriz de validación (documento 06.6) y la validación de generación procedural y del componente de aprendizaje automático (documento 06.7).
-
-Estos registros se complementan con los reportes de pruebas automatizadas y las evidencias técnicas disponibles en los repositorios del proyecto.
-% ==============================================================================================
-\section{Resultados de las pruebas}
+\section{Análisis de resultados}
 \label{sec:resultados_pruebas}
-% ==============================================================================================
-
-Esta sección presenta los resultados obtenidos durante las actividades de verificación y validación de Rhyzome, considerando las pruebas funcionales, de integración, de generación procedural, del componente inteligente, las pruebas automatizadas y las mediciones de rendimiento.
-
-Los resultados se presentan de manera consolidada, utilizando como referencia las matrices de trazabilidad descritas anteriormente y las evidencias registradas en Confluence y GitHub.
-
-% ==============================================================================================
-\subsection{Resultados de las pruebas funcionales}
+\subsection{Análisis funcional y de integración}
 \label{subsec:resultados_pruebas_funcionales}
-% ==============================================================================================
-
-Las pruebas funcionales se orientaron a verificar el comportamiento de las principales funcionalidades del prototipo, considerando la generación de mapas, la configuración de parámetros, la representación gráfica y la presentación de resultados.
-
-Para esta validación se utilizaron los resultados documentados en los informes de validación de interfaz gráfica y de pruebas funcionales, integración y rendimiento, disponibles en Confluence.
-
-La Tabla~\ref{tab:resultados_funcionales} presenta una síntesis de los resultados registrados.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Resultados consolidados de las pruebas funcionales}
-	\label{tab:resultados_funcionales}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.2cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{1.8cm}|
-		}
-		\hline
-		\rowcolor{gray!15}
-		\textbf{Funcionalidad} &
-		\textbf{Resultado registrado} &
-		\textbf{Estado} \\
-		\hline
-		
-		Generación de bosque &
-		Generación de un mapa con estructura válida. &
-		Cumple \\
-		\hline
-		
-		Generación de desierto &
-		Generación de un mapa con estructura válida. &
-		Cumple \\
-		\hline
-		
-		Generación de ciudad &
-		Generación de un mapa con estructura válida. &
-		Cumple \\
-		\hline
-		
-		Generación de mazmorra &
-		Generación de un mapa con estructura válida. &
-		Cumple \\
-		\hline
-		
-		Configuración de parámetros &
-		Configuración y generación de mapas desde
-		la interfaz gráfica. &
-		Cumple \\
-		\hline
-		
-		Representación gráfica &
-		Visualización y diferenciación de los
-		cuatro tipos de terreno. &
-		Cumple \\
-		\hline
-		
-		Presentación de resultados &
-		Visualización de mapas y métricas
-		correspondientes a la generación. &
-		Cumple \\
-		\hline
-		
-		Navegación &
-		Acceso y navegación entre las
-		funcionalidades evaluadas. &
-		Cumple \\
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de los documentos 06.1 y 06.5 de Confluence.
-	
-\end{table}
-
-\FloatBarrier
-
-Los cuatro casos de generación procedural registrados en el documento 06.5 presentaron resultados satisfactorios. Durante su ejecución se verificó la estructura de las capas \texttt{terrain}, \texttt{collision} y \texttt{objects}, así como la correspondencia entre las dimensiones solicitadas y las
-matrices generadas.
-
-Por otra parte, el informe de validación de interfaz gráfica registra el cumplimiento de los siete criterios de aceptación definidos para dicha actividad.
-
-En conjunto, estos resultados respaldan el funcionamiento de las principales funcionalidades del generador y la presentación de los resultados obtenidos mediante la interfaz gráfica.
-
-La evaluación de la facilidad de uso y de la percepción de los usuarios se aborda de manera independiente en la Sección~\ref{sec:pruebas_usuarios}.
-
-% ==============================================================================================
-\subsection{Resultados de las pruebas de integración y API REST}
 \label{subsec:resultados_integracion_api}
-% ==============================================================================================
+\label{subsec:analisis_pruebas_automatizadas}
+El informe 06.5 registra ocho casos cumplidos: cuatro de generación de terrenos, dos de integración, uno de validación REST y uno de rendimiento. El informe 06.3 registra cinco casos cumplidos asociados a integración, persistencia, exportación, consistencia y flujo completo. Estos resultados respaldan la operación de las funcionalidades centrales bajo los escenarios documentados. La validación REST incluyó entradas válidas e inválidas y comprobaciones de estructura de respuesta. Los resultados de las 542 pruebas automatizadas complementan estas verificaciones, pero no sustituyen la validación del entorno desplegado.
 
-Las pruebas de integración permitieron verificar la comunicación entre el frontend y el backend, el procesamiento de solicitudes REST y la ejecución del flujo funcional asociado a la generación y gestión de mapas.
-
-La validación se realizó mediante solicitudes HTTP utilizando Postman y verificaciones funcionales sobre la interfaz del prototipo.
-
-Se consideraron tanto solicitudes válidas como escenarios de error, incluyendo tipos de terreno no reconocidos, dimensiones fuera de rango, semillas inválidas y valores incorrectos de parámetros.
-
-La Tabla~\ref{tab:resultados_integracion_api} presenta los resultados consolidados de estas actividades.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Resultados de las pruebas de integración y API REST}
-	\label{tab:resultados_integracion_api}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.2cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{1.8cm}|
-		}
-		\hline
-		\rowcolor{gray!15}
-		\textbf{Aspecto evaluado} &
-		\textbf{Resultado registrado} &
-		\textbf{Estado} \\
-		\hline
-		
-		Comunicación frontend-backend &
-		Envío de parámetros, procesamiento de
-		solicitudes y visualización del mapa generado. &
-		Cumple \\
-		\hline
-		
-		Solicitudes válidas &
-		Procesamiento satisfactorio de los
-		parámetros admitidos por la API. &
-		Cumple \\
-		\hline
-		
-		Solicitudes inválidas &
-		Rechazo controlado de parámetros
-		incorrectos en los escenarios evaluados. &
-		Cumple \\
-		\hline
-		
-		Estructura de respuesta &
-		Entrega de matrices, métricas y datos
-		de generación mediante JSON. &
-		Cumple \\
-		\hline
-		
-		Integración del componente ML &
-		Obtención de información de predicción
-		y selección adaptativa. &
-		Cumple \\
-		\hline
-		
-		Persistencia y recuperación &
-		Recuperación de mapas guardados después
-		de recargar la aplicación. &
-		Cumple \\
-		\hline
-		
-		Exportación &
-		Generación y apertura del archivo
-		exportado en el escenario evaluado. &
-		Cumple \\
-		\hline
-		
-		Consistencia de información &
-		Conservación de los datos relevantes
-		del mapa según la validación registrada. &
-		Cumple \\
-		\hline
-		
-		Flujo integral &
-		Generación, guardado, recuperación
-		y exportación sin errores bloqueantes
-		reportados. &
-		Cumple \\
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de los documentos 06.3 y 06.5 de Confluence. La tabla consolida aspectos evaluados y no representa casos de prueba independientes.
-	
-\end{table}
-
-\FloatBarrier
-
-El informe de pruebas funcionales, integración y rendimiento registra el cumplimiento de los dos casos de integración definidos, así como la aprobación de los seis escenarios asociados a la validación de solicitudes REST.
-
-Adicionalmente, el informe de validación integral registra cinco casos de prueba y cinco criterios de aceptación cumplidos, relacionados con la comunicación entre componentes, la persistencia, la recuperación y la exportación de mapas.
-
-Los resultados permiten respaldar la interoperabilidad de los componentes del prototipo y el procesamiento controlado de las solicitudes evaluadas.
-
-No obstante, la validación se limita a los escenarios documentados y no constituye una verificación exhaustiva de todas las combinaciones posibles de parámetros, mecanismos de almacenamiento y formatos de exportación.
-
-% ==============================================================================================
 \subsection{Validación de la generación procedural y el componente inteligente}
 \label{subsec:validacion_procedural_ia}
-% ==============================================================================================
-
-La validación de la generación procedural y del componente inteligente se orientó a verificar el funcionamiento de los algoritmos de generación, la clasificación de complejidad, la selección adaptativa de candidatos y el cálculo de métricas estructurales.
-
-Los casos de prueba asociados a estas funcionalidades se encuentran relacionados en la Tabla~\ref{tab:trazabilidad_requisitos_funcionales}, correspondiente a la matriz de trazabilidad de requisitos funcionales.
-
-Los siete casos de prueba TC-GPML se encuentran registrados como cumplidos, considerando la generación mediante Perlin Noise y autómatas celulares, la configuración de parámetros, la reproducibilidad, la clasificación de complejidad, la generación adaptativa, el cálculo de métricas y la estructura
-de las respuestas JSON.
-
-Como complemento de estas verificaciones, se realizó una prueba de reproducibilidad documentada en el informe de validación experimental disponible en Confluence.
-
-La prueba consistió en realizar dos ejecuciones equivalentes de generación adaptativa de una mazmorra mediante autómatas celulares, utilizando dimensiones de $50 \times 35$ celdas, semilla base 12345, complejidad alta, seis iteraciones, probabilidad de muro de 0,49 y diez intentos adaptativos.
-
-La Tabla~\ref{tab:resultados_reproducibilidad} presenta los principales resultados de la comparación.
-
+La prueba de reproducibilidad de Confluence 06.4 comparó dos ejecuciones de generación adaptativa de mazmorra con dimensiones $50\times35$, semilla 12345, complejidad alta, seis iteraciones, probabilidad de muro 0,49 y diez intentos. Los resultados se presentan en la Tabla~\ref{tab:resultados_reproducibilidad}.
 \begin{table}[htbp]
 	\centering
 	\caption{Resultados de reproducibilidad y consistencia experimental}
@@ -1666,109 +892,13 @@ La Tabla~\ref{tab:resultados_reproducibilidad} presenta los principales resultad
 	
 \end{table}
 
-\FloatBarrier
+Las matrices de las capas \texttt{terrain}, \texttt{collision} y \texttt{objects} fueron idénticas según el registro experimental, al igual que el candidato seleccionado y las métricas comparadas. La variación temporal no alteró los resultados estructurales. La reproducibilidad se limita a las condiciones evaluadas.
 
-Los resultados muestran que ambas ejecuciones generaron matrices idénticas para las capas \texttt{terrain}, \texttt{collision} y \texttt{objects}, conservando los valores de las métricas comparadas y la selección del candidato.
+El documento 06.7 también registra comprobaciones independientes de transitabilidad y densidad de objetos para bosque y mazmorra. Para mazmorra se reportaron 0,596 y 0,412571, respectivamente; para bosque, 0,704571 y 0,275429. Estos valores respaldan las métricas disponibles, pero no la totalidad del contrato inicialmente definido. Las respuestas experimentales registraron \texttt{compatibility\_validated: false}. La advertencia de deserialización entre scikit-learn 1.6.1 y 1.8.0 documentada en 06.6 no permite afirmar compatibilidad plena ni identidad exacta de los artefactos desplegados. La validación funcional complementa, sin sustituir, la evaluación estadística del capítulo de modelos.
 
-Aunque se presentó una variación en el tiempo de procesamiento, esta diferencia no modificó los resultados estructurales obtenidos.
-
-La prueba respalda la reproducibilidad del escenario evaluado bajo condiciones equivalentes de generación, sin generalizar este resultado a todos los terrenos o configuraciones.
-
-Respecto al componente inteligente, las respuestas obtenidas durante las pruebas permitieron identificar la complejidad predicha y la información correspondiente al proceso de selección adaptativa.
-
-Estos resultados respaldan la integración funcional observable del componente de aprendizaje automático dentro del prototipo.
-
-Sin embargo, esta prueba corresponde a una configuración experimental documentada durante la evolución de Rhyzome V2. No permite confirmar por sí sola la identidad exacta del artefacto utilizado en el entorno desplegado ni constituye una validación específica de los artefactos definitivos de aprendizaje automático.
-
-La validación funcional presentada en esta sección es complementaria a la evaluación estadística de los modelos desarrollada en el Capítulo~\ref{cap:04_modelo_ia}, por lo que no sustituye los resultados de entrenamiento, evaluación y selección de los clasificadores.
-
-% ==============================================================================================
-\subsection{Resultados de las pruebas automatizadas}
-\label{subsec:resultados_pruebas_automatizadas}
-% ==============================================================================================
-
-Las pruebas automatizadas se ejecutaron mediante Pytest para el backend y Vitest para el frontend, considerando los escenarios unitarios, de integración y regresión implementados durante el desarrollo del proyecto.
-
-La Tabla~\ref{tab:resultados_pruebas_automatizadas} presenta los resultados obtenidos durante las ejecuciones locales utilizadas para la consolidación de los reportes de pruebas y cobertura.
-
-\begin{table}[htbp]
-	\centering
-	\caption{Resultados consolidados de las pruebas automatizadas}
-	\label{tab:resultados_pruebas_automatizadas}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{2.7cm}|
-			>{\centering\arraybackslash}p{2.7cm}|
-		}
-		\hline
-		\rowcolor{gray!15}
-		\textbf{Indicador} &
-		\textbf{Backend} &
-		\textbf{Frontend} \\
-		\hline
-		
-		Herramienta & Pytest & Vitest \\
-		\hline
-		
-		Pruebas ejecutadas & 464 & 78 \\
-		\hline
-		
-		Pruebas aprobadas & 464 & 78 \\
-		\hline
-		
-		Pruebas fallidas & 0 & 0 \\
-		\hline
-		
-		Porcentaje de aprobación &
-		100\,\% & 100\,\% \\
-		\hline
-		
-		Tiempo de ejecución &
-		70,68 s & 8,33 s \\
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de los reportes de ejecución local de Pytest y Vitest. Los tiempos corresponden a las ejecuciones registradas.
-	
-\end{table}
-
-\FloatBarrier
-
-En conjunto, se ejecutaron 542 pruebas automatizadas, obteniendo resultados satisfactorios en la totalidad de los casos ejecutados.
-
-En el backend, las pruebas permitieron verificar los algoritmos procedurales, la validación de parámetros, los servicios REST, el cálculo de métricas y los mecanismos de integración del componente inteligente.
-
-En el frontend, las verificaciones se concentraron en los componentes gráficos, la autenticación, la protección de rutas, los formularios y los servicios de gestión y comunicación de mapas.
-
-Adicionalmente, las suites de pruebas se incorporaron a los flujos de integración continua mediante GitHub Actions, permitiendo automatizar su ejecución durante el proceso de desarrollo.
-
-Los resultados de cobertura asociados a estas pruebas se presentan en la Sección~\ref{sec:cobertura_pruebas}.
-
-La aprobación de las pruebas automatizadas respalda la estabilidad de los componentes en los escenarios evaluados, sin implicar la ausencia absoluta de defectos.
-
-% ==============================================================================================
-\subsection{Resultados de las pruebas de rendimiento}
+\subsection{Análisis de las pruebas de rendimiento}
 \label{subsec:resultados_rendimiento}
-% ==============================================================================================
-
-Las pruebas de rendimiento tuvieron como propósito caracterizar los tiempos de respuesta de los servicios de Rhyzome en los entornos local y de producción.
-
-Estas actividades se desarrollaron como parte de las tareas de optimización del generador y de la validación final del prototipo, considerando el comportamiento de los algoritmos procedurales y de la generación adaptativa.
-
-Las mediciones locales de generación adaptativa mediante autómatas celulares corresponden a mapas de $50 \times 35$ celdas y diez intentos de generación, según los registros de optimización. Se compararon la primera ejecución y las posteriores para caracterizar las variaciones asociadas a la inicialización y reutilización de recursos. Las condiciones de producción no se equiparan automáticamente a las del entorno local.
-
-% Verificar las dimensiones y los intentos contra el registro original de HU-78 antes de la entrega.
-La Tabla~\ref{tab:resultados_rendimiento} presenta una selección de las mediciones registradas durante estas actividades.
-
+Las mediciones registradas durante la optimización y validación permiten caracterizar el comportamiento de las primeras solicitudes y las posteriores. En local se documentó generación adaptativa celular de $50\times35$ celdas con diez intentos; no se presupone equivalencia de condiciones con producción.
 \begin{table}[htbp]
 	\centering
 	\caption{Mediciones de rendimiento en los entornos de ejecución}
@@ -1821,78 +951,290 @@ La Tabla~\ref{tab:resultados_rendimiento} presenta una selección de las medicio
 	
 \end{table}
 
-\FloatBarrier
+Los tiempos disminuyeron después de las primeras ejecuciones. El patrón es compatible con costos de inicialización y reutilización de recursos, aunque las mediciones no aíslan causalmente estos factores. La generación adaptativa requiere evaluar múltiples candidatos. Los resultados son descriptivos y no establecen capacidad máxima, escalabilidad ni cumplimiento de un SLA.
 
-Los resultados obtenidos en el entorno local muestran una disminución del tiempo de procesamiento después de la primera ejecución del servicio de generación adaptativa.
-
-Durante las actividades de optimización se incorporaron mecanismos de reutilización de modelos de aprendizaje automático en memoria para evitar su carga repetida. La diferencia observada entre ejecuciones no puede atribuirse exclusivamente a esta optimización, pues también pueden intervenir otros costos de inicialización.
-
-En el entorno de producción se observó una diferencia considerable entre las primeras solicitudes y las ejecuciones posteriores.
-
-Este comportamiento es consistente con el arranque en frío (\textit{cold start}) del servicio desplegado en Render, durante el cual se requiere inicializar el entorno de ejecución y los componentes del backend.
-
-La generación adaptativa presenta un costo computacional adicional respecto a la generación directa, debido a que requiere construir y evaluar múltiples candidatos, calcular sus características y realizar las predicciones de complejidad correspondientes.
-
-Las mediciones proporcionan una referencia para futuras actividades de optimización. No constituyen una comparación controlada entre entornos ni permiten determinar el efecto aislado de la infraestructura.
-
-No obstante, los resultados tienen un carácter descriptivo y no constituyen una evaluación de carga, estrés, escalabilidad o capacidad máxima del sistema.
-
-% ==============================================================================================
 \subsection{Hallazgos y limitaciones}
 \label{subsec:hallazgos_limitaciones_pruebas}
-% ==============================================================================================
-
-Las actividades de verificación y validación permitieron identificar aspectos relacionados con la estabilidad funcional, la calidad técnica y el comportamiento del prototipo en los diferentes entornos de ejecución.
-
-Durante el desarrollo se realizaron ajustes en los mecanismos de validación de parámetros, la integración del componente inteligente, la reutilización de modelos y la representación gráfica de los mapas.
-
-Las pruebas de regresión permitieron verificar el comportamiento de los componentes después de las modificaciones implementadas.
-
-Entre los principales hallazgos del proceso de validación se destacan:
-
-\begin{itemize}
-	
-	\item La generación procedural presentó resultados satisfactorios para los cuatro tipos de terreno disponibles.
-	
-	\item La integración entre el frontend y el backend permitió ejecutar los flujos funcionales de generación y gestión de mapas.
-	
-	\item La prueba de reproducibilidad permitió obtener resultados estructurales equivalentes bajo las condiciones experimentales evaluadas.
-	
-	\item Las suites de pruebas automatizadas presentaron resultados satisfactorios en las ejecuciones registradas.
-	
-	\item Las mediciones de rendimiento permitieron identificar diferencias entre las primeras solicitudes y las ejecuciones posteriores, especialmente en el entorno de producción.
-	
-\end{itemize}
-
-A pesar de los resultados obtenidos, se identificaron las siguientes limitaciones del proceso de validación:
-
-\begin{itemize}
-	
-	\item La cobertura de código no comprende la totalidad de las condiciones de ejecución posibles, por lo que existen segmentos y alternativas de comportamiento que no fueron evaluados mediante las pruebas automatizadas.
-	
-	\item Las pruebas funcionales se concentran en los escenarios y configuraciones documentados, sin considerar exhaustivamente todas las combinaciones posibles de parámetros.
-	
-	\item Las mediciones de rendimiento se realizaron bajo condiciones específicas de infraestructura y no incluyen pruebas especializadas de carga, estrés o escalabilidad.
-	
-	\item La validación de autenticación y protección de rutas no constituye una auditoría especializada de seguridad.
-	
-	\item La validación funcional del componente inteligente no sustituye la evaluación estadística de los modelos ni confirma por sí sola la identidad de los artefactos desplegados.
-	
-\end{itemize}
-
-En conjunto, los resultados obtenidos permiten respaldar el cumplimiento de las funcionalidades y condiciones técnicas evaluadas para Rhyzome.
-
-Las limitaciones identificadas delimitan el alcance de las conclusiones y constituyen una referencia para futuras actividades de mejoramiento del prototipo.
-
+La evidencia respalda la generación de los cuatro terrenos, la integración de servicios y la selección adaptativa en los escenarios evaluados. Las principales limitaciones son la cobertura incompleta de ramas y componentes, la diferencia entre contratos experimentales de métricas, la ausencia de identificación inequívoca del artefacto desplegado y la falta de pruebas especializadas de carga, estrés y auditoría de seguridad. La aprobación de los casos ejecutados no implica ausencia absoluta de defectos. Las discrepancias documentales de 06.2 y 06.7 y la identificación HU-99/HU-37 de 06.6 deben conciliarse en los registros originales.
 \FloatBarrier
 
-% ==============================================================================================
 \section{Pruebas con usuarios}
 \label{sec:pruebas_usuarios}
-% ==============================================================================================
+\subsection{Diseño de las pruebas de usuarios}
+\label{subsec:metodologia_evaluacion_usuarios}
+Se realizó una evaluación descriptiva y exploratoria de la percepción de los usuarios después de interactuar con Rhyzome. Se seleccionaron 11 participantes del círculo social del investigador mediante muestreo no probabilístico por conveniencia, de acuerdo con su disponibilidad. La participación fue voluntaria y el formulario incluyó consentimiento informado y referencia a la Ley 1581 de 2012 de Colombia.
+\subsubsection{Actividades previas}
+\label{subsubsec:actividades_evaluacion_usuarios}
+Antes de responder el cuestionario, se solicitó a los participantes:
+\begin{enumerate}
+	\item Registrarse e iniciar sesión.
+	\item Generar mapas de al menos dos tipos de terreno.
+	\item Modificar dimensiones y parámetros y observar los cambios.
+	\item Utilizar la generación adaptativa seleccionando un nivel de complejidad.
+	\item Consultar métricas e información de complejidad.
+	\item Consultar mapas anteriores en Mis mapas.
+\end{enumerate}
+Se permitió la exploración libre y no se exigieron conocimientos previos de programación ni aprendizaje automático. Los 11 participantes aceptaron el consentimiento y declararon haber realizado todas las actividades; la ejecución no fue observada directamente.
+\subsubsection{Instrumento y procedimiento de análisis}
+El cuestionario de Google Forms incluyó caracterización, 13 afirmaciones de cinco dimensiones (interfaz gráfica, funcionalidad, componente inteligente, rendimiento percibido y satisfacción y utilidad), y tres preguntas abiertas. Se utilizó una escala tipo Likert de 1 a 5 y una opción N/A. El bloque adicional SUS se excluyó del análisis por delimitación del alcance. Se calcularon medias descriptivas y proporciones de valoraciones 4 o 5; las respuestas abiertas se agruparon temáticamente. Los cálculos se verificaron con el CSV original.
+\subsection{Resultados y análisis}
+\label{subsec:resultados_evaluacion_usuarios}
+\subsubsection{Caracterización de los participantes}
+\label{subsec:participantes_evaluacion}
+\begin{table}[htbp]
+	\centering
+	\caption{Caracterización de los participantes de la evaluación}
+	\label{tab:caracterizacion_participantes}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{3.7cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{2.0cm}|
+			>{\centering\arraybackslash}p{2cm}|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Característica} &
+		\textbf{Categoría} &
+		\textbf{Cantidad} &
+		\textbf{Porcentaje} \\
+		
+		\hline
+		
+		Perfil profesional &
+		Desarrollador de software &
+		8 & 72,73\,\% \\
+		
+		\hline
+		
+		Perfil profesional &
+		Profesional de otra área &
+		3 & 27,27\,\% \\
+		
+		\hline
+		
+		Experiencia en desarrollo de videojuegos &
+		Ninguna &
+		6 & 54,55\,\% \\
+		
+		\hline
+		
+		Experiencia en desarrollo de videojuegos &
+		Básica &
+		5 & 45,45\,\% \\
+		
+		\hline
+		
+		Uso previo de herramientas de generación procedural &
+		Sí &
+		3 & 27,27\,\% \\
+		
+		\hline
+		
+		Uso previo de herramientas de generación procedural &
+		No &
+		8 & 72,73\,\% \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir de las 11 respuestas recopiladas mediante el cuestionario de evaluación de Rhyzome. Se presentan únicamente las categorías con respuestas registradas.
+	
+\end{table}
 
-% PENDIENTE: incorporar los resultados reales de la encuesta.
-% Describir participantes, metodología, escenarios evaluados,
-% resultados, análisis y limitaciones de la evaluación con usuarios.
+Predominaron desarrolladores de software (8 de 11). Ningún participante declaró experiencia intermedia o avanzada en videojuegos y ocho no habían utilizado herramientas de generación procedural. Esta composición contextualiza los resultados y limita su generalización a profesionales especializados.
+\subsubsection{Resultados por dimensiones}
+Las 13 afirmaciones recibieron 143 valoraciones válidas, sin respuestas N/A. Para cada dimensión se calculó la media ponderada por frecuencia:
+\begin{equation}
+	\overline{x}_d=\frac{\sum_{k=1}^{5} k f_{d,k}}{\sum_{k=1}^{5} f_{d,k}}
+	\label{eq:promedio_dimension_usuarios}
+\end{equation}
+donde $f_{d,k}$ representa la frecuencia de la valoración $k$ en la dimensión $d$. La Tabla~\ref{tab:resultados_dimensiones_usuarios} presenta los resultados consolidados.
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados de la evaluación por dimensiones}
+	\label{tab:resultados_dimensiones_usuarios}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}X|
+			>{\centering\arraybackslash}p{1.1cm}|
+			>{\centering\arraybackslash}p{2.0cm}|
+			>{\centering\arraybackslash}p{2.3cm}|
+			>{\centering\arraybackslash}p{2.0cm}|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Dimensión} &
+		\textbf{Ítems} &
+		\textbf{Total} &
+		\textbf{Favorables (\%)} &
+		\textbf{Promedio} \\
+		
+		\hline
+		
+		Interfaz gráfica &
+		3 & 33 & 90,91\,\% & 4,27 \\
+		
+		\hline
+		
+		Funcionalidad &
+		3 & 33 & 90,91\,\% & 4,33 \\
+		
+		\hline
+		
+		Componente inteligente &
+		3 & 33 & 87,88\,\% & 4,30 \\
+		
+		\hline
+		
+		Rendimiento percibido &
+		2 & 22 & 90,91\,\% & 4,27 \\
+		
+		\hline
+		
+		Satisfacción y utilidad &
+		2 & 22 & 81,82\,\% & 4,09 \\
+		
+		\hline
+		
+		\rowcolor{gray!10}
+		\textbf{Total general} &
+		\textbf{13} &
+		\textbf{143} &
+		\textbf{88,81\,\%} &
+		\textbf{4,27} \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir de las respuestas recopiladas mediante Google Forms. Se consideran favorables las valoraciones correspondientes a los niveles 4 y 5. El promedio general se calculó considerando la totalidad de las valoraciones registradas en las cinco dimensiones.
+	
+\end{table}
 
+\begin{figure}[htbp]
+	\centering\includegraphics[width=\textwidth,height=.42\textheight,keepaspectratio]{imagenes/resultados_dimensiones_usuarios.png}
+	\caption{Valoración promedio de las dimensiones evaluadas}\label{fig:resultados_dimensiones_usuarios}
+	\par\smallskip\raggedright\small\textit{Nota.} Elaboración propia a partir de las 143 valoraciones del CSV de Google Forms. Escala de 1 a 5.
+\end{figure}
+La media global fue 4,27 sobre 5 y 127 de 143 valoraciones (88,81\,\%) correspondieron a los niveles 4 y 5. Esta proporción no representa el porcentaje de usuarios satisfechos. Funcionalidad (4,33) y componente inteligente (4,30) obtuvieron las medias más altas. Interfaz gráfica y rendimiento percibido alcanzaron 4,27; satisfacción y utilidad obtuvo 4,09. Los resultados indican una percepción favorable en la muestra, sin constituir mediciones de precisión predictiva ni latencia técnica.
+\FloatBarrier
+\subsubsection{Observaciones y oportunidades de mejora}
+\label{subsec:observaciones_evaluacion_usuarios}
+Se registraron ocho respuestas sobre utilidad, ocho sobre dificultades y siete sobre recomendaciones. Los participantes destacaron la generación, los tipos de mapas, la complejidad, las métricas, el historial y la distribución de herramientas. Dos participantes expresaron dificultades para comprender la semilla. La Tabla~\ref{tab:oportunidades_mejora_usuarios} sintetiza las oportunidades identificadas.
+\begin{table}[htbp]
+	\centering
+	\caption{Oportunidades de mejora identificadas durante la evaluación con usuarios}
+	\label{tab:oportunidades_mejora_usuarios}
+	
+	\small
+	\renewcommand{\arraystretch}{1.1}
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{3cm}|
+			>{\raggedright\arraybackslash}X|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		
+		\rowcolor{gray!15}
+		\textbf{Aspecto} &
+		\textbf{Observación identificada} &
+		\textbf{Mejora propuesta} \\
+		
+		\hline
+		
+		Comprensión de parámetros &
+		Dificultad para comprender el propósito
+		y funcionamiento de la semilla. &
+		Incorporar ayudas contextuales y
+		ejemplos sobre la reproducibilidad
+		de mapas. \\
+		
+		\hline
+		
+		Personalización de escenarios &
+		Interés en seleccionar otros elementos
+		para los escenarios generados. &
+		Ampliar las opciones de configuración
+		de los elementos del mapa. \\
+		
+		\hline
+		
+		Edición de mapas &
+		Necesidad de modificar elementos
+		después de generar un escenario. &
+		Incorporar herramientas de edición
+		posterior a la generación. \\
+		
+		\hline
+		
+		Composición de escenarios &
+		Interés en combinar diferentes
+		tipos de mapas. &
+		Explorar mecanismos de generación
+		de escenarios compuestos. \\
+		
+		\hline
+		
+		Configuración estructural &
+		Interés en configurar propiedades
+		como la densidad de obstáculos
+		y la accesibilidad. &
+		Incorporar restricciones estructurales
+		configurables en la generación. \\
+		
+		\hline
+		
+		Gestión de mapas &
+		Necesidad de reducir las acciones
+		requeridas para consultar los
+		mapas almacenados. &
+		Evaluar la carga automática del
+		historial de mapas. \\
+		
+		\hline
+		
+		Navegación y estado &
+		Necesidad de conservar el estado
+		al navegar entre las secciones
+		principales. &
+		Mejorar la conservación del
+		estado de la interfaz durante
+		la navegación. \\
+		
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	\raggedright
+	
+	\textit{Nota.} Elaboración propia a partir de las observaciones y recomendaciones recopiladas mediante las preguntas abiertas del cuestionario. Las mejoras propuestas corresponden a posibles líneas de evolución del prototipo.
+	
+\end{table}
+
+\subsubsection{Análisis y limitaciones de la evaluación}
+\label{subsec:analisis_evaluacion_usuarios}
+La evaluación aporta evidencia complementaria sobre la utilidad percibida y la interacción con el prototipo. La muestra pequeña, seleccionada por conveniencia dentro del círculo social del investigador, limita la representatividad y puede introducir sesgos de selección y deseabilidad social. Predominan perfiles de desarrollo de software y experiencia nula o básica en videojuegos. Las actividades fueron autodeclaradas y las preguntas abiertas tuvieron respuestas incompletas. No se extrapolan los resultados a la población objetivo ni se interpretan como una validación estandarizada de usabilidad. Las recomendaciones orientan futuras iteraciones, especialmente ayudas sobre la semilla, edición y personalización de mapas y conservación del estado de la interfaz.
+
+En conjunto, la validación técnica y la evaluación exploratoria respaldan el funcionamiento y la utilidad percibida de Rhyzome dentro de los escenarios y límites documentados.
 \FloatBarrier
