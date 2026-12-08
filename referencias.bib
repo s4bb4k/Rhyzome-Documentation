@@ -1,29 +1,27 @@
-
 % ============================================================
 % REFERENCIAS BIBLIOGRÁFICAS - PROYECTO RHYZOME
 % ============================================================
-% Formato bibliográfico: BibLaTeX - APA
-% Procesador bibliográfico: Biber
+% Formato: BibLaTeX (APA 7) | Procesador: Biber | UTF-8
+% Las claves existentes se conservan para mantener las citas del informe.
+% Las secciones reservadas se completarán cuando se revisen los capítulos correspondientes.
 %
 % Organización:
-% 01. Generación procedural de contenido
-% 02. Algoritmos de generación procedural
-% 03. Inteligencia artificial y aprendizaje automático
-% 04. Bibliotecas y herramientas de Machine Learning
-% 05. Arquitectura de software
-% 06. Metodologías ágiles
-% 07. Pruebas y calidad de software
-% 08. Experiencia de usuario y usabilidad
-% 09. Fuentes de datos y datasets
-% ============================================================
-
+% 01. GENERACIÓN PROCEDURAL DE CONTENIDO (PCG)
+% 02. ALGORITMOS DE GENERACIÓN PROCEDURAL
+% 03. INTELIGENCIA ARTIFICIAL Y APRENDIZAJE AUTOMÁTICO
+% 04. CARACTERIZACIÓN CUANTITATIVA Y ENTROPÍA
+% 05. BIBLIOTECAS Y HERRAMIENTAS DE MACHINE LEARNING
+% 06. ARQUITECTURA DE SOFTWARE
+% 07. METODOLOGÍAS ÁGILES
+% 08. PRUEBAS Y CALIDAD DE SOFTWARE
+% 09. EXPERIENCIA DE USUARIO Y USABILIDAD
+% 10. FUENTES DE DATOS Y DATASETS
 
 % ============================================================
 % 01. GENERACIÓN PROCEDURAL DE CONTENIDO (PCG)
 % ============================================================
 
 % Fundamentos de generación procedural en videojuegos.
-
 @book{shaker2016,
 	author    = {Shaker, Noor and
 	Togelius, Julian and
@@ -34,15 +32,36 @@
 	doi       = {10.1007/978-3-319-42716-4}
 }
 
+% Generación procedural basada en búsqueda y evaluación de contenido.
+@article{togelius2011,
+	author  = {Togelius, Julian and Yannakakis, Georgios N. and Stanley, Kenneth O. and Browne, Cameron},
+	title   = {Search-Based Procedural Content Generation: A Taxonomy and Survey},
+	journal = {IEEE Transactions on Computational Intelligence and AI in Games},
+	year    = {2011},
+	volume  = {3},
+	number  = {3},
+	pages   = {172--186},
+	doi     = {10.1109/TCIAIG.2011.2148116}
+}
+
+% Relación entre generación procedural y aprendizaje automático.
+@article{summerville2018,
+	author  = {Summerville, Adam and Snodgrass, Sam and Guzdial, Matthew and Holmgård, Christoffer and Hoover, Amy K. and Isaksen, Aaron and Nealen, Andy and Togelius, Julian},
+	title   = {Procedural Content Generation via Machine Learning ({PCGML})},
+	journal = {IEEE Transactions on Games},
+	year    = {2018},
+	volume  = {10},
+	number  = {3},
+	pages   = {257--270},
+	doi     = {10.1109/TG.2018.2846639}
+}
+
 
 % ============================================================
 % 02. ALGORITMOS DE GENERACIÓN PROCEDURAL
 % ============================================================
 
-% ------------------------------------------------------------
-% Perlin Noise
-% ------------------------------------------------------------
-
+% Fundamentos del ruido de Perlin.
 @article{perlin1985,
 	author  = {Perlin, Ken},
 	title   = {An Image Synthesizer},
@@ -54,11 +73,7 @@
 	doi     = {10.1145/325165.325247}
 }
 
-
-% ------------------------------------------------------------
-% Autómatas celulares
-% ------------------------------------------------------------
-
+% Autómatas celulares aplicados a la generación de cuevas.
 @inproceedings{johnson2010,
 	author    = {Johnson, Lawrence and
 	Yannakakis, Georgios N. and
@@ -76,15 +91,7 @@
 % 03. INTELIGENCIA ARTIFICIAL Y APRENDIZAJE AUTOMÁTICO
 % ============================================================
 
-% ------------------------------------------------------------
-% 03.01. Fundamentos de aprendizaje supervisado
-%        y regresión logística
-% ------------------------------------------------------------
-
-% Referencia para clasificación, entrenamiento,
-% métricas y validación cruzada.
-% Libro disponible en: https://www.statlearning.com/
-
+% Aprendizaje supervisado, clasificación y validación de modelos.
 @book{james2023,
 	author    = {James, Gareth and
 	Witten, Daniela and
@@ -98,15 +105,7 @@
 	doi       = {10.1007/978-3-031-38747-0}
 }
 
-
-% ------------------------------------------------------------
-% 03.02. K-Nearest Neighbors (KNN)
-% ------------------------------------------------------------
-
-% Fundamentos de clasificación mediante proximidad,
-% medidas de distancia y similitud entre observaciones.
-% Versión abierta: https://arxiv.org/abs/2004.04523
-
+% Clasificación mediante vecinos más cercanos (KNN).
 @article{cunningham2021,
 	author  = {Cunningham, Pádraig and
 	Delany, Sarah Jane},
@@ -120,14 +119,7 @@
 	doi     = {10.1145/3459665}
 }
 
-
-% ------------------------------------------------------------
-% 03.03. Random Forest
-% ------------------------------------------------------------
-
-% Fundamentos de ensambles de árboles de decisión
-% y mecanismos de aleatoriedad.
-
+% Random Forest.
 @article{breiman2001,
 	author  = {Breiman, Leo},
 	title   = {Random Forests},
@@ -138,14 +130,7 @@
 	doi     = {10.1023/A:1010933404324}
 }
 
-
-% ------------------------------------------------------------
-% 03.04. Support Vector Machines (SVM)
-% ------------------------------------------------------------
-
-% Fundamentos de máquinas de vectores de soporte,
-% márgenes de separación y clasificación.
-
+% Máquinas de vectores de soporte (SVM).
 @article{cortes1995,
 	author  = {Cortes, Corinna and
 	Vapnik, Vladimir},
@@ -157,14 +142,7 @@
 	doi     = {10.1007/BF00994018}
 }
 
-
-% ------------------------------------------------------------
-% 03.05. Gradient Boosting
-% ------------------------------------------------------------
-
-% Fundamentos de ensambles secuenciales y optimización
-% mediante funciones de pérdida.
-
+% Gradient Boosting.
 @article{friedman2001,
 	author  = {Friedman, Jerome H.},
 	title   = {Greedy Function Approximation:
@@ -177,17 +155,7 @@
 	doi     = {10.1214/aos/1013203451}
 }
 
-
-% ------------------------------------------------------------
-% 03.06. Perceptrón multicapa (MLP)
-% ------------------------------------------------------------
-
-% Fundamentos de redes neuronales artificiales,
-% funciones de activación y retropropagación.
-%
-% Capítulo 6: Deep Feedforward Networks.
-% https://www.deeplearningbook.org/contents/mlp.html
-
+% Redes neuronales y perceptrón multicapa (MLP).
 @book{goodfellow2016,
 	author    = {Goodfellow, Ian and
 	Bengio, Yoshua and
@@ -199,20 +167,11 @@
 }
 
 
-% ------------------------------------------------------------
-% 03.07. Métricas de evaluación
-% ------------------------------------------------------------
+% ============================================================
+% 04. CARACTERIZACIÓN CUANTITATIVA Y ENTROPÍA
+% ============================================================
 
-% PENDIENTE: incorporar referencias específicas sobre:
-%
-% - Accuracy.
-% - Balanced Accuracy.
-% - Precision.
-% - Recall.
-% - F1-Score.
-% - ROC-AUC.
-% - Matriz de confusión.
-
+% Fundamento de la entropía de Shannon; no corresponde a métricas de clasificación.
 @article{shannon1948,
 	author  = {Shannon, Claude E.},
 	title   = {A Mathematical Theory of Communication},
@@ -224,41 +183,12 @@
 	doi     = {10.1002/j.1538-7305.1948.tb01338.x}
 }
 
-% ------------------------------------------------------------
-% 03.08. Validación cruzada y selección de modelos
-% ------------------------------------------------------------
-
-% PENDIENTE: incorporar referencias específicas sobre:
-%
-% - K-Fold Cross Validation.
-% - Stratified K-Fold.
-% - Generalización de modelos.
-% - Sobreajuste.
-% - Reproducibilidad experimental.
-
-
-% ------------------------------------------------------------
-% 03.09. Ética y sesgo algorítmico
-% ------------------------------------------------------------
-
-% PENDIENTE: incorporar referencias relacionadas con:
-%
-% - Sesgo de los datos.
-% - Limitaciones de los modelos.
-% - Transparencia algorítmica.
-% - Uso responsable de inteligencia artificial.
-
 
 % ============================================================
-% 04. BIBLIOTECAS Y HERRAMIENTAS DE MACHINE LEARNING
+% 05. BIBLIOTECAS Y HERRAMIENTAS DE MACHINE LEARNING
 % ============================================================
 
-% Scikit-learn: biblioteca utilizada para el entrenamiento,
-% evaluación e inferencia de los modelos de clasificación.
-%
-% Artículo de acceso abierto:
-% https://jmlr.org/papers/v12/pedregosa11a.html
-
+% Biblioteca scikit-learn para entrenamiento y evaluación.
 @article{pedregosa2011,
 	author  = {Pedregosa, Fabian and
 	Varoquaux, Gaël and
@@ -286,31 +216,16 @@
 
 
 % ============================================================
-% 05. ARQUITECTURA DE SOFTWARE
+% 06. ARQUITECTURA DE SOFTWARE
 % ============================================================
 
-% PENDIENTE: incorporar referencias relacionadas con:
-%
-% - Arquitectura de software.
-% - Modelo C4.
-% - Arquitectura cliente-servidor.
-% - Servicios REST.
-% - Patrones de diseño.
-% - Integración de modelos de Machine Learning.
-
+% Sección reservada para referencias que se incorporen durante la revisión.
 
 % ============================================================
-% 06. METODOLOGÍAS ÁGILES
+% 07. METODOLOGÍAS ÁGILES
 % ============================================================
 
-% PENDIENTE: incorporar referencias relacionadas con:
-%
-% - Scrum Guide.
-% - Manifiesto Ágil.
-% - Gestión del Product Backlog.
-% - Planificación de Sprints.
-% - Gestión de proyectos de software.
-
+% Guía oficial de Scrum.
 @online{schwaber2020,
 	author  = {Schwaber, Ken and Sutherland, Jeff},
 	title   = {The Scrum Guide: The Definitive Guide
@@ -320,58 +235,25 @@
 	url     = {https://scrumguides.org/scrum-guide.html},
 	langid  = {english}
 }
-% ============================================================
-% 07. PRUEBAS Y CALIDAD DE SOFTWARE
-% ============================================================
-
-% PENDIENTE: incorporar referencias relacionadas con:
-%
-% - Pruebas unitarias.
-% - Pruebas de integración.
-% - Pruebas funcionales.
-% - Calidad de software.
-% - Evaluación de rendimiento.
-% - Integración y despliegue continuo (CI/CD).
 
 
 % ============================================================
-% 08. EXPERIENCIA DE USUARIO Y USABILIDAD
+% 08. PRUEBAS Y CALIDAD DE SOFTWARE
 % ============================================================
 
-% PENDIENTE: incorporar referencias relacionadas con:
-%
-% - Diseño de interfaces de usuario.
-% - Experiencia de usuario (UX).
-% - Evaluación heurística.
-% - Principios de usabilidad.
-
+% Sección reservada para referencias que se incorporen durante la revisión.
 
 % ============================================================
-% 09. FUENTES DE DATOS Y DATASETS
+% 09. EXPERIENCIA DE USUARIO Y USABILIDAD
 % ============================================================
 
-% PENDIENTE: incorporar referencias relacionadas con:
-%
-% - Video Game Level Corpus (VGLC).
-% - Mapas externos utilizados en la experimentación.
-% - Generación de datasets sintéticos.
-% - Procedencia y licenciamiento de los datasets.
-
+% Sección reservada para referencias que se incorporen durante la revisión.
 
 % ============================================================
-% 09. FUENTES DE DATOS Y DATASETS
+% 10. FUENTES DE DATOS Y DATASETS
 % ============================================================
 
-% ------------------------------------------------------------
-% The Video Game Level Corpus (VGLC)
-% ------------------------------------------------------------
-
-% Corpus de niveles de videojuegos utilizado como
-% fuente externa de datos para la experimentación.
-%
-% Repositorio:
-% https://github.com/TheVGLC/TheVGLC
-
+% Video Game Level Corpus (VGLC).
 @article{summerville2016,
 	author  = {Summerville, Adam James and
 	Snodgrass, Sam and
@@ -383,6 +265,7 @@
 	doi     = {10.48550/arXiv.1606.07487},
 	url     = {https://arxiv.org/abs/1606.07487}
 }
+
 
 % ============================================================
 % FIN DEL ARCHIVO DE REFERENCIAS

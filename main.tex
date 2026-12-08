@@ -15,9 +15,9 @@
 % ============================================================
 
 \usepackage[
-    letterpaper,
-    margin=2.54cm,
-    headheight=15pt
+letterpaper,
+margin=2.54cm,
+headheight=15pt
 ]{geometry}
 
 \usepackage{graphicx}
@@ -35,34 +35,26 @@
 % ============================================================
 
 \usepackage{
-    booktabs,
-    tabularx,
-    longtable,
-    array
+	booktabs,
+	tabularx,
+	longtable,
+	array
 }
 
 \usepackage{float}
 \usepackage[table]{xcolor}
 \usepackage{caption}
 \usepackage{chngcntr}
-\usepackage[table]{xcolor}
 \usepackage{tocloft}
-\usepackage{amsmath}
 \usepackage{amssymb}
 
 \usepackage{xltabular}
-\usepackage{setspace}
-\usepackage{pdflscape}
-\usepackage{array}
-\usepackage{placeins}
 
 % ============================================================
 % 4. ENLACES Y REFERENCIAS CRUZADAS
 % ============================================================
 
-\usepackage{hyperref}
-\usepackage{cleveref}
-\usepackage{url}
+% hyperref y cleveref se cargan después de biblatex (sección 6).
 
 % ============================================================
 % 5. CÓDIGO FUENTE Y LISTAS
@@ -78,12 +70,16 @@
 \usepackage{csquotes}
 
 \usepackage[
-    backend=biber,
-    style=apa,
-    sorting=nyt
+backend=biber,
+style=apa,
+sorting=nyt
 ]{biblatex}
 
 \addbibresource{referencias.bib}
+
+% Cargar hyperref después de biblatex y cleveref al final.
+\usepackage{hyperref}
+\usepackage{cleveref}
 
 % ============================================================
 % 7. COLORES INSTITUCIONALES
@@ -97,12 +93,12 @@
 % ============================================================
 
 \hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    citecolor=univalle,
-    urlcolor=univalle,
-    pdftitle={Rhyzome - Documentación final},
-    pdfauthor={Equipo Rhyzome}
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=univalle,
+	urlcolor=univalle,
+	pdftitle={Rhyzome - Documentación final},
+	pdfauthor={Christian Andrés Morales Mera}
 }
 
 % ============================================================
@@ -124,29 +120,29 @@
 
 % Capítulos
 \titleformat{\chapter}[hang]
-    {\normalfont\bfseries\centering\large}
-    {\thechapter.}
-    {0.6em}
-    {}
+{\normalfont\bfseries\centering\large}
+{\thechapter.}
+{0.6em}
+{}
 
 \titlespacing*{\chapter}
-    {0pt}
-    {0pt}
-    {12pt}
+{0pt}
+{0pt}
+{12pt}
 
 % Secciones
 \titleformat{\section}
-    {\normalfont\large\bfseries}
-    {\thesection}
-    {1em}
-    {}
+{\normalfont\large\bfseries}
+{\thesection}
+{1em}
+{}
 
 % Subsecciones
 \titleformat{\subsection}
-    {\normalfont\normalsize\bfseries}
-    {\thesubsection}
-    {1em}
-    {}
+{\normalfont\normalsize\bfseries}
+{\thesubsection}
+{1em}
+{}
 
 % ============================================================
 % 11. ENCABEZADOS Y NUMERACIÓN DE PÁGINAS
@@ -164,9 +160,9 @@
 
 % Estilo de páginas iniciales de capítulos
 \fancypagestyle{plain}{
-    \fancyhf{}
-    \fancyhead[R]{\thepage}
-    \renewcommand{\headrulewidth}{0pt}
+	\fancyhf{}
+	\fancyhead[R]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
 }
 
 % ============================================================
@@ -174,10 +170,10 @@
 % ============================================================
 
 \captionsetup{
-    font=normalsize,
-    labelfont=bf,
-    justification=raggedright,
-    singlelinecheck=false
+	font=normalsize,
+	labelfont=bf,
+	justification=raggedright,
+	singlelinecheck=false
 }
 
 % Numeración consecutiva de figuras
@@ -208,29 +204,62 @@
 \setlength{\cftfignumwidth}{2.5cm}
 \setlength{\cftfigindent}{0cm}
 
+% ------------------------------------------------------------
+% Estándar de tablas Rhyzome
+% ------------------------------------------------------------
+
+\definecolor{tablaEncabezado}{gray}{0.85}
+
+% Columnas de ancho fijo y columna flexible para tabularx.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Aplicar dentro del entorno table o de un grupo local.
+\newcommand{\estilotabla}{%
+	\small
+	\singlespacing
+	\renewcommand{\arraystretch}{1.1}%
+	\setlength{\tabcolsep}{4pt}%
+}
+
+\newcommand{\encabezadotabla}{\rowcolor{tablaEncabezado}}
+
+\newcommand{\notatabla}[1]{%
+	\par\smallskip
+	\noindent\begin{minipage}{\linewidth}
+		\small
+		\singlespacing
+		\raggedright
+		\textit{Nota.} #1\par
+	\end{minipage}%
+	\par
+}
+
 % ============================================================
 % 13. COMANDOS PERSONALIZADOS
 % ============================================================
 
 % Texto para contenido pendiente
 \newcommand{\pendiente}[1]{
-    \textcolor{gris}{
-        \textit{[Pendiente: #1]}
-    }
+	\textcolor{gris}{
+		\textit{[Pendiente: #1]}
+	}
 }
 
 % Inserción de figuras
 \newcommand{\insertarfigura}[3]{
-    \begin{figure}[htbp]
-        \caption{#2}
-        \label{#3}
-
-        \centering
-
-        \includegraphics[
-            width=.88\textwidth
-        ]{#1}
-    \end{figure}
+	\begin{figure}[htbp]
+		\caption{#2}
+		\label{#3}
+		
+		\centering
+		
+		\includegraphics[
+		width=.88\textwidth
+		]{#1}
+	\end{figure}
 }
 
 % ============================================================
@@ -238,11 +267,11 @@
 % ============================================================
 
 \lstset{
-    basicstyle=\ttfamily\small,
-    breaklines=true,
-    frame=single,
-    columns=fullflexible,
-    showstringspaces=false
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	columns=fullflexible,
+	showstringspaces=false
 }
 
 % ============================================================
@@ -250,216 +279,245 @@
 % ============================================================
 \let\cleardoublepage\clearpage
 \begin{document}
-
-% ============================================================
-% 15. PORTADA INSTITUCIONAL
-% ============================================================
-
-\begin{titlepage}
-
-    % Ocultar número de página en la portada
-    \thispagestyle{empty}
-
-    \centering
-
-    \vspace*{0.15cm}
-
-    % Logotipo Universidad del Valle
-    \includegraphics[
-        width=2.5cm
-    ]{imagenes/logo_univalle.jpg}
-
-    \par
-
-    \vspace{0.35cm}
-
-    % Universidad
-    {
-        \normalsize\bfseries
-        UNIVERSIDAD DEL VALLE
-        \par
-    }
-
-    \vspace{0.15cm}
-
-    % Programa académico
-    {
-        \normalsize
-        MAESTRÍA PARA EL DESARROLLO
-        DE APLICACIONES INTELIGENTES
-        \par
-    }
-
-    \vspace{0.65cm}
-
-    % Asignatura
-    {
-        \normalsize
-        TRABAJO INTEGRADOR 3
-        \par
-    }
-
-    \vspace{0.35cm}
-
-    % Nombre del proyecto
-    {
-        \LARGE\bfseries
-        Rhyzome
-        \par
-    }
-
-    \vspace{0.15cm}
-
-    % Subtítulo
-    {
-        \large
-        Generador Procedural de Mapas 2D
-        \par
-    }
-
-    \vspace{0.35cm}
-
-    % Tipo de documento
-    {
-        \normalsize\bfseries
-        Documentación Final del Proyecto
-        \par
-    }
-
-    \vspace{0.75cm}
-
-    % Autor
-    {
-        \normalsize
-        Presentado por:
-        \par
-    }
-
-    {
-        Christian Andres Morales Mera
-        \par
-    }
-
-    \vspace{0.3cm}
-
-    % Asesor
-    {
-        \normalsize
-        Profesor asesor:
-        \par
-    }
-
-    {
-        Deisy Chaves Sanchez
-        \par
-    }
-
-    \vfill
-
-    % Ciudad y año
-    Santiago de Cali, Colombia
-    \par
-
-    \the\year
-
-\end{titlepage}
-
-% ============================================================
-% 16. NUMERACIÓN DEL DOCUMENTO
-% ============================================================
-
-% Numeración arábiga
-\pagenumbering{arabic}
-
-% ============================================================
-% 17. RESUMEN
-% ============================================================
-
-\chapter*{Resumen}
-
-\addcontentsline{toc}{chapter}{Resumen}
-
-{
-    El desarrollo de videojuegos requiere la creación de escenarios que permitan ofrecer experiencias variadas y dinámicas a los jugadores. Sin embargo, el diseño manual de mapas puede representar un proceso complejo y demandante en términos  de tiempo y recursos. Este proyecto presenta \textbf{Rhyzome}, una aplicación web orientada a la generación procedural y a técnicas de aprendizaje automático. La solución implementa los algoritmos Perlin Noise y Autómatas Celulares para generar escenarios correspondientes a bosques, desiertos, ciudades y mazmorras. Adicionalmente, incorpora un componente inteligente basado en modelos de clasificación supervisada, cuyo propósito es evaluar las características de los mapas generados y apoyar su selección según niveles de complejidad. La aplicación utiliza Python y Flask para el procesamiento de mapas y React para la interacción con el usuario. El desarrollo se gestiona mediante la metodología ágil Scrum, incorporando  planificación iterativa, pruebas automatizadas y validación funcional. Como resultado, se dispone de un prototipo web que integra generación procedural, evaluación de características y selección asistida por aprendizaje automático, proporcionando una base tecnológica para la creación y experimentación con escenarios bidimensionales.
-}
-
-\textbf{Palabras clave:}
-generación procedural, videojuegos,
-aprendizaje automático, mapas 2D.
-
-\clearpage
-
-% ============================================================
-% 18. TABLA DE CONTENIDO
-% ============================================================
-
-\tableofcontents
-
-\clearpage
-
-% ============================================================
-% 19. ÍNDICE DE FIGURAS
-% ============================================================
-
-\listoffigures
-
-\addcontentsline{toc}{chapter}{Índice de figuras}
-
-\clearpage
-
-% ============================================================
-% 20. ÍNDICE DE TABLAS
-% ============================================================
-
-\listoftables
-
-\addcontentsline{toc}{chapter}{Índice de tablas}
-
-\clearpage
-
-% ============================================================
-% 21. CAPÍTULOS DEL PROYECTO RHYZOME
-% ============================================================
-
-% Capítulo 1: Información General del Proyecto
-\input{capitulos/01_informacion_general}
-
-% Capítulo 2: Contexto y Justificación
-\input{capitulos/02_contexto_justificacion}
-
-% Capítulo 3: Diseño y Arquitectura de la Solución
-\input{capitulos/03_diseno_arquitectura}
-
-% Capítulo 4: Modelo o Servicio de Inteligencia Artificial
-\input{capitulos/04_modelo_ia}
-
-% Capítulo 5: Gestión Ágil del Proyecto (SCRUM)
-\input{capitulos/05_gestion_agil}
-
-% Capítulo 6: Pruebas y Validación del Sistema
-\input{capitulos/06_pruebas_validacion}
-
-% Capítulo 7: Despliegue y Manuales
-\input{capitulos/07_despliegue_manuales}
-
-% Capítulo 8: Lecciones Aprendidas y Mejora Continua
-\input{capitulos/08_lecciones}
-
-% Capítulo 9: Anexos
-\input{capitulos/09_anexos}
-
-% ============================================================
-% 22. REFERENCIAS BIBLIOGRÁFICAS
-% ============================================================
-
-\clearpage
-
-\printbibliography[
-    title={Referencias}
-]
-
-% ============================================================
-% FIN DEL DOCUMENTO
-% ============================================================
-
+	
+	% ============================================================
+	% 15. PORTADA INSTITUCIONAL
+	% ============================================================
+	
+	\begin{titlepage}
+		
+		% Ocultar número de página en la portada
+		\thispagestyle{empty}
+		
+		\centering
+		
+		\vspace*{0.15cm}
+		
+		% Logotipo Universidad del Valle
+		\includegraphics[
+		width=2.5cm
+		]{imagenes/logo_univalle.jpg}
+		
+		\par
+		
+		\vspace{0.35cm}
+		
+		% Universidad
+		{
+			\normalsize\bfseries
+			UNIVERSIDAD DEL VALLE
+			\par
+		}
+		
+		\vspace{0.15cm}
+		
+		% Programa académico
+		{
+			\normalsize
+			MAESTRÍA PARA EL DESARROLLO
+			DE APLICACIONES INTELIGENTES
+			\par
+		}
+		
+		\vspace{0.65cm}
+		
+		% Asignatura
+		{
+			\normalsize
+			TRABAJO INTEGRADOR 3
+			\par
+		}
+		
+		\vspace{0.35cm}
+		
+		% Nombre del proyecto
+		{
+			\LARGE\bfseries
+			Rhyzome
+			\par
+		}
+		
+		\vspace{0.15cm}
+		
+		% Subtítulo
+		{
+			\large
+			Generador Procedural de Mapas 2D
+			\par
+		}
+		
+		\vspace{0.35cm}
+		
+		% Tipo de documento
+		{
+			\normalsize\bfseries
+			Documentación Final del Proyecto
+			\par
+		}
+		
+		\vspace{0.75cm}
+		
+		% Autor
+		{
+			\normalsize
+			Presentado por:
+			\par
+		}
+		
+		{
+			Christian Andrés Morales Mera
+			\par
+		}
+		
+		\vspace{0.3cm}
+		
+		% Asesor
+		{
+			\normalsize
+			Profesor asesor:
+			\par
+		}
+		
+		{
+			Deisy Chaves
+			\par
+		}
+		
+		\vfill
+		
+		% Ciudad y año
+		Santiago de Cali, Colombia
+		\par
+		
+		\the\year
+		
+	\end{titlepage}
+	
+	% ============================================================
+	% 16. NUMERACIÓN DEL DOCUMENTO
+	% ============================================================
+	
+	% Numeración arábiga
+	\pagenumbering{arabic}
+	
+	% ============================================================
+	% 17. RESUMEN
+	% ============================================================
+	
+	\chapter*{Resumen}
+	
+	\addcontentsline{toc}{chapter}{Resumen}
+	
+	{
+		El desarrollo de videojuegos requiere la creación de escenarios
+		que permitan ofrecer experiencias variadas y dinámicas a los
+		jugadores. Sin embargo, el diseño manual de mapas puede
+		representar un proceso complejo y demandante en términos de
+		tiempo y recursos.
+		
+		Este proyecto presenta Rhyzome, una aplicación web orientada
+		a la generación procedural de mapas bidimensionales mediante
+		la integración de algoritmos procedurales y técnicas de
+		aprendizaje automático. La solución implementa los algoritmos
+		Perlin Noise y Autómatas Celulares para generar escenarios
+		correspondientes a bosques, desiertos, ciudades y mazmorras.
+		
+		Adicionalmente, incorpora un componente inteligente basado
+		en aprendizaje automático supervisado, encargado de clasificar
+		los mapas candidatos según sus características estructurales
+		y apoyar la selección del escenario que mejor se ajuste al
+		nivel de complejidad solicitado por el usuario.
+		
+		La aplicación utiliza Python y Flask para el procesamiento
+		de mapas y React para la interacción con el usuario.
+		El desarrollo se gestiona mediante prácticas de la metodología
+		ágil Scrum, incorporando planificación iterativa, pruebas
+		automatizadas y validación funcional.
+		
+		Como resultado, se dispone de una aplicación web que integra
+		generación procedural, evaluación de características
+		estructurales y selección de mapas asistida por aprendizaje
+		automático, proporcionando una base tecnológica para la
+		creación y experimentación con escenarios bidimensionales.
+	}
+	
+	\textbf{Palabras clave:}
+	generación procedural, videojuegos,
+	aprendizaje automático, mapas 2D.
+	
+	\clearpage
+	
+	% ============================================================
+	% 18. TABLA DE CONTENIDO
+	% ============================================================
+	
+	\tableofcontents
+	
+	\clearpage
+	
+	% ============================================================
+	% 19. ÍNDICE DE FIGURAS
+	% ============================================================
+	
+	\listoffigures
+	
+	\addcontentsline{toc}{chapter}{Índice de figuras}
+	
+	\clearpage
+	
+	% ============================================================
+	% 20. ÍNDICE DE TABLAS
+	% ============================================================
+	
+	\listoftables
+	
+	\addcontentsline{toc}{chapter}{Índice de tablas}
+	
+	\clearpage
+	
+	% ============================================================
+	% 21. CAPÍTULOS DEL PROYECTO RHYZOME
+	% ============================================================
+	
+	% Capítulo 1: Información General del Proyecto
+	\input{capitulos/01_informacion_general}
+	
+	% Capítulo 2: Contexto y Justificación
+	\input{capitulos/02_contexto_justificacion}
+	
+	% Capítulo 3: Diseño y Arquitectura de la Solución
+	\input{capitulos/03_diseno_arquitectura}
+	
+	% Capítulo 4: Modelo o Servicio de Inteligencia Artificial
+	\input{capitulos/04_modelo_ia}
+	
+	% Capítulo 5: Gestión Ágil del Proyecto (SCRUM)
+	\input{capitulos/05_gestion_agil}
+	
+	% Capítulo 6: Pruebas y Validación del Sistema
+	\input{capitulos/06_pruebas_validacion}
+	
+	% Capítulo 7: Despliegue y Manuales
+	\input{capitulos/07_despliegue_manuales}
+	
+	% Capítulo 8: Lecciones Aprendidas y Mejora Continua
+	\input{capitulos/08_lecciones}
+	
+	% Capítulo 9: Anexos
+	\input{capitulos/09_anexos}
+	
+	% ============================================================
+	% 22. REFERENCIAS BIBLIOGRÁFICAS
+	% ============================================================
+	
+	\clearpage
+	
+	\printbibliography[
+	title={Referencias}
+	]
+	
+	% ============================================================
+	% FIN DEL DOCUMENTO
+	% ============================================================
+	
 \end{document}
