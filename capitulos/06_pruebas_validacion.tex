@@ -12,14 +12,12 @@ La planeación se orientó a verificar la generación procedural de los cuatro t
 \subsection{Estrategia y tipos de pruebas}
 \label{subsec:estrategia_tipos_pruebas}
 La estrategia se desarrolló de manera incremental durante las iteraciones Scrum, combinando verificaciones manuales y automatizadas. La Tabla~\ref{tab:estrategia_tipos_pruebas} resume los tipos de pruebas.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Estrategia y tipos de pruebas aplicados en Rhyzome}
 	\label{tab:estrategia_tipos_pruebas}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}p{3.2cm}|
@@ -28,7 +26,7 @@ La estrategia se desarrolló de manera incremental durante las iteraciones Scrum
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Tipo de prueba} &
 		\textbf{Propósito} &
 		\textbf{Aplicación en Rhyzome} \\
@@ -104,12 +102,10 @@ La estrategia se desarrolló de manera incremental durante las iteraciones Scrum
 		
 		\hline
 		
+		\textbf{Evaluación con usuarios} & Explorar la percepción de uso y utilidad. & Actividades guiadas y cuestionario propio aplicado a 11 participantes. \\ \hline
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las actividades de verificación y validación realizadas durante el desarrollo de Rhyzome.
+	\notatabla{Elaboración propia a partir de las actividades de verificación y validación realizadas durante el desarrollo de Rhyzome.}
 	
 \end{table}
 
@@ -117,14 +113,12 @@ Las pruebas de rendimiento constituyen la validación no funcional considerada e
 \subsection{Entornos y herramientas de prueba}
 \label{subsec:entornos_herramientas_pruebas}
 Se utilizaron un entorno local con Flask y React/Vite y un entorno desplegado con Render, Vercel y Supabase Auth. Los controles de disponibilidad se documentaron en Confluence 06.6 (ENT-01 a ENT-09). La configuración de los servicios se describe en el capítulo de despliegue.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Herramientas utilizadas en el proceso de pruebas}
 	\label{tab:herramientas_pruebas}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}p{2.8cm}|
@@ -133,7 +127,7 @@ Se utilizaron un entorno local con Flask y React/Vite y un entorno desplegado co
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Herramienta} &
 		\textbf{Propósito} &
 		\textbf{Aplicación en Rhyzome} \\
@@ -195,18 +189,31 @@ Se utilizaron un entorno local con Flask y React/Vite y un entorno desplegado co
 		
 		\hline
 		
+		\textbf{Google Forms} & Recopilación de respuestas. & Cuestionario de percepción y exportación CSV. \\ \hline
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las herramientas utilizadas durante el desarrollo y la validación de Rhyzome.
+	\notatabla{Elaboración propia a partir de las herramientas utilizadas durante el desarrollo y la validación de Rhyzome.}
 	
 \end{table}
 
 \subsection{Criterios de aceptación}
 \label{subsec:criterios_aceptacion_pruebas}
-Los criterios se establecieron a partir de los requisitos, las historias de usuario y la definición de terminado del proyecto. Se consideró la correspondencia entre resultados esperados y obtenidos, la respuesta ante entradas inválidas y la disponibilidad de evidencia. Para rendimiento se exigió registrar y analizar tiempos, sin establecer un umbral contractual de latencia. Para generación adaptativa no se presupuso que todos los intentos alcanzaran la complejidad objetivo.
+Los criterios originales se establecieron a partir de los requisitos, las historias de usuario y la definición de terminado. La Tabla~\ref{tab:criterios_aceptacion_06} operacionaliza los cinco criterios del documento \href{https://rhyzome.atlassian.net/wiki/x/EIDDAQ}{06.5 de Confluence}. Se exige el cumplimiento de todos los escenarios definidos para cada criterio, no de todos los escenarios posibles.
+\begin{table}[!htbp]
+	\centering\estilotabla
+	\caption{Criterios de aceptación y comprobación funcional}\label{tab:criterios_aceptacion_06}
+	\begin{tabularx}{\textwidth}{|L{1.5cm}|Y|C{2.5cm}|}\hline
+		\encabezadotabla \textbf{Criterio} & \textbf{Condición verificable} & \textbf{Resultado} \\ \hline
+		CA-01 & Generar los cuatro biomas con dimensiones y estructura válidas (TC-01 a TC-04). & 4/4 \\ \hline
+		CA-02 & Integración ML y frontend--backend (TC-05 y TC-06). & 2/2 \\ \hline
+		CA-03 & Respuestas REST válidas y rechazo de entradas inválidas (TC-07). & 6/6 escenarios \\ \hline
+		CA-04 & Registrar y analizar los tiempos de respuesta (TC-08). & 1/1 caso \\ \hline
+		CA-05 & Documentar resultados y evidencias EV-01 a EV-04. & 4/4 referencias \\ \hline
+	\end{tabularx}
+	\notatabla{Operacionalización de los criterios registrados en 06.5; ocho casos y cinco criterios cumplidos según dicho documento.}
+\end{table}
+
+Como complemento retrospectivo se utilizan referencias cuantitativas de interpretación, no requisitos pactados antes de ejecutar las pruebas. Para rendimiento se propone un promedio interno posterior a la primera carga de hasta 1 s en el escenario histórico HU-78, como referencia de procesamiento interactivo de ese escenario; no se aplica a la latencia extremo a extremo ni a otras versiones. Para clasificación se propone F1 macro de al menos 0,90 como referencia exploratoria exigente para las tres clases balanceadas; el modelo definitivo obtuvo 0,9808 en prueba independiente del entrenamiento, según el Capítulo~\ref{cap:04_modelo_ia}. Para generación adaptativa se exige ejecutar el número configurado de intentos, seleccionar un candidato válido y priorizar la coincidencia de clase y luego la probabilidad objetivo; no se exige que todos los candidatos coincidan. Para las pruebas automatizadas se requiere cero fallos en la suite ejecutada. La cobertura se interpreta descriptivamente y no como criterio contractual. Para la evaluación con usuarios se utiliza 4/5 como referencia descriptiva de acuerdo favorable, sin convertirla en una prueba de aceptación poblacional.
 \FloatBarrier
 
 \section{Evidencias de diseño, codificación y ejecución}
@@ -215,11 +222,11 @@ Los criterios se establecieron a partir de los requisitos, las historias de usua
 \label{subsec:evidencias_diseno_pruebas}
 El diseño de pruebas se documentó en Confluence mediante matrices que identifican casos, procedimientos, resultados esperados y referencias de evidencia. La preparación del entorno (06.6) definió nueve controles y catorce casos para ejecución posterior. La matriz del frontend (06.2) contiene dieciséis casos y la validación procedural y ML (06.7) siete casos. Estos conjuntos tienen alcances distintos y pueden solaparse; no se suman como casos independientes.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering\caption{Documentos de diseño y validación de pruebas}\label{tab:evidencias_diseno_pruebas}
-	\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	\begin{tabularx}{\textwidth}{|p{2.2cm}|X|X|}\hline
-		\rowcolor{gray!15}\textbf{Documento} & \textbf{Contenido} & \textbf{Aporte a la validación} \\ \hline
+		\encabezadotabla\textbf{Documento} & \textbf{Contenido} & \textbf{Aporte a la validación} \\ \hline
 		06.1--06.2 & Interfaz gráfica y matriz frontend & Procedimientos, resultados esperados y estados de los casos. \\ \hline
 		06.3 & Integración, persistencia y exportación & Verificación del flujo de gestión de mapas. \\ \hline
 		06.4 & Reproducibilidad y trazabilidad experimental & Comparación de ejecuciones equivalentes. \\ \hline
@@ -227,8 +234,15 @@ El diseño de pruebas se documentó en Confluence mediante matrices que identifi
 		06.6 & Preparación del entorno y matriz de validación & Nueve controles del entorno y catorce casos definidos. \\ \hline
 		06.7 & Generación procedural y componente ML & Siete casos y comprobaciones del contrato experimental. \\ \hline
 	\end{tabularx}
-	\par\smallskip\raggedright\textit{Nota.} Elaboración propia a partir de las páginas de Confluence del proyecto. Las referencias remiten a los registros originales y sus evidencias asociadas.
+	\notatabla{Elaboración propia a partir de las páginas de Confluence del proyecto. Las referencias remiten a los registros originales y sus evidencias asociadas.}
 \end{table}
+
+Los documentos de referencia se encuentran en \href{https://rhyzome.atlassian.net/wiki/x/EIDDAQ}{Confluence 06.5}, \href{https://rhyzome.atlassian.net/wiki/x/AQAmAg}{Confluence 06.7} y \href{https://rhyzome.atlassian.net/wiki/x/GQAUAQ}{HU-78}. La Figura~\ref{fig:matriz_validacion_confluence} presenta los criterios consolidados de generación y ML; el título de la captura corresponde al registro visual suministrado.
+\begin{figure}[!htbp]
+	\centering\includegraphics[width=.95\textwidth,height=.60\textheight,keepaspectratio]{imagenes/matriz_validacion_confluence.png}
+	\caption{Criterios de validación de generación procedural y ML en Confluence}\label{fig:matriz_validacion_confluence}
+	\notatabla{Captura del registro de evidencia del proyecto.}
+\end{figure}
 
 \subsection{Evidencias de codificación de pruebas}
 \label{subsec:evidencias_codificacion_pruebas}
@@ -308,21 +322,29 @@ La prueba del frontend utiliza un contexto de autenticación simulado. Complemen
 \FloatBarrier
 \subsection{Evidencias de ejecución de pruebas}
 \label{subsec:evidencias_ejecucion_pruebas}
-Las ejecuciones locales se registraron mediante Pytest y Vitest, con reportes de cobertura. Los flujos de GitHub Actions y las verificaciones REST mediante Postman se encuentran referenciados en Confluence. Los registros 06.3--06.7 permiten localizar las evidencias de integración, reproducibilidad, rendimiento y generación procedural. Los resultados locales se presentan en la sección siguiente; no se atribuyen automáticamente a un commit o despliegue específico de producción.
+Las ejecuciones de integración continua se documentan mediante los registros de \href{https://github.com/s4bb4k/Rhyzome-Back/actions/runs/45925538131/job/140265868710}{GitHub Actions del backend} y \href{https://github.com/s4bb4k/Rhyzome-Front/actions/runs/44003474281/job/133772995670}{GitHub Actions del frontend}. Las Figuras~\ref{fig:resultados_pytest} y~\ref{fig:resultados_vitest} muestran los resultados y la cobertura de las ejecuciones suministradas. Los registros locales anteriores se conservan como antecedentes, sin asumir igualdad de configuración, revisión de código o alcance de cobertura.
+\begin{figure}[!htbp]
+	\centering\includegraphics[width=.95\textwidth,height=.70\textheight,keepaspectratio]{imagenes/resultados_pytest.png}
+	\caption{Resultado de Pytest y cobertura en integración continua}\label{fig:resultados_pytest}
+	\notatabla{Captura del registro de evidencia del proyecto.}
+\end{figure}
+\begin{figure}[!htbp]
+	\centering\includegraphics[width=.95\textwidth,height=.70\textheight,keepaspectratio]{imagenes/resultados_vitest.png}
+	\caption{Resultado de Vitest y cobertura en integración continua}\label{fig:resultados_vitest}
+	\notatabla{Captura del registro de evidencia del proyecto.}
+\end{figure}
 \FloatBarrier
 
 \section{Resultados de las pruebas automatizadas}
 \label{subsec:resultados_pruebas_automatizadas}
 \label{sec:cobertura_pruebas}
-Las ejecuciones locales registraron 464 pruebas aprobadas del backend y 78 del frontend, sin fallos. La Tabla~\ref{tab:resultados_pruebas_automatizadas} consolida los resultados. Los tiempos corresponden a la ejecución de las suites, no a la latencia de la aplicación.
-\begin{table}[htbp]
+Las ejecuciones de integración continua registraron 464 pruebas aprobadas del backend y 78 del frontend, sin fallos. La Tabla~\ref{tab:resultados_pruebas_automatizadas} consolida los resultados. Los tiempos corresponden a la ejecución de las suites, no a la latencia de la aplicación.
+\begin{table}[!htbp]
 	\centering
 	\caption{Resultados consolidados de las pruebas automatizadas}
 	\label{tab:resultados_pruebas_automatizadas}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
@@ -330,7 +352,7 @@ Las ejecuciones locales registraron 464 pruebas aprobadas del backend y 78 del f
 			>{\centering\arraybackslash}p{2.7cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Indicador} &
 		\textbf{Backend} &
 		\textbf{Frontend} \\
@@ -353,15 +375,12 @@ Las ejecuciones locales registraron 464 pruebas aprobadas del backend y 78 del f
 		\hline
 		
 		Tiempo de ejecución &
-		70,68 s & 8,33 s \\
+		4,08 s & 6,11 s \\
 		\hline
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de los reportes de ejecución local de Pytest y Vitest. Los tiempos corresponden a las ejecuciones registradas.
+	\notatabla{Elaboración propia a partir de los capturas de GitHub Actions de Pytest y Vitest. Los tiempos corresponden a las ejecuciones registradas.}
 	
 \end{table}
 
@@ -370,14 +389,12 @@ Las ejecuciones locales registraron 464 pruebas aprobadas del backend y 78 del f
 \label{subsec:trazabilidad_requisitos_funcionales}
 \label{subsec:cobertura_funcional}
 La matriz vincula las funcionalidades evaluadas con los casos y registros de evidencia. Se distinguen las verificaciones automatizadas de los casos funcionales documentados en Confluence; no se consideran conjuntos independientes para calcular un total de aprobación.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Matriz de trazabilidad de requisitos funcionales de generación y evaluación de mapas}
 	\label{tab:trazabilidad_requisitos_funcionales}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
@@ -387,7 +404,7 @@ La matriz vincula las funcionalidades evaluadas con los casos y registros de evi
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Requisito funcional} &
 		\textbf{Caso de prueba} &
 		\textbf{Resultado} &
@@ -458,22 +475,17 @@ La matriz vincula las funcionalidades evaluadas con los casos y registros de evi
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de la matriz de validación de generación procedural e integración del componente de aprendizaje automático de Rhyzome.
+	\notatabla{Elaboración propia a partir de la matriz de validación de generación procedural e integración del componente de aprendizaje automático de Rhyzome.}
 	
 \end{table}
-El documento 06.7 registra los siete casos como cumplidos en su matriz, pero su conclusión identifica seis cumplidos y uno parcial. Se adopta esta última interpretación para TC-GPML-06, porque el contrato experimental no expone todos los indicadores originalmente definidos. Para TC-GPML-07 se toma el resultado de las 24 comprobaciones aprobadas consignado en la conclusión, aunque el registro individual conserva texto pendiente. Estas diferencias deben conciliarse en el documento fuente.
+El documento 06.7 actualizado consolida seis casos cumplidos (85,71\,\%) y uno parcial (14,29\,\%). TC-GPML-06 es parcial por la diferencia de contrato de métricas; TC-GPML-07 cumple con 24 comprobaciones aprobadas. TC-GPML-03 se complementa con la comparación de matrices del documento 06.4.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Matriz de trazabilidad funcional del frontend}
 	\label{tab:trazabilidad_funcional_frontend}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
@@ -483,7 +495,7 @@ El documento 06.7 registra los siete casos como cumplidos en su matriz, pero su 
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Requisito funcional} &
 		\textbf{Suite de pruebas} &
 		\textbf{Resultado} &
@@ -569,23 +581,18 @@ El documento 06.7 registra los siete casos como cumplidos en su matriz, pero su 
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las suites de pruebas automatizadas del frontend. El resultado corresponde a los escenarios evaluados por cada suite y no implica la validación exhaustiva del requisito funcional.
+	\notatabla{Elaboración propia a partir de las suites de pruebas automatizadas del frontend. El resultado corresponde a los escenarios evaluados por cada suite y no implica la validación exhaustiva del requisito funcional.}
 	
 \end{table}
 Las pruebas de frontend acreditan los escenarios automatizados, no una conexión real con Supabase ni con el backend desplegado. La matriz 06.2 registra 16 casos cumplidos, pero conserva resultados individuales por registrar y una conclusión anterior de consolidación. Por ello se presenta como estado documental, sin afirmar una acreditación independiente de los dieciséis casos.
 \subsubsection{Trazabilidad de historias de usuario técnicas}
 \label{subsec:trazabilidad_historias_tecnicas}
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Matriz de trazabilidad de historias de usuario asociadas a pruebas y validación}
 	\label{tab:trazabilidad_historias_tecnicas}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\centering\arraybackslash}p{1.5cm}|
@@ -595,7 +602,7 @@ Las pruebas de frontend acreditan los escenarios automatizados, no una conexión
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{HU} &
 		\textbf{Aspecto verificado} &
 		\textbf{Mecanismo de verificación} &
@@ -668,139 +675,48 @@ Las pruebas de frontend acreditan los escenarios automatizados, no una conexión
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las historias de usuario registradas durante el desarrollo del proyecto y los mecanismos de verificación asociados.
+	\notatabla{Elaboración propia a partir de las historias de usuario registradas durante el desarrollo del proyecto y los mecanismos de verificación asociados.}
 	
 \end{table}
 
 \FloatBarrier
 \subsection{Cobertura de código del backend}
 \label{subsec:cobertura_backend}
-El reporte de Pytest incluye 2357 sentencias, de las cuales 40 no fueron cubiertas (98\,\% global redondeado). Este total incluye archivos de pruebas. Al restringir el cálculo a los archivos medidos de \texttt{app.py} y \texttt{application/}, se obtienen 1008 sentencias y 37 no cubiertas:
+El reporte de integración continua registra 984 sentencias, 42 sin cobertura y 942 cubiertas. La cobertura se calcula mediante:
 \begin{equation}
 	C=\frac{S_t-S_n}{S_t}\times100
 	\label{eq:cobertura_codigo}
 \end{equation}
-\[
-C=\frac{1008-37}{1008}\times100\approx96{,}33\text{\%}.
-\]
-El resultado se refiere al código de aplicación incluido en la medición, no necesariamente a todos los archivos del repositorio.
-\begin{table}[htbp]
-	\centering
-	\caption{Resultados de cobertura de código del backend}
-	\label{tab:resultados_cobertura_backend}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{3.7cm}|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Indicador} &
-		\textbf{Resultado} \\
-		
-		\hline
-		
-		Sentencias totales &
-		1008 \\
-		
-		\hline
-		
-		Sentencias cubiertas &
-		971 \\
-		
-		\hline
-		
-		Sentencias no cubiertas &
-		37 \\
-		
-		\hline
-		
-		\textbf{Cobertura de código} &
-		\textbf{96,33\,\%} \\
-		
-		\hline
-		
+\[C=\frac{984-42}{984}\times100\approx95{,}73\text{\%}.\]
+El reporte redondea el resultado a 96\,\%. La Tabla~\ref{tab:resultados_cobertura_backend} distingue esta medición del antecedente local, que incluía 1008 sentencias de aplicación y 37 no cubiertas. El alcance de los archivos medidos difiere.
+\begin{table}[!htbp]
+	\centering\estilotabla
+	\caption{Resultados de cobertura de código del backend}\label{tab:resultados_cobertura_backend}
+	\begin{tabularx}{\textwidth}{|Y|C{3cm}|C{3cm}|}\hline
+		\encabezadotabla \textbf{Indicador} & \textbf{Local (antecedente)} & \textbf{CI} \\ \hline
+		Sentencias totales & 1008 & 984 \\ \hline
+		Sentencias cubiertas & 971 & 942 \\ \hline
+		Sentencias no cubiertas & 37 & 42 \\ \hline
+		Cobertura calculada & 96,33\,\% & 95,73\,\% \\ \hline
 	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Pytest-cov, considerando exclusivamente el código de la aplicación incluido en la medición.
-	
+	\notatabla{Reportes de cobertura local y GitHub Actions; el reporte CI presenta 96\,\% redondeado.}
 \end{table}
-
 \subsection{Cobertura de código del frontend}
 \label{subsec:cobertura_frontend}
-El reporte de Vitest con V8 registró 16 archivos de pruebas aprobados y los siguientes indicadores de cobertura para los archivos incluidos en el reporte.
-\begin{table}[htbp]
-	\centering
-	\caption{Resultados de cobertura de código del frontend}
-	\label{tab:resultados_cobertura_frontend}
-	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{2.5cm}|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Indicador} &
-		\textbf{Descripción} &
-		\textbf{Cobertura} \\
-		
-		\hline
-		
-		Sentencias &
-		Proporción de sentencias de código ejecutadas
-		durante las pruebas. &
-		91,50\,\% \\
-		
-		\hline
-		
-		Ramas &
-		Proporción de alternativas de ejecución
-		evaluadas en las estructuras de decisión. &
-		87,08\,\% \\
-		
-		\hline
-		
-		Funciones &
-		Proporción de funciones ejecutadas durante
-		las pruebas automatizadas. &
-		82,08\,\% \\
-		
-		\hline
-		
-		Líneas &
-		Proporción de líneas de código ejecutadas
-		durante las pruebas. &
-		91,50\,\% \\
-		
-		\hline
-		
+El reporte de Vitest con V8 registra 16 archivos de pruebas y 78 pruebas aprobadas. La Tabla~\ref{tab:resultados_cobertura_frontend} distingue los indicadores locales anteriores de los registrados en integración continua.
+\begin{table}[!htbp]
+	\centering\estilotabla
+	\caption{Resultados de cobertura de código del frontend}\label{tab:resultados_cobertura_frontend}
+	\begin{tabularx}{\textwidth}{|Y|C{3cm}|C{3cm}|}\hline
+		\encabezadotabla \textbf{Indicador} & \textbf{Local (antecedente)} & \textbf{CI} \\ \hline
+		Sentencias & 91,50\,\% & 70,32\,\% \\ \hline
+		Ramas & 87,08\,\% & 86,62\,\% \\ \hline
+		Funciones & 82,08\,\% & 77,14\,\% \\ \hline
+		Líneas & 91,50\,\% & 70,32\,\% \\ \hline
 	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del reporte de cobertura generado mediante Vitest y el proveedor V8.
-	
+	\notatabla{Reportes de Vitest y V8. No se ha comprobado equivalencia del alcance de las dos mediciones.}
 \end{table}
-
-La cobertura de sentencias y líneas fue de 91,50\,\%, mientras que las ramas y funciones presentan oportunidades de ampliación. En particular, el reporte identifica \texttt{Toast.jsx} sin cobertura y menor cobertura de ramas en servicios. No se interpreta la cobertura como prueba exhaustiva de todos los flujos de la aplicación.
+El reporte CI identifica componentes V2 sin cobertura, además de \texttt{Toast.jsx} y servicios con cobertura incompleta. La aprobación de las pruebas no demuestra cobertura exhaustiva de los flujos. Las diferencias entre reportes no se interpretan como regresión sin una comparación controlada.
 \FloatBarrier
 
 \section{Análisis de resultados}
@@ -814,14 +730,12 @@ El informe 06.5 registra ocho casos cumplidos: cuatro de generación de terrenos
 \subsection{Validación de la generación procedural y el componente inteligente}
 \label{subsec:validacion_procedural_ia}
 La prueba de reproducibilidad de Confluence 06.4 comparó dos ejecuciones de generación adaptativa de mazmorra con dimensiones $50\times35$, semilla 12345, complejidad alta, seis iteraciones, probabilidad de muro 0,49 y diez intentos. Los resultados se presentan en la Tabla~\ref{tab:resultados_reproducibilidad}.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Resultados de reproducibilidad y consistencia experimental}
 	\label{tab:resultados_reproducibilidad}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
@@ -830,7 +744,7 @@ La prueba de reproducibilidad de Confluence 06.4 comparó dos ejecuciones de gen
 			>{\centering\arraybackslash}p{2.1cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Elemento evaluado} &
 		\textbf{Ejecución 1} &
 		\textbf{Ejecución 2} &
@@ -885,10 +799,7 @@ La prueba de reproducibilidad de Confluence 06.4 comparó dos ejecuciones de gen
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir del documento 06.4 -- Validación de reproducibilidad y trazabilidad experimental. La igualdad de las matrices corresponde a la comparación de su contenido.
+	\notatabla{Elaboración propia a partir del documento 06.4 -- Validación de reproducibilidad y trazabilidad experimental. La igualdad de las matrices corresponde a la comparación de su contenido.}
 	
 \end{table}
 
@@ -896,17 +807,17 @@ Las matrices de las capas \texttt{terrain}, \texttt{collision} y \texttt{objects
 
 El documento 06.7 también registra comprobaciones independientes de transitabilidad y densidad de objetos para bosque y mazmorra. Para mazmorra se reportaron 0,596 y 0,412571, respectivamente; para bosque, 0,704571 y 0,275429. Estos valores respaldan las métricas disponibles, pero no la totalidad del contrato inicialmente definido. Las respuestas experimentales registraron \texttt{compatibility\_validated: false}. La advertencia de deserialización entre scikit-learn 1.6.1 y 1.8.0 documentada en 06.6 no permite afirmar compatibilidad plena ni identidad exacta de los artefactos desplegados. La validación funcional complementa, sin sustituir, la evaluación estadística del capítulo de modelos.
 
+En los escenarios de complejidad media del documento 06.7, con dimensiones $50\times35$, semilla 12345 y diez intentos, se registraron nueve candidatos coincidentes en mazmorra y diez en bosque; ambos mapas seleccionados coincidieron con el objetivo. La confianza reportada fue 1,0 en ambos casos. En bosque se seleccionó el primer intento y se registró un tiempo de 17,63 s. Estos resultados son funcionales y no estiman la precisión general del clasificador. Los identificadores \texttt{perlin} y \texttt{cellular} del registro experimental no permiten acreditar por sí solos la identidad del artefacto unificado definitivo. La selección se contrasta adicionalmente con la prueba automatizada de candidatos simulados descrita anteriormente.
+
 \subsection{Análisis de las pruebas de rendimiento}
 \label{subsec:resultados_rendimiento}
 Las mediciones registradas durante la optimización y validación permiten caracterizar el comportamiento de las primeras solicitudes y las posteriores. En local se documentó generación adaptativa celular de $50\times35$ celdas con diez intentos; no se presupone equivalencia de condiciones con producción.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Mediciones de rendimiento en los entornos de ejecución}
 	\label{tab:resultados_rendimiento}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
@@ -915,7 +826,7 @@ Las mediciones registradas durante la optimización y validación permiten carac
 			>{\centering\arraybackslash}p{2.5cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Operación} &
 		\textbf{Entorno} &
 		\textbf{Primera ejecución} &
@@ -944,25 +855,35 @@ Las mediciones registradas durante la optimización y validación permiten carac
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las mediciones registradas durante las actividades de optimización y validación de rendimiento. Los valores son aproximados y corresponden a las condiciones evaluadas.
+	\notatabla{Elaboración propia a partir de las mediciones registradas durante las actividades de optimización y validación de rendimiento. Los valores son aproximados y corresponden a las condiciones evaluadas.}
 	
 \end{table}
+
+Como antecedente de optimización, la \href{https://rhyzome.atlassian.net/wiki/x/GQAUAQ}{HU-78} (24 de octubre de 2026) registró nueve solicitudes HTTP 200 en Render, con mapas de $50\times35$, diez intentos, semilla 539989 y complejidad alta. La Tabla~\ref{tab:rendimiento_hu78} resume los tiempos internos, distintos de los tiempos observados por el cliente.
+\begin{table}[!htbp]
+	\centering\estilotabla
+	\caption{Mediciones internas históricas de la HU-78}\label{tab:rendimiento_hu78}
+	\begin{tabularx}{\textwidth}{|Y|C{3cm}|C{3cm}|C{2cm}|}\hline
+		\encabezadotabla \textbf{Algoritmo} & \textbf{Primera solicitud (ms)} & \textbf{Promedio posterior (ms)} & \textbf{Solicitudes} \\ \hline
+		Perlin & 25863,20 & 511,35 & 4/4 \\ \hline
+		Cellular & 448,66 & 460,01 & 5/5 \\ \hline
+	\end{tabularx}
+	\notatabla{Registros históricos de Render, con dos modelos especializados; promedio sin la primera solicitud de cada algoritmo.}
+\end{table}
+Ambos promedios satisfacen la referencia retrospectiva de 1 s para ese escenario interno. Se registraron siete reutilizaciones y dos cargas de modelos, 14 pruebas específicas aprobadas y 189 pruebas generales sin fallos. No se realizó una comparación controlada con la versión previa en producción; por tanto, no se cuantifica una reducción porcentual atribuible a las optimizaciones. Estos resultados no se trasladan al modelo unificado definitivo.
 
 Los tiempos disminuyeron después de las primeras ejecuciones. El patrón es compatible con costos de inicialización y reutilización de recursos, aunque las mediciones no aíslan causalmente estos factores. La generación adaptativa requiere evaluar múltiples candidatos. Los resultados son descriptivos y no establecen capacidad máxima, escalabilidad ni cumplimiento de un SLA.
 
 \subsection{Hallazgos y limitaciones}
 \label{subsec:hallazgos_limitaciones_pruebas}
-La evidencia respalda la generación de los cuatro terrenos, la integración de servicios y la selección adaptativa en los escenarios evaluados. Las principales limitaciones son la cobertura incompleta de ramas y componentes, la diferencia entre contratos experimentales de métricas, la ausencia de identificación inequívoca del artefacto desplegado y la falta de pruebas especializadas de carga, estrés y auditoría de seguridad. La aprobación de los casos ejecutados no implica ausencia absoluta de defectos. Las discrepancias documentales de 06.2 y 06.7 y la identificación HU-99/HU-37 de 06.6 deben conciliarse en los registros originales.
+La evidencia respalda la generación de los cuatro terrenos, la integración de servicios y la selección adaptativa en los escenarios evaluados. Las principales limitaciones son la cobertura incompleta de ramas y componentes, la diferencia entre contratos experimentales de métricas, la ausencia de identificación inequívoca del artefacto desplegado y la falta de pruebas especializadas de carga, estrés y auditoría de seguridad. La aprobación de los casos ejecutados no implica ausencia absoluta de defectos. La discrepancia de estados de 06.7 se concilió en la actualización documental. Los registros individuales de 06.2 y la identificación HU-99/HU-37 de 06.6 conservan las limitaciones señaladas.
 \FloatBarrier
 
 \section{Pruebas con usuarios}
 \label{sec:pruebas_usuarios}
 \subsection{Diseño de las pruebas de usuarios}
 \label{subsec:metodologia_evaluacion_usuarios}
-Se realizó una evaluación descriptiva y exploratoria de la percepción de los usuarios después de interactuar con Rhyzome. Se seleccionaron 11 participantes del círculo social del investigador mediante muestreo no probabilístico por conveniencia, de acuerdo con su disponibilidad. La participación fue voluntaria y el formulario incluyó consentimiento informado y referencia a la Ley 1581 de 2012 de Colombia.
+Se realizó una evaluación descriptiva y exploratoria de la percepción de los usuarios después de interactuar con Rhyzome. Se seleccionaron 11 participantes mediante muestreo no probabilístico por conveniencia, de acuerdo con su disponibilidad. La participación fue voluntaria y el formulario incluyó consentimiento informado y referencia a la Ley 1581 de 2012 de Colombia.
 \subsubsection{Actividades previas}
 \label{subsubsec:actividades_evaluacion_usuarios}
 Antes de responder el cuestionario, se solicitó a los participantes:
@@ -976,19 +897,47 @@ Antes de responder el cuestionario, se solicitó a los participantes:
 \end{enumerate}
 Se permitió la exploración libre y no se exigieron conocimientos previos de programación ni aprendizaje automático. Los 11 participantes aceptaron el consentimiento y declararon haber realizado todas las actividades; la ejecución no fue observada directamente.
 \subsubsection{Instrumento y procedimiento de análisis}
-El cuestionario de Google Forms incluyó caracterización, 13 afirmaciones de cinco dimensiones (interfaz gráfica, funcionalidad, componente inteligente, rendimiento percibido y satisfacción y utilidad), y tres preguntas abiertas. Se utilizó una escala tipo Likert de 1 a 5 y una opción N/A. El bloque adicional SUS se excluyó del análisis por delimitación del alcance. Se calcularon medias descriptivas y proporciones de valoraciones 4 o 5; las respuestas abiertas se agruparon temáticamente. Los cálculos se verificaron con el CSV original.
+El instrumento denominado \href{https://docs.google.com/forms/d/e/1FAIpQLSdNu_vJYSCP2nZChUve2W4vCKrhxp5WoD4RM01PzbYIoij_dg/viewform?usp=header}{Evaluación de usabilidad y satisfacción del prototipo Rhyzome} se aplicó mediante Google Forms. El análisis se delimitó a la caracterización, las 13 afirmaciones propias y tres preguntas abiertas. Se empleó una escala tipo Likert de 1 a 5, desde totalmente en desacuerdo hasta totalmente de acuerdo, con opción N/A. Las dimensiones se definieron para explorar la claridad visual, la operación funcional, la percepción de la selección inteligente, la respuesta percibida y la utilidad y satisfacción global. No constituyen una escala psicométrica validada. Las Tablas~\ref{tab:instrumento_usuarios_a} y~\ref{tab:instrumento_usuarios_b} reproducen las afirmaciones del CSV original.
+\begin{table}[!htbp]
+	\centering\estilotabla
+	\caption{Afirmaciones del cuestionario: interfaz y funcionalidad}\label{tab:instrumento_usuarios_a}
+	\begin{tabularx}{\textwidth}{|C{.8cm}|L{3cm}|Y|}\hline
+		\encabezadotabla \textbf{Ítem} & \textbf{Dimensión} & \textbf{Afirmación} \\ \hline
+		1 & Interfaz gráfica & La organización visual de los elementos de la interfaz es clara. \\ \hline
+		2 & Interfaz gráfica & La representación gráfica de los mapas generados permite identificar sus características. \\ \hline
+		3 & Interfaz gráfica & La presentación visual de las métricas facilita su interpretación. \\ \hline
+		4 & Funcionalidad & La configuración de los parámetros de generación permite modificar las características de los mapas obtenidos. \\ \hline
+		5 & Funcionalidad & Los mapas generados corresponden al tipo de terreno seleccionado. \\ \hline
+		6 & Funcionalidad & La información presentada sobre los mapas generados permite comprender sus características. \\ \hline
+	\end{tabularx}
+	\notatabla{Texto original del cuestionario aplicado.}
+\end{table}
+\begin{table}[!htbp]
+	\centering\estilotabla
+	\caption{Afirmaciones del cuestionario: componente inteligente, rendimiento y satisfacción}\label{tab:instrumento_usuarios_b}
+	\begin{tabularx}{\textwidth}{|C{.8cm}|L{3cm}|Y|}\hline
+		\encabezadotabla \textbf{Ítem} & \textbf{Dimensión} & \textbf{Afirmación} \\ \hline
+		7 & Componente inteligente & La opción de generación adaptativa permite seleccionar el nivel de complejidad deseado. \\ \hline
+		8 & Componente inteligente & La complejidad de los mapas obtenidos mediante la generación adaptativa parece corresponder al nivel seleccionado. \\ \hline
+		9 & Componente inteligente & La posibilidad de generar mapas según un nivel de complejidad resulta útil. \\ \hline
+		10 & Rendimiento percibido & El tiempo de respuesta durante la generación de mapas resulta adecuado. \\ \hline
+		11 & Rendimiento percibido & La aplicación responde de manera adecuada durante la interacción con sus funcionalidades. \\ \hline
+		12 & Satisfacción y utilidad & Considero que Rhyzome puede ser una herramienta útil para la generación de mapas 2D para videojuegos. \\ \hline
+		13 & Satisfacción y utilidad & En general, estoy satisfecho con la experiencia de uso del prototipo Rhyzome. \\ \hline
+	\end{tabularx}
+	\notatabla{Texto original del cuestionario aplicado.}
+\end{table}
+Las preguntas abiertas consultaron el aspecto más útil o interesante, las dificultades y las mejoras recomendadas. Se calcularon medias descriptivas y proporciones de valoraciones 4 o 5, y se agruparon temáticamente las respuestas abiertas. El CSV original se conserva sin modificaciones; los campos ajenos al alcance final no intervienen en los cálculos.
 \subsection{Resultados y análisis}
 \label{subsec:resultados_evaluacion_usuarios}
 \subsubsection{Caracterización de los participantes}
 \label{subsec:participantes_evaluacion}
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Caracterización de los participantes de la evaluación}
 	\label{tab:caracterizacion_participantes}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}p{3.7cm}|
@@ -998,7 +947,7 @@ El cuestionario de Google Forms incluyó caracterización, 13 afirmaciones de ci
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Característica} &
 		\textbf{Categoría} &
 		\textbf{Cantidad} &
@@ -1044,10 +993,7 @@ El cuestionario de Google Forms incluyó caracterización, 13 afirmaciones de ci
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las 11 respuestas recopiladas mediante el cuestionario de evaluación de Rhyzome. Se presentan únicamente las categorías con respuestas registradas.
+	\notatabla{Elaboración propia a partir de las 11 respuestas recopiladas mediante el cuestionario de evaluación de Rhyzome. Se presentan únicamente las categorías con respuestas registradas.}
 	
 \end{table}
 
@@ -1059,14 +1005,12 @@ Las 13 afirmaciones recibieron 143 valoraciones válidas, sin respuestas N/A. Pa
 	\label{eq:promedio_dimension_usuarios}
 \end{equation}
 donde $f_{d,k}$ representa la frecuencia de la valoración $k$ en la dimensión $d$. La Tabla~\ref{tab:resultados_dimensiones_usuarios} presenta los resultados consolidados.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Resultados de la evaluación por dimensiones}
 	\label{tab:resultados_dimensiones_usuarios}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
@@ -1077,7 +1021,7 @@ donde $f_{d,k}$ representa la frecuencia de la valoración $k$ en la dimensión 
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Dimensión} &
 		\textbf{Ítems} &
 		\textbf{Total} &
@@ -1122,10 +1066,7 @@ donde $f_{d,k}$ representa la frecuencia de la valoración $k$ en la dimensión 
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las respuestas recopiladas mediante Google Forms. Se consideran favorables las valoraciones correspondientes a los niveles 4 y 5. El promedio general se calculó considerando la totalidad de las valoraciones registradas en las cinco dimensiones.
+	\notatabla{Elaboración propia a partir de las respuestas recopiladas mediante Google Forms. Se consideran favorables las valoraciones correspondientes a los niveles 4 y 5. El promedio general se calculó considerando la totalidad de las valoraciones registradas en las cinco dimensiones.}
 	
 \end{table}
 
@@ -1134,19 +1075,17 @@ donde $f_{d,k}$ representa la frecuencia de la valoración $k$ en la dimensión 
 	\caption{Valoración promedio de las dimensiones evaluadas}\label{fig:resultados_dimensiones_usuarios}
 	\par\smallskip\raggedright\small\textit{Nota.} Elaboración propia a partir de las 143 valoraciones del CSV de Google Forms. Escala de 1 a 5.
 \end{figure}
-La media global fue 4,27 sobre 5 y 127 de 143 valoraciones (88,81\,\%) correspondieron a los niveles 4 y 5. Esta proporción no representa el porcentaje de usuarios satisfechos. Funcionalidad (4,33) y componente inteligente (4,30) obtuvieron las medias más altas. Interfaz gráfica y rendimiento percibido alcanzaron 4,27; satisfacción y utilidad obtuvo 4,09. Los resultados indican una percepción favorable en la muestra, sin constituir mediciones de precisión predictiva ni latencia técnica.
+La Figura~\ref{fig:resultados_dimensiones_usuarios} resume las medias. La distribución de las 143 valoraciones fue: 76 de nivel 5, 51 de nivel 4, 3 de nivel 3, 4 de nivel 2 y 9 de nivel 1. La media global fue 4,27 sobre 5 y 127 de 143 valoraciones (88,81\,\%) correspondieron a los niveles 4 y 5. Esta proporción no representa el porcentaje de usuarios satisfechos. Funcionalidad (4,33) y componente inteligente (4,30) obtuvieron las medias más altas. Interfaz gráfica y rendimiento percibido alcanzaron 4,27; satisfacción y utilidad obtuvo 4,09. Los resultados indican una percepción favorable en la muestra, sin constituir mediciones de precisión predictiva ni latencia técnica.
 \FloatBarrier
 \subsubsection{Observaciones y oportunidades de mejora}
 \label{subsec:observaciones_evaluacion_usuarios}
 Se registraron ocho respuestas sobre utilidad, ocho sobre dificultades y siete sobre recomendaciones. Los participantes destacaron la generación, los tipos de mapas, la complejidad, las métricas, el historial y la distribución de herramientas. Dos participantes expresaron dificultades para comprender la semilla. La Tabla~\ref{tab:oportunidades_mejora_usuarios} sintetiza las oportunidades identificadas.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 	\centering
 	\caption{Oportunidades de mejora identificadas durante la evaluación con usuarios}
 	\label{tab:oportunidades_mejora_usuarios}
 	
-	\small
-	\renewcommand{\arraystretch}{1.1}
-	\setlength{\tabcolsep}{4pt}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}p{3cm}|
@@ -1155,7 +1094,7 @@ Se registraron ocho respuestas sobre utilidad, ocho sobre dificultades y siete s
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Aspecto} &
 		\textbf{Observación identificada} &
 		\textbf{Mejora propuesta} \\
@@ -1225,16 +1164,13 @@ Se registraron ocho respuestas sobre utilidad, ocho sobre dificultades y siete s
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Elaboración propia a partir de las observaciones y recomendaciones recopiladas mediante las preguntas abiertas del cuestionario. Las mejoras propuestas corresponden a posibles líneas de evolución del prototipo.
+	\notatabla{Elaboración propia a partir de las observaciones y recomendaciones recopiladas mediante las preguntas abiertas del cuestionario. Las mejoras propuestas corresponden a posibles líneas de evolución del prototipo.}
 	
 \end{table}
 
 \subsubsection{Análisis y limitaciones de la evaluación}
 \label{subsec:analisis_evaluacion_usuarios}
-La evaluación aporta evidencia complementaria sobre la utilidad percibida y la interacción con el prototipo. La muestra pequeña, seleccionada por conveniencia dentro del círculo social del investigador, limita la representatividad y puede introducir sesgos de selección y deseabilidad social. Predominan perfiles de desarrollo de software y experiencia nula o básica en videojuegos. Las actividades fueron autodeclaradas y las preguntas abiertas tuvieron respuestas incompletas. No se extrapolan los resultados a la población objetivo ni se interpretan como una validación estandarizada de usabilidad. Las recomendaciones orientan futuras iteraciones, especialmente ayudas sobre la semilla, edición y personalización de mapas y conservación del estado de la interfaz.
+La evaluación aporta evidencia complementaria sobre la utilidad percibida y la interacción con el prototipo. La muestra pequeña, seleccionada por conveniencia, limita la representatividad y puede introducir sesgos de selección y deseabilidad social. Predominan perfiles de desarrollo de software y experiencia nula o básica en videojuegos. Las actividades fueron autodeclaradas y las preguntas abiertas tuvieron respuestas incompletas. No se extrapolan los resultados a la población objetivo ni se interpretan como una validación estandarizada de usabilidad. Las recomendaciones orientan futuras iteraciones, especialmente ayudas sobre la semilla, edición y personalización de mapas y conservación del estado de la interfaz.
 
 En conjunto, la validación técnica y la evaluación exploratoria respaldan el funcionamiento y la utilidad percibida de Rhyzome dentro de los escenarios y límites documentados.
 \FloatBarrier

@@ -1,0 +1,98 @@
+@startuml
+title Generación procedural y evaluación inteligente - Rhyzome
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+
+skinparam activity {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    DiamondBackgroundColor #FFF2C6
+    DiamondBorderColor #D6B656
+    StartColor #15803D
+    EndColor #334155
+    RoundCorner 15
+}
+
+skinparam swimlane {
+    BorderColor #94A3B8
+    TitleFontStyle bold
+    TitleFontSize 14
+}
+
+|#E0E5EE|Usuario|
+start
+:Seleccionar generación adaptativa;
+
+repeat
+
+    |Usuario|
+    :Configurar terreno, dimensiones,\ncomplejidad, semilla y parámetros;
+
+    |#D9E8FA|Frontend|
+    :Enviar solicitud REST;
+
+    |#D9FBE7|Backend|
+    :Validar parámetros;
+
+    if (¿Parámetros válidos?) then (Sí)
+    else (No)
+        :Retornar error de validación;
+
+        |Frontend|
+        :Mostrar mensaje de error;
+    endif
+
+repeat while (¿Parámetros inválidos?) is (Sí)
+->No;
+
+|Backend|
+:Identificar algoritmo procedural;
+:Inicializar generación de candidatos;
+
+repeat
+
+    |Backend|
+    if (¿Terreno mazmorra?) then (Sí)
+        :Generar candidato mediante\nAutómatas Celulares;
+    else (No)
+        :Generar candidato mediante\nPerlin Noise;
+    endif
+
+    :Extraer características\nestructurales del candidato;
+
+    |#F0E7FC|Machine Learning|
+    :Obtener modelo de clasificación;
+    :Predecir nivel de complejidad\ny probabilidades de clasificación;
+
+    |Backend|
+    :Calcular métricas estructurales;
+    :Evaluar candidato;
+
+repeat while (¿Quedan candidatos?) is (Sí)
+->No;
+
+|Backend|
+:Seleccionar mejor candidato;
+:Retornar mapa, clasificación\ny métricas mediante JSON;
+
+|Frontend|
+:Visualizar mapa generado,\ncomplejidad y métricas;
+
+|Usuario|
+:Consultar resultado obtenido;
+
+stop
+
+legend bottom
+|= Color |= Componente |
+|<#E0E5EE>   | Usuario |
+|<#D9E8FA>   | Frontend |
+|<#D9FBE7>   | Backend |
+|<#F0E7FC>   | Machine Learning |
+endlegend
+
+@enduml

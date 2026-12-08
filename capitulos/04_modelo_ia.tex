@@ -6,17 +6,13 @@
 \chapter{Modelo o Servicio de Inteligencia Artificial}
 \label{cap:04_modelo_ia}
 
-Este capítulo describe el componente inteligente de Rhyzome, orientado a la clasificación de los mapas generados proceduralmente según tres niveles de complejidad: bajo, medio y alto.
-
-Se presentan los fundamentos del enfoque de aprendizaje supervisado, las características de los conjuntos de datos, los procedimientos de entrenamiento y evaluación, así como los criterios utilizados para seleccionar el clasificador definitivo de Rhyzome.
-
-Asimismo, se documenta la integración del modelo con la aplicación, su trazabilidad y las consideraciones éticas y metodológicas que delimitan el alcance de sus predicciones.
+Este capítulo describe el componente inteligente de Rhyzome, orientado a la clasificación de los mapas generados proceduralmente según tres niveles de complejidad: bajo, medio y alto. Se presentan los fundamentos del enfoque de aprendizaje supervisado, las características de los conjuntos de datos, los procedimientos de entrenamiento y evaluación, así como los criterios utilizados para seleccionar el clasificador definitivo de Rhyzome. Asimismo, se documenta la integración del modelo con la aplicación, su trazabilidad y las consideraciones éticas y metodológicas que delimitan el alcance de sus predicciones.
 
 % ============================================================
 % 4.1 TIPO DE MODELO O SERVICIO UTILIZADO
 % ============================================================
 
-\section{Tipo de modelo o servicio utilizado}
+\section{Tipo de modelo y formulación del problema de clasificación}
 \label{sec:tipo_modelo_ia}
 
 El componente inteligente de Rhyzome utiliza técnicas de aprendizaje automático supervisado para clasificar mapas bidimensionales según sus características estructurales, proporcionando información al mecanismo de selección adaptativa de escenarios generados proceduralmente.
@@ -45,6 +41,8 @@ donde $d$ corresponde al número de características de entrada, $\theta$ repres
 
 El estudio experimental de clasificación especializada utiliza diez características de entrada ($d=10$), mientras que el clasificador definitivo de Rhyzome emplea ocho características estructurales ($d=8$). Ambas configuraciones se implementan mediante la biblioteca scikit-learn \parencite{pedregosa2011}.
 
+Por ejemplo, para un mapa V2, el vector contiene ocho valores calculados sobre su matriz binaria de transitabilidad. La salida es una de las tres categorías de complejidad y, mediante las probabilidades por clase, el sistema puede comparar candidatos respecto al perfil solicitado.
+
 El clasificador no interviene directamente en la construcción de las matrices de terreno. Su función consiste en reconocer los perfiles generativos a partir de las propiedades estructurales de los mapas y apoyar la selección de candidatos, conforme a la estrategia descrita en la Sección~\ref{sec:integracion_ia}.
 
 El alcance de estas predicciones y su diferencia respecto a la dificultad jugable se discuten en la Sección~\ref{sec:etica_ia}.
@@ -66,18 +64,17 @@ La Tabla~\ref{tab:modelos_considerados} sintetiza los fundamentos y propósitos 
 	\caption{Modelos de clasificación considerados}
 	\label{tab:modelos_considerados}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\raggedright\arraybackslash}X|
+			|L{3cm}|
+			Y|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Modelo} &
 		\textbf{Fundamento} &
 		\textbf{Propósito experimental} \\ \hline
@@ -170,18 +167,17 @@ La Tabla~\ref{tab:comparacion_datasets_experimentales} resume la composición de
 	\caption{Composición de los conjuntos de datos experimentales}
 	\label{tab:comparacion_datasets_experimentales}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{3cm}|
-			>{\centering\arraybackslash}p{3cm}|
+			|Y|
+			C{3cm}|
+			C{3cm}|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Característica} &
 		\textbf{Estudio especializado} &
 		\textbf{Rhyzome V2} \\ \hline
@@ -236,7 +232,7 @@ A partir de archivos correspondientes a The Legend of Zelda se obtuvieron 200 ve
 
 Estas muestras se mantuvieron separadas del entrenamiento y de la evaluación supervisada, debido a que no disponen de etiquetas de complejidad equivalentes a las definidas en Rhyzome. Su finalidad fue comparar distribuciones de propiedades estructurales.
 
-El repositorio utilizado se encuentra disponible en \url{https://github.com/TheVGLC/TheVGLC}. La descarga se realizó desde la rama \texttt{master}, sin registrar el identificador específico del commit,lo cual limita la reproducción exacta de las muestras externas seleccionadas.
+El repositorio utilizado se encuentra disponible en \url{https://github.com/TheVGLC/TheVGLC}. La descarga se realizó desde la rama \texttt{master}, sin registrar el identificador específico del commit, lo cual limita la reproducción exacta de las muestras externas seleccionadas.
 
 % ============================================================
 % 4.2.2 CARACTERÍSTICAS ESTRUCTURALES DE LOS MAPAS
@@ -277,17 +273,16 @@ La Tabla~\ref{tab:caracteristicas_entrada_ml} presenta las ocho características
 	\caption{Características estructurales utilizadas por el componente inteligente}
 	\label{tab:caracteristicas_entrada_ml}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{4.5cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{4.5cm}|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Característica} &
 		\textbf{Descripción} \\ \hline
 		
@@ -335,6 +330,8 @@ La Figura~\ref{fig:representacion_estructural_mapas} ilustra la transformación 
 
 \begin{figure}[htbp]
 	\centering
+	\caption{Representación binaria y extracción de características estructurales en Rhyzome}
+	\label{fig:representacion_estructural_mapas}
 	
 	\includegraphics[
 	width=0.85\textwidth,
@@ -342,10 +339,11 @@ La Figura~\ref{fig:representacion_estructural_mapas} ilustra la transformación 
 	keepaspectratio
 	]{imagenes/representacion_estructural_mapas.png}
 	
-	\caption{Representación binaria y extracción de características estructurales en Rhyzome}
 	
-	\label{fig:representacion_estructural_mapas}
 	
+	
+	
+	\notatabla{Elaboración propia. Ejemplo ilustrativo de la extracción de características.}
 \end{figure}
 
 \FloatBarrier
@@ -377,20 +375,19 @@ La Tabla~\ref{tab:perfiles_complejidad_v2} presenta los parámetros utilizados p
 	\caption{Parámetros de los perfiles generativos de complejidad en Rhyzome}
 	\label{tab:perfiles_complejidad_v2}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{2cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{1.3cm}|
-			>{\centering\arraybackslash}p{1.3cm}|
-			>{\centering\arraybackslash}p{1.3cm}|
+			|L{2cm}|
+			Y|
+			C{1.3cm}|
+			C{1.3cm}|
+			C{1.3cm}|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Bioma} &
 		\textbf{Parámetro} &
 		\textbf{Bajo} &
@@ -548,19 +545,18 @@ La Tabla~\ref{tab:particion_dataset_unificado} presenta las particiones obtenida
 	\caption{Distribución de las particiones experimentales de Rhyzome}
 	\label{tab:particion_dataset_unificado}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{2cm}|
-			>{\centering\arraybackslash}p{2cm}|
-			>{\centering\arraybackslash}p{2cm}|
+			|Y|
+			C{2cm}|
+			C{2cm}|
+			C{2cm}|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Partición} &
 		\textbf{Muestras} &
 		\textbf{Semillas} &
@@ -583,12 +579,7 @@ La Tabla~\ref{tab:particion_dataset_unificado} presenta las particiones obtenida
 		
 	\end{tabularx}
 	
-	\vspace{0.2cm}
-	
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Distribución registrada en el archivo \texttt{training\_results.json}.
-	\end{minipage}
+	\notatabla{Distribución registrada en el archivo \texttt{training\_results.json}.}
 	
 \end{table}
 
@@ -632,9 +623,7 @@ Los controles implementados reducen fuentes específicas de fuga de información
 \section{Entrenamiento: algoritmos y parámetros}
 \label{sec:entrenamiento_ia}
 
-El entrenamiento del componente inteligente de Rhyzome se realiza fuera del entorno de producción, mediante la comparación de clasificadores supervisados bajo condiciones experimentales reproducibles.
-
-Los modelos seleccionados se almacenan como artefactos serializados, permitiendo separar el proceso de entrenamiento de la inferencia ejecutada por la aplicación.
+El entrenamiento del componente inteligente de Rhyzome se realiza fuera del entorno de producción, mediante la comparación de clasificadores supervisados bajo condiciones experimentales reproducibles. Los modelos seleccionados se almacenan como artefactos serializados, permitiendo separar el proceso de entrenamiento de la inferencia ejecutada por la aplicación.
 
 % ============================================================
 % 4.3.1 DISEÑO DE LA EXPERIMENTACIÓN
@@ -646,7 +635,7 @@ Los modelos seleccionados se almacenan como artefactos serializados, permitiendo
 
 La experimentación contempla dos estrategias de clasificación: el estudio especializado por familia procedural y el entrenamiento unificado correspondiente a Rhyzome.
 
-El estudio especializado comprende una evaluación global de los seis clasificadores y dos evaluaciones independientes para Perlin Noise y autómatas celulares. Por su parte, el entrenamiento V2 busca seleccionar un único clasificador aplicable a los cuatro biomas del prototipo.
+El estudio especializado comprende una evaluación global de los seis clasificadores y dos evaluaciones independientes para Perlin Noise y autómatas celulares. Por su parte, el entrenamiento V2 busca seleccionar un único clasificador aplicable a los cuatro biomas de la aplicación.
 
 En ambos procedimientos, el algoritmo de clasificación constituye la principal variable independiente, mientras que las métricas de desempeño representan las variables dependientes. Dentro de cada estrategia se mantienen las mismas características de entrada, particiones y etiquetas para los clasificadores
 evaluados.
@@ -659,18 +648,17 @@ La Tabla~\ref{tab:estrategias_experimentales_ml} resume las principales diferenc
 	\caption{Comparación de las estrategias experimentales de clasificación}
 	\label{tab:estrategias_experimentales_ml}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.2cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\raggedright\arraybackslash}X|
+			|L{3.2cm}|
+			Y|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Característica} &
 		\textbf{Estudio especializado} &
 		\textbf{Entrenamiento V2} \\ \hline
@@ -737,9 +725,7 @@ Las diferencias entre los conjuntos de datos, las características de entrada y 
 \label{subsec:configuracion_hiperparametros}
 \label{subsec:reproducibilidad_entrenamiento}
 
-Los clasificadores se entrenaron mediante configuraciones predefinidas de hiperparámetros, con el propósito de comparar diferentes algoritmos de aprendizaje supervisado bajo condiciones reproducibles.
-
-La experimentación no contempla una búsqueda sistemática de hiperparámetros mediante técnicas como Grid Search o Random Search.
+Los clasificadores se entrenaron mediante configuraciones predefinidas de hiperparámetros, con el propósito de comparar diferentes algoritmos de aprendizaje supervisado bajo condiciones reproducibles. La experimentación no contempla una búsqueda sistemática de hiperparámetros mediante técnicas como Grid Search o Random Search.
 
 La Tabla~\ref{tab:hiperparametros_ia} presenta los principales hiperparámetros configurados en ambos procedimientos experimentales.
 
@@ -749,18 +735,17 @@ La Tabla~\ref{tab:hiperparametros_ia} presenta los principales hiperparámetros 
 	\caption{Configuración de hiperparámetros de los clasificadores evaluados}
 	\label{tab:hiperparametros_ia}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{2.8cm}|
-			>{\raggedright\arraybackslash}X|
-			>{\raggedright\arraybackslash}X|
+			|L{2.8cm}|
+			Y|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Modelo} &
 		\textbf{Estudio especializado} &
 		\textbf{Entrenamiento V2} \\ \hline
@@ -814,12 +799,7 @@ La Tabla~\ref{tab:hiperparametros_ia} presenta los principales hiperparámetros 
 		
 	\end{tabularx}
 	
-	\vspace{0.2cm}
-	
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Configuraciones correspondientes al estudio experimental especializado y al archivo \texttt{train\_models.py} de Rhyzome. Los parámetros no establecidos explícitamente conservan los valores predeterminados de scikit-learn.
-	\end{minipage}
+	\notatabla{Configuraciones correspondientes al estudio experimental especializado y al archivo \texttt{train\_models.py} de Rhyzome. Los parámetros no establecidos explícitamente conservan los valores predeterminados de scikit-learn.}
 	
 \end{table}
 
@@ -852,9 +832,7 @@ La configuración del clasificador definitivo se presenta en la Sección~\ref{se
 \section{Métricas de evaluación}
 \label{sec:metricas_ia}
 
-La evaluación de Rhyzome considera dos dimensiones complementarias: el desempeño predictivo de los clasificadores de aprendizaje automático y las propiedades estructurales de los mapas generados proceduralmente.
-
-La primera permite evaluar la capacidad de los modelos para reconocer los perfiles generativos de complejidad, mientras que la segunda caracteriza la distribución espacial, conectividad y composición de los escenarios.
+La evaluación de Rhyzome considera dos dimensiones complementarias: el desempeño predictivo de los clasificadores de aprendizaje automático y las propiedades estructurales de los mapas generados proceduralmente. La primera permite evaluar la capacidad de los modelos para reconocer los perfiles generativos de complejidad, mientras que la segunda caracteriza la distribución espacial, conectividad y composición de los escenarios.
 
 % ============================================================
 % 4.4.1 MÉTRICAS DE CLASIFICACIÓN
@@ -875,18 +853,17 @@ La Tabla~\ref{tab:metricas_clasificacion_ia} presenta las métricas utilizadas, 
 	\caption{Métricas de evaluación de los clasificadores}
 	\label{tab:metricas_clasificacion_ia}
 	
-	\renewcommand{\arraystretch}{1.8}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3cm}|
-			>{\centering\arraybackslash}p{4.5cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{3cm}|
+			C{4.5cm}|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Métrica} &
 		\textbf{Formulación} &
 		\textbf{Interpretación} \\ \hline
@@ -895,41 +872,41 @@ La Tabla~\ref{tab:metricas_clasificacion_ia} presenta las métricas utilizadas, 
 		$\displaystyle
 		\frac{\sum_{k=1}^{K}VP_k}{N}$ &
 		Proporción de muestras clasificadas
-		correctamente. \\ \hline
+		correctamente; 1 indica acierto total. \\ \hline
 		
 		Precision macro &
 		$\displaystyle
 		\frac{1}{K}\sum_{k=1}^{K}
 		\frac{VP_k}{VP_k+FP_k}$ &
 		Precisión promedio de las predicciones
-		por categoría. \\ \hline
+		por categoría; valores altos indican menos falsos positivos en términos relativos. \\ \hline
 		
 		Recall macro &
 		$\displaystyle
 		\frac{1}{K}\sum_{k=1}^{K}
 		\frac{VP_k}{VP_k+FN_k}$ &
 		Capacidad promedio para identificar
-		las muestras de cada categoría.
+		las muestras de cada categoría; valores altos indican menos falsos negativos en términos relativos.
 		\\ \hline
 		
 		Balanced Accuracy &
 		$\displaystyle R_{\mathrm{macro}}$ &
 		Exactitud equilibrada entre las clases
-		presentes en la evaluación. \\ \hline
+		presentes en la evaluación; 1 indica sensibilidad perfecta en todas las clases. \\ \hline
 		
 		F1 Macro &
 		$\displaystyle
 		\frac{1}{K}\sum_{k=1}^{K}
 		\frac{2P_kR_k}{P_k+R_k}$ &
 		Equilibrio entre precisión y sensibilidad,
-		asignando igual importancia a cada clase.
+		asignando igual importancia a cada clase; 1 indica equilibrio perfecto.
 		\\ \hline
 		
 		ROC-AUC OVR macro &
 		$\displaystyle
 		\frac{1}{K}\sum_{k=1}^{K}\mathrm{AUC}_k$ &
 		Capacidad de discriminación entre
-		cada clase y las restantes. \\ \hline
+		cada clase y las restantes; valores cercanos a 1 indican mejor discriminación. \\ \hline
 		
 	\end{tabularx}
 	
@@ -939,7 +916,7 @@ La Tabla~\ref{tab:metricas_clasificacion_ia} presenta las métricas utilizadas, 
 
 En las expresiones anteriores, $P_k$ y $R_k$ corresponden a la precisión y sensibilidad de la clase $k$, respectivamente.
 
-Las métricas presentan valores comprendidos entre cero y uno. Para los cálculos de precisión, sensibilidad y F1 se utiliza la configuración \texttt{zero\_division=0} cuando la métrica no se encuentra definida.
+Las métricas presentan valores comprendidos entre cero y uno; los valores próximos a uno indican un mejor desempeño según el aspecto evaluado. En ROC-AUC, un valor de 0,5 representa una capacidad de discriminación equivalente al azar en el caso binario de referencia; un valor inferior puede indicar un ordenamiento inverso de las clases. Para los cálculos de precisión, sensibilidad y F1 se utiliza la configuración \texttt{zero\_division=0} cuando la métrica no se encuentra definida.
 
 F1 Macro constituye el criterio principal de selección de los clasificadores, debido a que considera conjuntamente la precisión y la sensibilidad, otorgando la misma importancia a cada categoría.
 
@@ -973,7 +950,7 @@ Para facilitar la interpretación de los resultados, las categorías se presenta
 
 Este mecanismo complementa las métricas agregadas, permitiendo identificar las categorías con mayor dificultad de clasificación y los patrones de confusión entre los perfiles generativos.
 
-Las matrices obtenidas durante la experimentación y el análisis del clasificador definitivo se presentan en el capítulo de resultados.
+En Rhyzome, esta información permite identificar, por ejemplo, si los mapas etiquetados como medio se clasifican como bajo o alto. Una confusión de este tipo puede reducir la disponibilidad de candidatos que coincidan con el perfil solicitado durante la generación adaptativa. La matriz permite orientar la revisión de los perfiles y las características de entrada, sin que sus valores constituyan una evaluación de la dificultad jugable. La matriz de confusión obtenida en prueba y su interpretación se presentan en la Subsección~\ref{subsec:criterios_seleccion_ia}.
 
 % ============================================================
 % 4.4.3 MÉTRICAS ESTRUCTURALES DE LOS MAPAS
@@ -1006,18 +983,17 @@ La Tabla~\ref{tab:metricas_estructurales_v2} consolida los indicadores estructur
 	\caption{Indicadores de evaluación estructural de los mapas en Rhyzome}
 	\label{tab:metricas_estructurales_v2}
 	
-	\renewcommand{\arraystretch}{1.6}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.2cm}|
-			>{\centering\arraybackslash}p{3.5cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{3.2cm}|
+			C{3.5cm}|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Indicador} &
 		\textbf{Cálculo} &
 		\textbf{Interpretación} \\ \hline
@@ -1082,6 +1058,8 @@ La Tabla~\ref{tab:metricas_estructurales_v2} consolida los indicadores estructur
 
 Los indicadores calculados por el servicio de evaluación estructural se incorporan al objeto \texttt{metrics} de la respuesta del backend. La interfaz gráfica complementa estos valores mediante cálculos derivados de las capas del mapa.
 
+La transitabilidad, conectividad, densidades y mayor área transitable se expresan entre 0 y 1. Una conectividad cercana a 1 indica que casi todo el espacio transitable pertenece a una sola región, mientras que una densidad elevada indica una mayor ocupación por el elemento medido. El número de regiones, tipos de terreno, tipos de objetos y solapamientos son conteos enteros no negativos; cero solapamientos inválidos es el resultado deseable. El balance definido en la tabla varía entre 0,35 y 1, con su máximo cuando la transitabilidad es 0,65. Salvo los solapamientos inválidos, no existe un valor óptimo universal para todos los perfiles y biomas.
+
 El balance estructural utiliza una proporción transitable de referencia del 65\%. Este valor constituye un criterio heurístico establecido en Rhyzome y no una condición universal de calidad de los escenarios.
 
 Adicionalmente, la interfaz puede calcular la entropía de las categorías de terreno mediante la expresión de Shannon:
@@ -1108,7 +1086,7 @@ La selección adaptativa de candidatos se fundamenta en la clase predicha y la p
 
 Las métricas estructurales de salida no constituyen criterios independientes de ordenamiento de los candidatos.
 
-La verificación experimental de los indicadores y su correspondencia con las respuestas del servicio de generación se presentan en el capítulo de resultados.
+La validación funcional de la generación procedural y del componente inteligente se presenta en la Subsección~\ref{subsec:validacion_procedural_ia}.
 
 \FloatBarrier
 
@@ -1116,7 +1094,7 @@ La verificación experimental de los indicadores y su correspondencia con las re
 % 4.5 VALIDACIÓN CRUZADA
 % ============================================================
 
-\section{Validación cruzada}
+\section{Estrategias de validación experimental}
 \label{sec:validacion_cruzada_ia}
 
 El estudio especializado utiliza validación cruzada estratificada de cinco particiones (\textit{Stratified K-Fold}) para estimar el desempeño de los clasificadores y analizar su estabilidad ante diferentes particiones de los datos.
@@ -1124,6 +1102,8 @@ El estudio especializado utiliza validación cruzada estratificada de cinco part
 El procedimiento se implementa mediante las funciones \texttt{StratifiedKFold} y \texttt{cross\_validate} de scikit-learn \parencite{pedregosa2011}, aplicadas exclusivamente sobre el conjunto de entrenamiento descrito en la Subsección~\ref{subsec:preprocesamiento_dataset}.
 
 En cada iteración, cuatro particiones se utilizan para ajustar el clasificador y la restante para evaluar su desempeño, conservando aproximadamente la distribución de las categorías de complejidad.
+
+La validación cruzada permite aprovechar el conjunto de entrenamiento en diferentes combinaciones de ajuste y evaluación, disminuyendo la dependencia de una única partición. La estratificación conserva aproximadamente la proporción de las clases y facilita una comparación consistente entre clasificadores. El conjunto de prueba permanece separado de este proceso.
 
 El procedimiento se repite utilizando las semillas experimentales 42, 123 y 2026, tanto para la evaluación global como para las evaluaciones especializadas por familia procedural.
 
@@ -1157,6 +1137,8 @@ La selección del clasificador se realiza mediante F1 Macro sobre el conjunto de
 
 Este procedimiento evita que los mapas asociados a una misma semilla se distribuyan entre las diferentes particiones, reduciendo una fuente específica de fuga de información presente como riesgo metodológico en el estudio especializado.
 
+La separación agrupada resulta pertinente en V2 porque las semillas se reutilizan entre perfiles generativos. Su ventaja es preservar la independencia de los grupos entre conjuntos; su limitación es que una única partición no permite estimar la variabilidad del desempeño entre diferentes divisiones agrupadas.
+
 Sin embargo, ninguno de los procedimientos garantiza por sí solo la generalización hacia mapas con dimensiones, algoritmos o condiciones de generación diferentes de las utilizadas durante el entrenamiento.
 
 Las limitaciones relacionadas con el dominio experimental y el significado de las etiquetas se discuten en la Sección~\ref{sec:etica_ia}.
@@ -1167,12 +1149,12 @@ Las limitaciones relacionadas con el dominio experimental y el significado de la
 % 4.6 DESEMPEÑO Y JUSTIFICACIÓN DE SELECCIÓN
 % ============================================================
 
-\section{Desempeño y justificación de selección}
+\section{Desempeño experimental y selección del clasificador}
 \label{sec:desempeno_ia}
 
 La selección del componente inteligente de Rhyzome se fundamenta en los resultados obtenidos durante el estudio de clasificación especializada y el entrenamiento del clasificador unificado de Rhyzome.
 
-En esta sección se presentan los resultados necesarios para justificar las decisiones de selección, mientras que el análisis detallado del desempeño experimental se desarrolla en el capítulo de resultados.
+En esta sección se presentan los resultados experimentales que fundamentan las decisiones de selección. La validación de la integración del componente inteligente con la aplicación se aborda en el Capítulo~\ref{cap:06_pruebas_validacion}.
 
 % ============================================================
 % 4.6.1 RESULTADOS DEL ESTUDIO ESPECIALIZADO
@@ -1193,11 +1175,10 @@ La Tabla~\ref{tab:resultados_validacion_cruzada} presenta los resultados consoli
 	\caption{Resultados de validación cruzada del estudio especializado}
 	\label{tab:resultados_validacion_cruzada}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.2cm}|
+			|L{3.2cm}|
 			>{\centering\arraybackslash}X|
 			>{\centering\arraybackslash}X|
 			>{\centering\arraybackslash}X|
@@ -1205,7 +1186,7 @@ La Tabla~\ref{tab:resultados_validacion_cruzada} presenta los resultados consoli
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Modelo} &
 		\textbf{Global} &
 		\textbf{Perlin Noise} &
@@ -1243,12 +1224,7 @@ La Tabla~\ref{tab:resultados_validacion_cruzada} presenta los resultados consoli
 		
 	\end{tabularx}
 	
-	\vspace{0.2cm}
-	
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Los valores corresponden al F1 Macro promedio de validación cruzada $\pm$ la desviación estándar muestral entre las tres semillas experimentales. Los valores en negrita identifican el mayor promedio de cada estrategia.
-	\end{minipage}
+	\notatabla{Los valores corresponden al F1 Macro promedio de validación cruzada $\pm$ la desviación estándar muestral entre las tres semillas experimentales. Los valores en negrita identifican el mayor promedio de cada estrategia.}
 	
 \end{table}
 
@@ -1273,7 +1249,7 @@ Los resultados observados justifican la selección experimental por familia proc
 \subsection{Selección del clasificador definitivo}
 \label{subsec:criterios_seleccion_ia}
 
-El entrenamiento definitivo de Rhyzome V2 adopta una estrategia de clasificación unificada, utilizando un conjunto de datos construido a partir de los cuatro biomas del prototipo y ocho características estructurales de entrada.
+El entrenamiento definitivo de Rhyzome V2 adopta una estrategia de clasificación unificada, utilizando un conjunto de datos construido a partir de los cuatro biomas de la aplicación y ocho características estructurales de entrada.
 
 Los seis clasificadores se ajustan sobre el conjunto de entrenamiento y se comparan mediante el F1 Macro obtenido sobre el conjunto de validación, compuesto por 1.500 mapas.
 
@@ -1285,18 +1261,17 @@ La Tabla~\ref{tab:seleccion_modelo_v2} presenta los resultados utilizados para s
 	\caption{Desempeño de los clasificadores sobre el conjunto de validación de Rhyzome}
 	\label{tab:seleccion_modelo_v2}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{3cm}|
-			>{\centering\arraybackslash}p{3cm}|
+			|Y|
+			C{3cm}|
+			C{3cm}|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Clasificador} &
 		\textbf{Accuracy} &
 		\textbf{F1 Macro} \\ \hline
@@ -1323,25 +1298,18 @@ La Tabla~\ref{tab:seleccion_modelo_v2} presenta los resultados utilizados para s
 		
 	\end{tabularx}
 	
-	\vspace{0.2cm}
-	
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Resultados registrados en el archivo
-		\texttt{training\_results.json}. Los valores se presentan redondeados a cuatro cifras decimales.
-	\end{minipage}
+	\notatabla{Resultados registrados en el archivo
+		\texttt{training\_results.json}. Los valores se presentan redondeados a cuatro cifras decimales.}
 	
 \end{table}
 
 \FloatBarrier
 
-Random Forest obtuvo el mayor F1 Macro sobre el conjunto de validación, con un valor de 0,9840, seguido de KNN con 0,9813.
-
-De acuerdo con el criterio establecido en el procedimiento de entrenamiento, Random Forest fue seleccionado como clasificador definitivo de Rhyzome.
+Random Forest obtuvo el mayor F1 Macro sobre el conjunto de validación, con un valor de 0,9840, seguido de KNN con 0,9813. De acuerdo con el criterio establecido en el procedimiento de entrenamiento, Random Forest fue seleccionado como clasificador definitivo de Rhyzome.
 
 Posteriormente, el modelo seleccionado fue evaluado sobre el conjunto independiente de prueba, compuesto por 1.512 mapas, obteniendo una exactitud del 98,08\% y un F1 Macro de 0,9808.
 
-Estos resultados respaldan su incorporación al prototipo dentro de las condiciones experimentales establecidas.
+La diferencia de F1 Macro respecto a KNN es de 0,0027 (0,27 puntos porcentuales). La selección responde al criterio experimental establecido y no demuestra una superioridad estadísticamente significativa. Estos resultados respaldan su incorporación a la aplicación dentro de las condiciones experimentales establecidas.
 
 La utilización de un único clasificador también simplifica la integración con el backend, al mantener un contrato común de entrada y salida para los cuatro biomas.
 
@@ -1349,94 +1317,76 @@ Sin embargo, esta ventaja arquitectónica constituye un beneficio de la estrateg
 
 Las diferencias entre los conjuntos de datos, las características de entrada y los protocolos de evaluación impiden atribuir directamente el incremento de desempeño respecto al estudio especializado al cambio de algoritmo.
 
-El análisis detallado de los resultados de prueba, las matrices de confusión y el desempeño por bioma se presenta en el capítulo de resultados.
+\textbf{Análisis de los resultados en prueba.}
 
-% ============================================================
-% 4.6.2 SELECCIÓN DEL CLASIFICADOR DEFINITIVO V2
-% ============================================================
-
-\subsection{Selección del clasificador definitivo}
-\label{subsec:criterios_seleccion_ia}
-
-El entrenamiento definitivo de Rhyzome adopta una estrategia de clasificación unificada, utilizando un conjunto de datos construido a partir de los cuatro biomas del prototipo y ocho características estructurales de entrada.
-
-Los seis clasificadores se ajustan sobre el conjunto de entrenamiento y se comparan mediante el F1 Macro obtenido sobre el conjunto de validación, compuesto por 1.500 mapas.
-
-La Tabla~\ref{tab:seleccion_modelo_v2} presenta los resultados utilizados para seleccionar el clasificador definitivo.
+La Tabla~\ref{tab:confusion_rf_v2} presenta la matriz de confusión del clasificador definitivo, conforme a la interpretación descrita en la Subsección~\ref{subsec:matrices_confusion}.
 
 \begin{table}[htbp]
 	\centering
-	
-	\caption{Desempeño de los clasificadores sobre el conjunto de validación de Rhyzome}
-	\label{tab:seleccion_modelo_v2}
-	
-	\renewcommand{\arraystretch}{1.3}
-	\small
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}X|
-			>{\centering\arraybackslash}p{3cm}|
-			>{\centering\arraybackslash}p{3cm}|
-		}
-		
+	\caption{Matriz de confusión de Random Forest en el conjunto de prueba}
+	\label{tab:confusion_rf_v2}
+	\estilotabla
+	\begin{tabularx}{\textwidth}{|Y|C{2cm}|C{2cm}|C{2cm}|C{2cm}|}
 		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Clasificador} &
-		\textbf{Accuracy} &
-		\textbf{F1 Macro} \\ \hline
-		
-		Regresión Logística &
-		0,8780 & 0,8775 \\ \hline
-		
-		KNN &
-		0,9813 & 0,9813 \\ \hline
-		
-		\rowcolor{gray!10}
-		\textbf{Random Forest} &
-		\textbf{0,9840} &
-		\textbf{0,9840} \\ \hline
-		
-		SVM (RBF) &
-		0,9767 & 0,9767 \\ \hline
-		
-		Gradient Boosting &
-		0,9780 & 0,9780 \\ \hline
-		
-		MLP &
-		0,9780 & 0,9780 \\ \hline
-		
+		\encabezadotabla
+		\textbf{Perfil solicitado} & \textbf{Bajo} & \textbf{Medio} & \textbf{Alto} & \textbf{Total} \\ \hline
+		Bajo & \textbf{493} & 11 & 0 & 504 \\ \hline
+		Medio & 9 & \textbf{490} & 5 & 504 \\ \hline
+		Alto & 0 & 4 & \textbf{500} & 504 \\ \hline
+		Total & 502 & 505 & 505 & 1.512 \\ \hline
 	\end{tabularx}
-	
-	\vspace{0.2cm}
-	
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Resultados registrados en el archivo
-		\texttt{training\_results.json}. Los valores se presentan redondeados a cuatro cifras decimales.
-	\end{minipage}
-	
+	\notatabla{Fuente: \texttt{training\_results.json}. Las columnas bajo, medio y alto representan las clases predichas; la diagonal en negrita identifica los aciertos.}
 \end{table}
+
+De los 1.512 mapas evaluados, 1.483 fueron clasificados correctamente y 29 presentaron errores (1,92\%). Todas las confusiones se produjeron entre categorías adyacentes; no se observaron confusiones directas entre bajo y alto. En particular, 14 mapas del perfil medio fueron clasificados como bajo o alto, lo que puede dificultar la identificación de candidatos de complejidad media durante la generación adaptativa.
+
+La Tabla~\ref{tab:metricas_clase_rf_v2} complementa la matriz con las métricas por categoría.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Desempeño del clasificador definitivo por categoría}
+	\label{tab:metricas_clase_rf_v2}
+	\estilotabla
+	\begin{tabularx}{\textwidth}{|Y|C{2cm}|C{2cm}|C{2cm}|C{2cm}|}
+		\hline
+		\encabezadotabla
+		\textbf{Categoría} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Muestras} \\ \hline
+		Bajo & 0,9821 & 0,9782 & 0,9801 & 504 \\ \hline
+		Medio & 0,9703 & 0,9722 & 0,9713 & 504 \\ \hline
+		Alto & 0,9901 & 0,9921 & 0,9911 & 504 \\ \hline
+		Promedio macro & 0,9808 & 0,9808 & 0,9808 & 1.512 \\ \hline
+	\end{tabularx}
+	\notatabla{Fuente: \texttt{training\_results.json}. Valores redondeados a cuatro decimales.}
+\end{table}
+
+El perfil medio presenta el menor F1 (0,9713), mientras que el alto obtiene el mayor (0,9911). Estos resultados sugieren una menor separabilidad del perfil medio, aunque no permiten establecer por sí solos las causas de los errores.
+
+La Tabla~\ref{tab:metricas_bioma_rf_v2} presenta el desempeño desagregado por bioma.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Desempeño del clasificador definitivo por bioma}
+	\label{tab:metricas_bioma_rf_v2}
+	\estilotabla
+	\begin{tabularx}{\textwidth}{|Y|C{2cm}|C{2cm}|C{2cm}|C{2cm}|}
+		\hline
+		\encabezadotabla
+		\textbf{Bioma} & \textbf{Accuracy} & \textbf{F1 Macro} & \textbf{Muestras} & \textbf{Errores} \\ \hline
+		Bosque & 0,9921 & 0,9921 & 378 & 3 \\ \hline
+		Desierto & 0,9974 & 0,9974 & 378 & 1 \\ \hline
+		Ciudad & 0,9974 & 0,9974 & 378 & 1 \\ \hline
+		Mazmorra & 0,9365 & 0,9365 & 378 & 24 \\ \hline
+	\end{tabularx}
+	\notatabla{Fuente: \texttt{training\_results.json}. Los errores se deducen de la exactitud y el número de muestras de cada bioma.}
+\end{table}
+
+La mazmorra concentra 24 de los 29 errores (82,76\%), lo que identifica este bioma como una prioridad para futuras revisiones de los perfiles generativos y las características estructurales. Los resultados disponibles no permiten atribuir los errores exclusivamente al algoritmo procedural ni determinar su distribución por categoría dentro de cada bioma.
+
+Random Forest obtuvo un F1 Macro de 1,0000 en entrenamiento, 0,9840 en validación y 0,9808 en prueba. La diferencia entre entrenamiento y prueba advierte sobre un posible ajuste excesivo a los datos de entrenamiento, aunque el desempeño en las particiones independientes permanece elevado. Estos resultados se limitan al dominio experimental y al reconocimiento de los perfiles generativos solicitados, sin constituir una validación de dificultad jugable.
 
 \FloatBarrier
 
-Random Forest obtuvo el mayor F1 Macro sobre el conjunto de validación, con un valor de 0,9840, seguido de KNN con 0,9813.
 
-De acuerdo con el criterio establecido en el procedimiento de entrenamiento, Random Forest fue seleccionado como clasificador definitivo de Rhyzome.
-
-Posteriormente, el modelo seleccionado fue evaluado sobre el conjunto independiente de prueba, compuesto por 1.512 mapas, obteniendo una exactitud del 98,08\% y un F1 Macro de 0,9808.
-
-Estos resultados respaldan su incorporación al prototipo dentro de las condiciones experimentales establecidas.
-
-La utilización de un único clasificador también simplifica la integración con el backend, al mantener un contrato común de entrada y salida para los cuatro biomas.
-
-Sin embargo, esta ventaja arquitectónica constituye un beneficio de la estrategia unificada y no un criterio adicional utilizado durante la selección experimental.
-
-Las diferencias entre los conjuntos de datos, las características de entrada y los protocolos de evaluación impiden atribuir directamente el incremento de desempeño respecto al estudio especializado al cambio de algoritmo.
-
-El análisis detallado de los resultados de prueba, las matrices de confusión y el desempeño por bioma se presenta en el capítulo de resultados.
-
-% ============================================================
 % 4.6.3 CONFIGURACIÓN DEFINITIVA DEL MODELO
 % ============================================================
 
@@ -1455,17 +1405,16 @@ La Tabla~\ref{tab:configuracion_definitiva_modelo} presenta los principales par�
 	\caption{Configuración definitiva del clasificador de Rhyzome}
 	\label{tab:configuracion_definitiva_modelo}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{5cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{5cm}|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Parámetro} &
 		\textbf{Configuración} \\ \hline
 		
@@ -1523,12 +1472,7 @@ La Tabla~\ref{tab:configuracion_definitiva_modelo} presenta los principales par�
 		
 	\end{tabularx}
 	
-	\vspace{0.2cm}
-	
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Configuración obtenida mediante la inspección del artefacto serializado y su contrastación con los archivos \texttt{train\_models.py} y \texttt{ml\_adapter.py}.
-	\end{minipage}
+	\notatabla{Configuración obtenida mediante la inspección del artefacto serializado y su contrastación con los archivos \texttt{train\_models.py} y \texttt{ml\_adapter.py}.}
 	
 \end{table}
 
@@ -1548,7 +1492,7 @@ La integración del clasificador con el backend y la trazabilidad de los artefac
 % 4.7 INTEGRACIÓN CON LA APLICACIÓN
 % ============================================================
 
-\section{Integración con la aplicación}
+\section{Integración del modelo inteligente con la aplicación}
 \label{sec:integracion_aplicacion_ia}
 
 El componente inteligente de Rhyzome opera como un servicio de inferencia integrado en el backend, encargado de clasificar los mapas generados proceduralmente mediante el modelo previamente entrenado.
@@ -1577,18 +1521,17 @@ La Tabla~\ref{tab:trazabilidad_componente_ia} consolida los principales archivos
 	\label{tab:trazabilidad_componente_ia}
 	\label{tab:artefactos_entrenamiento_v2}
 	
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{2.5cm}|
-			>{\raggedright\arraybackslash}p{4.5cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{2.5cm}|
+			L{4.5cm}|
+			Y|
 		}
 		
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Etapa} &
 		\textbf{Archivo} &
 		\textbf{Propósito} \\ \hline
@@ -1672,15 +1615,13 @@ El procedimiento comprende las siguientes etapas:
 	
 \end{enumerate}
 
-El resultado de la inferencia incluye la categoría predicha, la probabilidad estimada de dicha categoría, las probabilidades correspondientes a las tres clases y las características estructurales utilizadas.
-
-La probabilidad asociada a la clase solicitada constituye una entrada para la selección de candidatos durante la generación adaptativa, conforme al mecanismo descrito en la Sección~\ref{sec:integracion_ia}.
+El resultado de la inferencia incluye la categoría predicha, la probabilidad estimada de dicha categoría, las probabilidades correspondientes a las tres clases y las características estructurales utilizadas. La probabilidad asociada a la clase solicitada constituye una entrada para la selección de candidatos durante la generación adaptativa, conforme al mecanismo descrito en la Sección~\ref{sec:integracion_ia}.
 
 Para reducir el costo asociado a la carga repetida del artefacto serializado, el adaptador utiliza el mecanismo \texttt{lru\_cache}, configurado para conservar una instancia del clasificador por proceso de ejecución.
 
 Durante la inferencia no se modifican los parámetros aprendidos ni se ejecutan procesos de reentrenamiento.
 
-Las pruebas funcionales, de integración y rendimiento del componente inteligente se documentan en el capítulo de resultados.
+Las pruebas funcionales, de integración y rendimiento del componente inteligente se documentan en el Capítulo~\ref{cap:06_pruebas_validacion}.
 
 % \FloatBarrier
 
@@ -1688,7 +1629,7 @@ Las pruebas funcionales, de integración y rendimiento del componente inteligent
 % 4.8 CONSIDERACIONES ÉTICAS Y SESGO ALGORÍTMICO
 % ============================================================
 
-\section{Consideraciones éticas y sesgo algorítmico}
+\section{Consideraciones éticas y sesgo del modelo inteligente}
 \label{sec:etica_ia}
 
 Las consideraciones éticas del componente inteligente de Rhyzome se relacionan principalmente con la representatividad de los datos, los criterios de etiquetado, las limitaciones de generalización y el uso responsable de los recursos empleados durante la experimentación.
@@ -1716,7 +1657,7 @@ La capacidad de generalización del clasificador se encuentra condicionada por l
 
 Los mapas externos procedentes del \textit{Video Game Level Corpus} (VGLC) constituyen una referencia de comparación estructural, pero la ausencia de etiquetas equivalentes impide utilizarlos para cuantificar directamente el desempeño predictivo del modelo.
 
-Asimismo, las diferencias de desempeño entre biomas justifican complementar las métricas globales con evaluaciones específicas por tipo de mapa.
+Asimismo, las métricas globales pueden ocultar diferencias de desempeño entre biomas, por lo que conviene complementarlas con evaluaciones específicas por tipo de mapa.
 
 Las probabilidades proporcionadas por el clasificador representan estimaciones de pertenencia a cada categoría y no garantías absolutas de correspondencia con el perfil solicitado.
 
@@ -1731,9 +1672,7 @@ Rhyzome se plantea, por tanto, como una herramienta de apoyo a la generación pr
 \subsection{Licenciamiento y uso responsable}
 \label{subsec:licenciamiento_uso_responsable}
 
-El uso responsable de los recursos empleados durante el desarrollo de Rhyzome implica reconocer su procedencia, mantener su trazabilidad y respetar las condiciones de licenciamiento aplicables a los datos, bibliotecas y recursos externos utilizados.
-
-La procedencia de los mapas externos considerados durante la experimentación se describe en la Subsección~\ref{subsec:origen_dataset}.
+El uso responsable de los recursos empleados durante el desarrollo de Rhyzome implica reconocer su procedencia, mantener su trazabilidad y respetar las condiciones de licenciamiento aplicables a los datos, bibliotecas y recursos externos utilizados. La procedencia de los mapas externos considerados durante la experimentación se describe en la Subsección~\ref{subsec:origen_dataset}.
 
 Su utilización con fines académicos no implica automáticamente la autorización para redistribuir mapas, recursos gráficos u otros elementos pertenecientes a los videojuegos originales.
 

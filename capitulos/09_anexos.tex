@@ -20,27 +20,29 @@ En la Tabla~\ref{tab:anexo_repositorios} se presentan los repositorios asociados
 
 \begin{table}[htbp]
 	\centering
+	\estilotabla
 	\caption{Repositorios del proyecto Rhyzome}
 	\label{tab:anexo_repositorios}
-	\begin{tabular}{p{4.5cm} p{9cm}}
+	\begin{tabularx}{\textwidth}{|L{5cm}|Y|}
 		\hline
+		\encabezadotabla
 		\textbf{Repositorio} & \textbf{Descripción} \\
 		\hline
 		
 		Rhyzome-Back &
 		Código fuente del backend, servicios de la API,
 		algoritmos de generación procedural, componente
-		de Machine Learning y pruebas automatizadas. \\
+		de Machine Learning y pruebas automatizadas. \\ \hline
 		
 		Rhyzome-Front &
 		Código fuente de la interfaz de usuario,
 		componentes visuales, integración con los
-		servicios del backend y pruebas automatizadas. \\
+		servicios del backend y pruebas automatizadas. \\ \hline
 		
 		Rhyzome-Documentation &
 		Código fuente en LaTeX del informe final,
 		recursos gráficos y documentación académica
-		del proyecto. \\
+		del proyecto. \\ \hline
 		
 		Rhyzome-Manuals &
 		Código fuente y documentos correspondientes
@@ -48,10 +50,9 @@ En la Tabla~\ref{tab:anexo_repositorios} se presentan los repositorios asociados
 		mantenimiento del sistema. \\
 		
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia.
+	\notatabla{elaboración propia.}
 \end{table}
 
 Los repositorios pueden consultarse mediante los siguientes enlaces:
@@ -81,7 +82,7 @@ La separación de los repositorios favorece la mantenibilidad, la organización 
 
 El componente de Machine Learning de Rhyzome fue desarrollado utilizando conjuntos de datos generados específicamente para el proyecto, mediante los algoritmos de generación procedural Perlin Noise y Autómatas Celulares.
 
-Durante el desarrollo del componente inteligente se realizaron diferentes etapas experimentales, partiendo de un conjunto inicial de 1.000 mapas hasta llegar a un experimento de clasificación especializada documentado sobre un conjunto de 10.000 mapas.
+Durante el desarrollo del componente inteligente se realizaron diferentes etapas experimentales, partiendo de un conjunto inicial de 1.000 mapas hasta llegar a un experimento de clasificación especializada documentado sobre un conjunto de 10.000 mapas y, posteriormente, al modelo unificado definitivo descrito en el capítulo dedicado al componente inteligente.
 
 Los datos, configuraciones, modelos entrenados y resultados asociados al proceso experimental se encuentran organizados en el directorio \texttt{experiment} del repositorio Rhyzome-Back.
 
@@ -107,23 +108,24 @@ En la Tabla~\ref{tab:anexo_dataset_inicial} se presenta la distribución del con
 
 \begin{table}[htbp]
 	\centering
+	\estilotabla
 	\caption{Distribución del dataset experimental inicial}
 	\label{tab:anexo_dataset_inicial}
-	\begin{tabular}{p{8cm} r}
+	\begin{tabularx}{\textwidth}{|Y|C{3.5cm}|}
 		\hline
+		\encabezadotabla
 		\textbf{Algoritmo} & \textbf{Cantidad de mapas} \\
 		\hline
 		
-		Perlin Noise & 500 \\
+		Perlin Noise & 500 \\ \hline
 		Autómatas Celulares & 500 \\
 		
 		\hline
 		\textbf{Total} & \textbf{1.000} \\
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia a partir de los metadatos del dataset experimental inicial.
+	\notatabla{elaboración propia a partir de los metadatos del dataset experimental inicial.}
 \end{table}
 
 Este conjunto de datos fue utilizado durante las primeras etapas de exploración y evaluación del componente inteligente, considerando siete características asociadas a las propiedades estructurales de los mapas generados.
@@ -162,43 +164,44 @@ La conservación de este conjunto de datos permite consultar ejemplos de mapas g
 % 9.2.2. DATASET EXPERIMENTAL FINAL
 % --------------------------------------------------
 
-\subsection{Dataset experimental final}
+\subsection{Dataset experimental especializado}
 \label{anexo:dataset_final}
 
 Como parte de la evolución del componente inteligente, se documentó un experimento de clasificación especializada basado en un conjunto de 10.000 mapas generados proceduralmente.
 
 El experimento consideró cuatro tipos de terreno: bosque, desierto, ciudad y mazmorra, utilizando Perlin Noise para los tres primeros y Autómatas Celulares para el último.
 
-En la Tabla~\ref{tab:anexo_dataset_final} se presenta la distribución del conjunto de datos reportada en la documentación experimental final.
+En la Tabla~\ref{tab:anexo_dataset_final} se presenta la distribución del conjunto de datos reportada en la documentación experimental especializada.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Distribución del dataset experimental final}
+	\estilotabla
+	\caption{Distribución del dataset experimental especializado}
 	\label{tab:anexo_dataset_final}
-	\begin{tabular}{p{4cm} p{5cm} r}
+	\begin{tabularx}{\textwidth}{|Y|Y|C{2.5cm}|}
 		\hline
+		\encabezadotabla
 		\textbf{Terreno} &
 		\textbf{Algoritmo} &
 		\textbf{Cantidad} \\
 		\hline
 		
-		Bosque & Perlin Noise & 2.500 \\
-		Desierto & Perlin Noise & 2.500 \\
-		Ciudad & Perlin Noise & 2.500 \\
+		Bosque & Perlin Noise & 2.500 \\ \hline
+		Desierto & Perlin Noise & 2.500 \\ \hline
+		Ciudad & Perlin Noise & 2.500 \\ \hline
 		Mazmorra & Autómatas Celulares & 2.500 \\
 		
 		\hline
 		\textbf{Total} & & \textbf{10.000} \\
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia a partir del manifiesto y los resultados finales del experimento.
+	\notatabla{elaboración propia a partir del manifiesto y los resultados del experimento especializado.}
 \end{table}
 
 El conjunto experimental final fue utilizado para la evaluación de modelos de clasificación orientados a la identificación de tres niveles de complejidad: bajo, medio y alto.
 
-A diferencia de la etapa experimental inicial, el experimento final incorporó diez características de entrada relacionadas con las dimensiones, la distribución espacial y las propiedades estructurales de los mapas.
+A diferencia de la etapa experimental inicial, el experimento especializado incorporó diez características de entrada relacionadas con las dimensiones, la distribución espacial y las propiedades estructurales de los mapas.
 
 La información correspondiente al diseño experimental, la distribución de los datos, los modelos evaluados y los resultados obtenidos se encuentra registrada en los siguientes archivos:
 
@@ -209,22 +212,36 @@ La información correspondiente al diseño experimental, la distribución de los
 	
 	\item \textbf{Resultados experimentales finales:}\\
 	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/final_experiment_results.json}
-	{Consultar resultados finales del experimento}.
+	{Consultar resultados del experimento especializado}.
 	
 	\item \textbf{Configuración de características:}\\
 	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/artifacts/feature_config.json}
 	{Consultar configuración de características}.
 \end{itemize}
 
-Es importante señalar que el conjunto completo de 10.000 mapas correspondiente al experimento final no se encuentra almacenado físicamente en el directorio del dataset versionado en el repositorio.
+Es importante señalar que el conjunto completo de 10.000 mapas correspondiente al experimento especializado no se encuentra almacenado físicamente en el directorio del dataset versionado en el repositorio.
 
-El conjunto disponible de 1.000 mapas corresponde a una etapa experimental anterior y no debe interpretarse como la totalidad de los datos utilizados durante el experimento final.
+El conjunto disponible de 1.000 mapas corresponde a una etapa experimental anterior y no debe interpretarse como la totalidad de los datos utilizados durante el experimento especializado.
 
-Por lo tanto, los archivos de resultados, configuraciones y manifiestos permiten consultar la información documentada del experimento final, mientras que la reproducción integral del proceso de entrenamiento requiere disponer del conjunto original de datos o de un procedimiento que permita reconstruirlo bajo las condiciones experimentales correspondientes.
+Por lo tanto, los archivos de resultados, configuraciones y manifiestos permiten consultar la información documentada del experimento especializado, mientras que la reproducción integral del proceso de entrenamiento requiere disponer del conjunto original de datos o de un procedimiento que permita reconstruirlo bajo las condiciones experimentales correspondientes.
 
 % --------------------------------------------------
 % 9.2.3. ARTEFACTOS DE MACHINE LEARNING
 % --------------------------------------------------
+
+\subsection{Dataset y modelo unificado definitivo}
+\label{anexo:dataset_v2}
+
+La configuración definitiva descrita en el capítulo dedicado al componente inteligente utiliza un clasificador Random Forest unificado para los cuatro tipos de terreno. El dataset V2 contiene 10.000 registros y ocho características de entrada. La partición experimental comprende 6.988 registros de entrenamiento, 1.500 de validación y 1.512 de prueba. El F1 macro obtenido en prueba fue de 98,08\%.
+
+Los archivos de referencia de esta etapa son \path{dataset_v2_10000.csv}, \path{train_models.py}, \path{training_results.json} y \path{best_model_v2.joblib}. El artefacto definitivo se encuentra identificado en el repositorio del backend:
+
+\begin{itemize}
+	\item \href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/application/v2/experiments/results/ml_v2/best_model_v2.joblib}{Consultar modelo Random Forest V2}.
+	\item \href{https://github.com/s4bb4k/Rhyzome-Back/tree/master/application/v2/experiments}{Consultar directorio experimental V2}.
+\end{itemize}
+
+El experimento especializado y sus modelos se conservan como antecedentes y no deben confundirse con el clasificador unificado utilizado en la implementación definitiva.
 
 \subsection{Artefactos de Machine Learning}
 \label{anexo:artefactos_ml}
@@ -237,41 +254,43 @@ En la Tabla~\ref{tab:anexo_recursos_experimentales} se presentan los principales
 
 \begin{table}[htbp]
 	\centering
+	\estilotabla
 	\caption{Principales artefactos del componente experimental}
 	\label{tab:anexo_recursos_experimentales}
-	\begin{tabular}{p{6cm} p{7.5cm}}
+	\begin{tabularx}{\textwidth}{|L{5.8cm}|Y|}
 		\hline
+		\encabezadotabla
 		\textbf{Artefacto} & \textbf{Descripción} \\
 		\hline
 		
-		\texttt{experiment\_manifest.json} &
+		\path{experiment_manifest.json} &
 		Manifiesto que registra la configuración,
 		metodología y selección de modelos del
-		experimento final. \\
+		experimento especializado. \\ \hline
 		
 		\texttt{experiment\_results.json} &
-		Resultados asociados al proceso experimental. \\
+		Resultados asociados al proceso experimental. \\ \hline
 		
 		\texttt{feature\_config.json} &
 		Configuración de las características
-		utilizadas por los modelos de clasificación. \\
+		utilizadas por los modelos de clasificación. \\ \hline
 		
 		\texttt{model\_comparison.csv} &
 		Resultados de la comparación de los
-		modelos evaluados. \\
+		modelos evaluados. \\ \hline
 		
 		\texttt{split\_cellular.json} &
 		Información asociada a la partición
-		de datos para Autómatas Celulares. \\
+		de datos para Autómatas Celulares. \\ \hline
 		
 		\texttt{split\_perlin.json} &
 		Información asociada a la partición
-		de datos para Perlin Noise. \\
+		de datos para Perlin Noise. \\ \hline
 		
 		\texttt{best\_perlin.joblib} &
 		Modelo de Regresión Logística seleccionado
 		para los mapas generados mediante
-		Perlin Noise. \\
+		Perlin Noise. \\ \hline
 		
 		\texttt{best\_cellular.joblib} &
 		Modelo de Perceptrón Multicapa (MLP)
@@ -279,10 +298,9 @@ En la Tabla~\ref{tab:anexo_recursos_experimentales} se presentan los principales
 		mediante Autómatas Celulares. \\
 		
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia a partir de los artefactos experimentales del proyecto.
+	\notatabla{elaboración propia a partir de los artefactos experimentales del proyecto.}
 \end{table}
 
 Los recursos pueden consultarse mediante los siguientes enlaces:
@@ -503,6 +521,12 @@ Estos recursos facilitan la consulta de información técnica relacionada con la
 % 9.4.6. RECURSOS GRÁFICOS
 % --------------------------------------------------
 
+\subsection{Recurso externo de referencia}
+
+El Video Game Level Corpus (VGLC) constituye un recurso externo de consulta para el estudio de niveles de videojuegos. Se distingue de los conjuntos de datos generados específicamente para Rhyzome.
+
+\url{https://github.com/TheVGLC/TheVGLC}
+
 \subsection{Recursos gráficos}
 
 \begin{itemize}
@@ -560,57 +584,59 @@ En la Tabla~\ref{tab:anexo_licencias_backend} se presentan las licencias de refe
 
 \begin{table}[htbp]
 	\centering
+	\estilotabla
 	\caption{Licencias de las principales dependencias del backend}
 	\label{tab:anexo_licencias_backend}
-	\begin{tabular}{p{7cm} p{6.5cm}}
+	\begin{tabularx}{\textwidth}{|Y|L{5cm}|}
 		\hline
+		\encabezadotabla
 		\textbf{Componente} & \textbf{Licencia} \\
 		\hline
 		
-		Flask & BSD-3-Clause \\
-		Flask-Cors & MIT \\
-		Joblib & BSD-3-Clause \\
-		Pandas & BSD-3-Clause \\
-		Python-dotenv & BSD-3-Clause \\
-		Scikit-learn & BSD-3-Clause \\
-		Supabase Python & MIT \\
-		Gunicorn & MIT \\
+		Flask & BSD-3-Clause \\ \hline
+		Flask-Cors & MIT \\ \hline
+		Joblib & BSD-3-Clause \\ \hline
+		Pandas & BSD-3-Clause \\ \hline
+		Python-dotenv & BSD-3-Clause \\ \hline
+		Scikit-learn & BSD-3-Clause \\ \hline
+		Supabase Python & MIT \\ \hline
+		Gunicorn & MIT \\ \hline
 		NumPy & BSD-3-Clause \\
 		
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia a partir de las dependencias declaradas por el proyecto y sus licencias de referencia.
+	\notatabla{elaboración propia a partir de las dependencias declaradas por el proyecto y sus licencias de referencia.}
 \end{table}
 
 Por su parte, la Tabla~\ref{tab:anexo_licencias_frontend} presenta las licencias de referencia de las principales bibliotecas y herramientas utilizadas en el frontend.
 
 \begin{table}[htbp]
 	\centering
+	\estilotabla
 	\caption{Licencias de las principales dependencias del frontend}
 	\label{tab:anexo_licencias_frontend}
-	\begin{tabular}{p{7cm} p{6.5cm}}
+	\begin{tabularx}{\textwidth}{|Y|L{5cm}|}
 		\hline
+		\encabezadotabla
 		\textbf{Componente} & \textbf{Licencia} \\
 		\hline
 		
-		React y React DOM & MIT \\
-		React Router DOM & MIT \\
-		Tailwind CSS & MIT \\
-		Supabase JS & MIT \\
-		Lucide React & ISC \\
-		Sonner & MIT \\
-		Vite & MIT \\
-		Vitest & MIT \\
-		ESLint & MIT \\
+		React y React DOM & MIT \\ \hline
+		React Router DOM & MIT \\ \hline
+		Tailwind CSS & MIT \\ \hline
+		Supabase JS & MIT \\ \hline
+		Lucide React & ISC \\ \hline
+		Sonner & MIT \\ \hline
+		Vite & MIT \\ \hline
+		Vitest & MIT \\ \hline
+		ESLint & MIT \\ \hline
 		Testing Library & MIT \\
 		
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia a partir de las dependencias declaradas por el proyecto y sus licencias de referencia.
+	\notatabla{elaboración propia a partir de las dependencias declaradas por el proyecto y sus licencias de referencia.}
 \end{table}
 
 Las licencias MIT, BSD-3-Clause e ISC permiten, en términos generales, el uso, modificación y redistribución del software, siempre que se respeten las condiciones establecidas en sus respectivos textos de licencia.
@@ -686,7 +712,7 @@ Como complemento al informe final y a los entregables técnicos del proyecto, se
 
 Este material tiene como propósito sintetizar los principales aspectos del proyecto, presentar la evolución del sistema y facilitar la demostración de las funcionalidades incorporadas en su versión V2.
 
-Asimismo, la presentación está orientada a comunicar el trabajo realizado durante el Sprint 3, el cumplimiento del alcance previsto y la consolidación de los entregables técnicos y documentales.
+Asimismo, la presentación está orientada a comunicar el trabajo realizado durante el Sprint 4, el estado del alcance previsto y la consolidación de los entregables técnicos y documentales.
 
 % --------------------------------------------------
 % 9.6.1. PRESENTACIÓN FINAL DEL PROYECTO
@@ -709,7 +735,7 @@ La presentación contempla los siguientes contenidos:
 	los sprints de desarrollo.
 	
 	\item Alcance y cumplimiento de las
-	historias de usuario del Sprint 3.
+	historias de usuario del Sprint 4 y estado de la revisión académica.
 	
 	\item Arquitectura y tecnologías
 	utilizadas.
@@ -739,45 +765,46 @@ En la Tabla~\ref{tab:anexo_presentacion_final} se presentan los datos de identif
 
 \begin{table}[htbp]
 	\centering
+	\estilotabla
 	\caption{Identificación de la presentación final del proyecto}
 	\label{tab:anexo_presentacion_final}
-	\begin{tabular}{p{5cm} p{8.5cm}}
+	\begin{tabularx}{\textwidth}{|L{4.5cm}|Y|}
 		\hline
+		\encabezadotabla
 		\textbf{Atributo} & \textbf{Descripción} \\
 		\hline
 		
-		Código & RHY-PRES-01 \\
+		Código & RHY-PRES-01 \\ \hline
 		
 		Nombre &
-		Presentación final del proyecto Rhyzome \\
+		Presentación final del proyecto Rhyzome \\ \hline
 		
-		Versión prevista & 1.0 \\
+		Versión prevista & 1.0 \\ \hline
 		
-		Versión del sistema & V2 \\
+		Versión del sistema & V2 \\ \hline
 		
 		Formato &
-		Presentación web interactiva \\
+		Presentación web interactiva \\ \hline
 		
 		Tecnologías &
-		HTML, CSS y JavaScript \\
+		HTML, CSS y JavaScript \\ \hline
 		
 		Repositorio previsto &
-		Rhyzome-Documentation \\
+		Rhyzome-Documentation \\ \hline
 		
 		Estado &
 		Versión preliminar pendiente de revisión
 		y publicación definitiva. \\
 		
 		\hline
-	\end{tabular}
+	\end{tabularx}
 	
-	\smallskip
-	\small Fuente: elaboración propia.
+	\notatabla{elaboración propia.}
 \end{table}
 
 La presentación constituye un recurso complementario para la revisión de los resultados del proyecto y podrá utilizarse como material de apoyo durante las actividades de exposición y sustentación.
 
-El cumplimiento técnico del alcance del Sprint 3 y la aceptación académica de sus entregables constituyen aspectos diferenciados. El cierre formal del sprint se encuentra sujeto a la revisión y aprobación correspondiente por parte del docente.
+Los tres primeros sprints se encuentran cerrados según los registros consolidados del capítulo de gestión ágil. El Sprint 4 permanece activo mientras se completa la revisión académica del informe y la atención de observaciones. La presentación no constituye evidencia de cierre formal del sprint.
 
 \pendiente{Finalizar la revisión de la presentación
 	web interactiva RHY-PRES-01, publicar su versión
@@ -793,7 +820,7 @@ El cumplimiento técnico del alcance del Sprint 3 y la aceptación académica de
 
 Como complemento al material de presentación, se incluyen los enlaces correspondientes a los componentes desplegados de Rhyzome.
 
-Estos recursos permiten acceder al prototipo funcional y consultar el estado del servicio del backend, sujeto a la disponibilidad de las plataformas de despliegue utilizadas.
+Estos recursos permiten acceder al aplicación funcional y consultar el estado del servicio del backend, sujeto a la disponibilidad de las plataformas de despliegue utilizadas.
 
 \begin{itemize}
 	\item \textbf{Aplicación web:}\\
@@ -808,6 +835,6 @@ Estos recursos permiten acceder al prototipo funcional y consultar el estado del
 
 La aplicación desplegada permite realizar demostraciones de las funcionalidades del sistema, incluyendo la generación procedural de mapas, la generación adaptativa basada en niveles de complejidad, la consulta de métricas y la visualización del historial de mapas.
 
-La presentación web, los manuales y los repositorios del proyecto complementan la demostración del prototipo y proporcionan los recursos necesarios para consultar los resultados obtenidos durante el desarrollo de Rhyzome.
+La presentación web, los manuales y los repositorios del proyecto complementan la demostración de la aplicación y proporcionan los recursos necesarios para consultar los resultados obtenidos durante el desarrollo de Rhyzome.
 
 De esta manera, los anexos del presente informe centralizan el acceso a los principales artefactos técnicos, experimentales y documentales del proyecto, favoreciendo su consulta, mantenimiento y continuidad.

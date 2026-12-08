@@ -1,0 +1,75 @@
+@startuml
+title Autenticación y acceso al sistema - Rhyzome
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+
+skinparam activity {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    DiamondBackgroundColor #FFF2C6
+    DiamondBorderColor #D6B656
+    StartColor #15803D
+    EndColor #334155
+    RoundCorner 15
+}
+
+skinparam swimlane {
+    BorderColor #94A3B8
+    TitleFontStyle bold
+    TitleFontSize 14
+}
+
+|#E0E5EE|Usuario|
+start
+:Acceder a Rhyzome;
+
+|#D9E8FA|Frontend|
+:Verificar estado de sesión;
+
+if (¿Sesión válida?) then (Sí)
+
+else (No)
+
+    repeat
+        |Usuario|
+        :Ingresar credenciales;
+
+        |Frontend|
+        :Solicitar autenticación;
+
+        |#FFF2C6|Supabase|
+        :Validar credenciales;
+        :Retornar resultado;
+
+        |Frontend|
+        if (¿Autenticación correcta?) then (Sí)
+            :Establecer sesión;
+        else (No)
+            :Mostrar mensaje de error;
+        endif
+
+    repeat while (¿Autenticación fallida?) is (Sí)
+    ->No;
+
+endif
+
+|Frontend|
+:Mostrar Dashboard;
+
+|Usuario|
+:Seleccionar operación;
+
+stop
+
+legend bottom
+|= Color |= Componente |
+|<#E0E5EE>   | Usuario |
+|<#D9E8FA>   | Frontend |
+|<#FFF2C6>   | Supabase |
+endlegend
+
+@enduml

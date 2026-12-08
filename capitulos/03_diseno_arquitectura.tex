@@ -3,104 +3,105 @@
 
 La solución contempla un frontend en React, un backend en Python y Flask, generación procedural, evaluación de mapas y un componente de aprendizaje automático.
 
-\section{Arquitectura general del sistema (componentes y SBPMN)}
+\section{Arquitectura general del sistema}
 
-Rhyzome adopta una arquitectura cliente-servidor organizada mediante componentes modulares, los cuales permiten separar las responsabilidades de presentación, procesamiento, generación procedural, evaluación estructural y aprendizaje automático.
+Rhyzome adopta una arquitectura cliente-servidor con componentes modulares que separan la presentación, el procesamiento, la generación procedural, la evaluación estructural y el aprendizaje automático.
 
-Esta organización facilita la integración de los diferentes componentes del sistema y permite mantener una separación entre la lógica de negocio y la interacción con el usuario.
-
-\subsection{Arquitectura de componentes}
+\subsection{Arquitectura de componentes y evolución V1--V2}
 \label{subsec:arquitectura_componentes}
 
-La Figura~\ref{fig:arquitectura_componentes} presenta la arquitectura de componentes correspondiente a la versión V2 del prototipo Rhyzome, identificando sus principales módulos y las relaciones existentes entre ellos.
+La primera versión organizó el sistema en capas de presentación, aplicación, dominio e infraestructura. El diseño inicial contemplaba servicios de generación y gestión de mapas, un motor procedural, un evaluador y mecanismos de persistencia y exportación, como se observa en la Figura~\ref{fig:arquitectura_componentes_v1}.
+\begin{figure}[!htbp]
+	\centering
+	\caption{Arquitectura de componentes de Rhyzome V1}
+	\label{fig:arquitectura_componentes_v1}
+	\includegraphics[width=\linewidth,height=.45\textheight,keepaspectratio]{imagenes/Arquitectura/componentes_v1.png}
+	\notatabla{Elaboración propia.}
+\end{figure}
+
+La evolución hacia V2 respondió a la necesidad de separar la interfaz del procesamiento, consolidar la integración del aprendizaje automático y facilitar el despliegue independiente. La Figura~\ref{fig:arquitectura_componentes} presenta el diseño de V2.
+
+La arquitectura definitiva comprende los siguientes bloques funcionales:
+\begin{itemize}
+	\item \textbf{Presentación:} React, Vite y Tailwind CSS; configuración, visualización, consulta y exportación de mapas.
+	\item \textbf{Aplicación:} Python y Flask; servicios REST, validación de parámetros y coordinación de la generación.
+	\item \textbf{Dominio:} motor procedural, reglas por bioma y evaluación estructural.
+	\item \textbf{Componente inteligente:} extracción de características, clasificación y probabilidades de complejidad. Es un componente lógico del backend, no un microservicio independiente.
+	\item \textbf{Infraestructura:} Supabase Auth, PostgreSQL y artefacto local del modelo entrenado.
+\end{itemize}
+
+La comunicación entre frontend y backend utiliza HTTP y JSON. La configuración de las ocho características del clasificador V2 se define en el adaptador de ML; la referencia a configuración JSON en el diagrama corresponde al diseño conceptual y no implica que V2 cargue un archivo JSON para la inferencia. La Tabla~\ref{tab:evolucion_arquitectura} resume la evolución.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Evolución arquitectónica de Rhyzome}
+	\label{tab:evolucion_arquitectura}
+	\estilotabla
+	\begin{tabularx}{\textwidth}{|L{3cm}|Y|Y|}
+		\hline
+		\encabezadotabla
+		\textbf{Aspecto} & \textbf{V1} & \textbf{V2} \\ \hline
+		Organización & Diseño inicial por capas & Frontend y backend separados mediante API REST \\ \hline
+		Generación & Motor procedural y evaluador & Motor V2, reglas por bioma y métricas estructurales \\ \hline
+		Aprendizaje automático & No representado en el diseño inicial & Clasificador integrado y selección adaptativa \\ \hline
+		Persistencia y acceso & Repositorio de mapas y gestión de usuario & PostgreSQL y Supabase Auth \\ \hline
+	\end{tabularx}
+	\notatabla{Elaboración propia a partir de los diagramas de componentes de ambas versiones.}
+\end{table}
+
+\FloatBarrier
 
 \begin{landscape}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth,height=0.78\vsize,keepaspectratio]{imagenes/ComponenteV2.png}
 		\caption{Arquitectura de componentes de Rhyzome V2}
 		\label{fig:arquitectura_componentes}
+		\includegraphics[width=\linewidth,height=0.78\vsize,keepaspectratio]{imagenes/Arquitectura/componentes_v2.png}
+		\notatabla{Elaboración propia.}
 	\end{figure}
 \end{landscape}
 
-\FloatBarrier
-
-La arquitectura se encuentra organizada en los siguientes bloques funcionales:
-
-\begin{itemize}
-	
-	\item \textbf{Capa de presentación:}
-	implementada mediante React, Vite y Tailwind CSS. Proporciona las funcionalidades de autenticación, configuración de parámetros, generación, visualización, consulta y exportación de mapas.
-	
-	\item \textbf{Capa de aplicación:}
-	desarrollada mediante Python y Flask. Es responsable de exponer los servicios REST, validar los parámetros recibidos y coordinar el proceso de generación adaptativa.
-	
-	\item \textbf{Capa de dominio:}
-	contiene los algoritmos de generación procedural, las reglas específicas de cada bioma y los mecanismos de evaluación estructural de los mapas. Su responsabilidad consiste en construir escenarios candidatos y determinar sus características.
-	
-	\item \textbf{Componente inteligente:}
-	integra los mecanismos de extracción de características y clasificación mediante aprendizaje automático. El modelo estima la complejidad de los mapas candidatos y proporciona información para apoyar la selección del escenario final.
-	
-	\item \textbf{Capa de infraestructura:}
-	proporciona los recursos necesarios para la autenticación, persistencia de información, almacenamiento de mapas y carga de los artefactos del modelo de aprendizaje automático.
-	
-\end{itemize}
-
-La comunicación entre el frontend y el backend se realiza mediante servicios REST y estructuras de datos en formato JSON, permitiendo mantener independientes los componentes de presentación y procesamiento.
-
-El modelo de aprendizaje automático clasifica los mapas candidatos; los algoritmos procedurales construyen los escenarios. El flujo de selección se desarrolla en la Sección~\ref{subsec:estrategia_generacion_adaptativa}.
-
-\subsection{Flujo funcional del sistema (SBPMN)}
+\subsection{Flujo funcional del sistema}
 \label{subsec:flujo_funcional}
 
-El flujo funcional de Rhyzome representa la secuencia de actividades que intervienen en la generación, evaluación y administración de mapas procedurales, identificando las responsabilidades del usuario, la interfaz web, los servicios de procesamiento y el componente inteligente.
+El flujo funcional se representa mediante diagramas de actividades UML con carriles de responsabilidad (\textit{swimlanes}). Esta denominación sustituye la etiqueta SBPMN utilizada inicialmente, dado que las figuras emplean actividades, decisiones y carriles de PlantUML y no se presentan como modelos BPMN formales. Para facilitar su lectura, el flujo se divide en cuatro subprocesos relacionados.
 
-La representación del proceso permite identificar los puntos de interacción, las decisiones asociadas a la generación procedural y los mecanismos de comunicación entre los componentes del sistema. La Figura~\ref{fig:flujo_funcional} presenta el flujo funcional correspondiente a la versión definitiva del prototipo Rhyzome.
-
-
-\FloatBarrier
-\clearpage
-
-\begin{figure}[H]
+\textbf{Autenticación y acceso.} La Figura~\ref{fig:flujo_autenticacion} muestra la verificación de sesión, autenticación mediante Supabase, tratamiento de errores y acceso al panel principal.
+\begin{figure}[!htbp]
 	\centering
-	
-	\includegraphics[
-	width=\textwidth,
-	height=0.90\textheight,
-	keepaspectratio
-	]{imagenes/flujo_funcional_rhyzome.png}
-	
-	\caption{Flujo funcional del sistema Rhyzome}
+	\caption{Flujo de autenticación y acceso al sistema}
+	\label{fig:flujo_autenticacion}
 	\label{fig:flujo_funcional}
+	\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagenes/SBPMN/01_autenticacion.png}
+	\notatabla{Elaboración propia.}
 \end{figure}
 
-\FloatBarrier
-\clearpage
+\textbf{Generación y evaluación.} La Figura~\ref{fig:flujo_generacion} representa la configuración, validación y generación adaptativa de candidatos, su clasificación y selección. El criterio exacto se desarrolla en la Sección~\ref{subsec:estrategia_generacion_adaptativa}.
+\begin{figure}[!htbp]
+	\centering
+	\caption{Flujo de generación procedural y evaluación inteligente}
+	\label{fig:flujo_generacion}
+	\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{imagenes/SBPMN/02_generacion_evaluacion.png}
+	\notatabla{Elaboración propia.}
+\end{figure}
 
+\textbf{Almacenamiento y exportación.} La Figura~\ref{fig:flujo_almacenamiento} describe las operaciones opcionales de almacenamiento del mapa asociado al usuario y exportación en JSON o PNG.
+\begin{figure}[!htbp]
+	\centering
+	\caption{Flujo de almacenamiento y exportación de mapas}
+	\label{fig:flujo_almacenamiento}
+	\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagenes/SBPMN/03_almacenamiento_exportacion.png}
+	\notatabla{Elaboración propia.}
+\end{figure}
 
-El proceso se organiza en cuatro etapas principales:
-
-\begin{enumerate}
-	
-	\item \textbf{Acceso y configuración:}
-	el usuario accede a la aplicación mediante una sesión válida y establece los parámetros necesarios para la generación del escenario.
-	
-	\item \textbf{Generación procedural:}
-	el backend valida los parámetros recibidos y ejecuta el algoritmo correspondiente al tipo de terreno seleccionado, construyendo los mapas candidatos.
-	
-	\item \textbf{Evaluación y selección adaptativa:}
-	se extraen las características estructurales de los candidatos y se utiliza el modelo de aprendizaje automático correspondiente para estimar su nivel de complejidad. Los resultados de clasificación y evaluación permiten seleccionar
-	el escenario disponible que mejor se ajusta a los criterios establecidos.
-	
-	\item \textbf{Presentación y administración:}
-	la interfaz visualiza el mapa seleccionado junto con sus métricas estructurales, proporcionando opciones de almacenamiento, consulta y exportación.
-	
-\end{enumerate}
-
-El flujo contempla mecanismos de validación de parámetros y control de acceso, así como la separación entre las actividades de generación procedural y clasificación mediante aprendizaje automático.
-
-Los detalles técnicos del mecanismo de generación adaptativa se desarrollan en la Sección~\ref{sec:integracion_ia}, mientras que la
-evaluación experimental de los modelos y la validación funcional del sistema se presentan en los capítulos correspondientes.
+\textbf{Consulta y cierre de sesión.} La Figura~\ref{fig:flujo_consulta} presenta la consulta de mapas almacenados, su visualización, el retorno a otras operaciones y la finalización de la sesión.
+\begin{figure}[!htbp]
+	\centering
+	\caption{Flujo de consulta de mapas y cierre de sesión}
+	\label{fig:flujo_consulta}
+	\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagenes/SBPMN/04_consulta_cierre_sesion.png}
+	\notatabla{Elaboración propia.}
+\end{figure}
 
 \FloatBarrier
 
@@ -117,70 +118,16 @@ La Figura~\ref{fig:despliegue_rhyzome} presenta el diagrama de despliegue corres
 \begin{landscape}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth,height=0.78\vsize,keepaspectratio]{imagenes/despliegue.png}
 		\caption{Diagrama de despliegue de Rhyzome V2}
 		\label{fig:despliegue_rhyzome}
+		\includegraphics[width=\linewidth,height=0.78\vsize,keepaspectratio]{imagenes/despliegue.png}
+		\notatabla{Elaboración propia.}
 	\end{figure}
 \end{landscape}
 
-\FloatBarrier
+\subsection{Infraestructura, comunicación y estrategia de despliegue}
 
-\subsection{Distribución de la infraestructura}
-
-La infraestructura tecnológica de Rhyzome se encuentra distribuida en los siguientes nodos y servicios:
-
-\begin{itemize}
-	
-	\item \textbf{Dispositivo del usuario:}
-	corresponde al equipo desde el cual se accede a la aplicación mediante un navegador web. En este entorno se ejecuta la aplicación desarrollada en React, proporcionando las funcionalidades de autenticación, configuración, generación, visualización y consulta de mapas.
-	
-	\item \textbf{Vercel:}
-	plataforma utilizada para el alojamiento y distribución del frontend. Contiene los archivos compilados de la aplicación web,  permitiendo su acceso mediante el protocolo HTTPS desde diferentes dispositivos.
-	
-	\item \textbf{Render:}
-	plataforma encargada del alojamiento del backend desarrollado en Python y Flask. En este entorno se ejecutan los servicios REST, los algoritmos de generación procedural, la evaluación estructural de los mapas y el componente de aprendizaje automático.
-	
-	\item \textbf{Supabase:}
-	plataforma que proporciona los servicios de autenticación y persistencia de información. Integra una base de datos PostgreSQL utilizada
-	para administrar los perfiles de usuario y los mapas almacenados por la aplicación.
-	
-	\item \textbf{GitHub:}
-	plataforma utilizada para el control de versiones del código fuente del frontend y backend. Adicionalmente, mediante GitHub Actions se automatiza la ejecución de pruebas y otros procesos de integración continua.
-	
-	\item \textbf{Entorno de desarrollo:}
-	corresponde al ambiente local en el cual se realizan las actividades de implementación, mantenimiento, pruebas y actualización del
-	código fuente antes de su publicación en los ambientes correspondientes.
-	
-\end{itemize}
-
-\subsection{Comunicación entre los componentes}
-
-La comunicación entre los diferentes nodos del sistema se realiza mediante protocolos web y servicios REST.
-
-Inicialmente, el navegador del usuario establece una conexión HTTPS con Vercel para obtener los archivos necesarios para la ejecución del frontend. Una vez cargada la aplicación, las solicitudes relacionadas con la generación procedural de mapas se envían directamente desde el navegador hacia los servicios REST desplegados en Render, mediante estructuras de datos en formato JSON. El backend procesa los parámetros recibidos, ejecuta los algoritmos de generación procedural, calcula las características estructurales de los mapas y utiliza el modelo de aprendizaje automático para apoyar la evaluación y selección de los escenarios generados. Por otra parte, las operaciones relacionadas con la autenticación, la administración de sesiones y la persistencia de mapas se realizan mediante los servicios proporcionados por Supabase.
-
-Esta distribución permite que las operaciones de generación procedural y aprendizaje automático se ejecuten en el backend, evitando trasladar el procesamiento computacional al dispositivo del usuario.
-
-\subsection{Estrategia de despliegue}
-
-El proyecto utiliza repositorios independientes para la administración del código fuente del frontend y backend, permitiendo gestionar de
-manera separada los cambios realizados sobre cada componente.
-
-La integración continua se apoya en GitHub Actions, mediante flujos de trabajo destinados a la ejecución de pruebas automatizadas y
-la verificación del código fuente.
-
-La publicación del frontend se realiza mediante Vercel, mientras que el backend se encuentra alojado en Render. Para la versión actual del
-prototipo, el despliegue del backend requiere la activación manual del proceso de publicación.
-
-La separación entre los ambientes de desarrollo y producción facilita la validación de los cambios antes de su incorporación a la versión disponible para los usuarios.
-
-\subsection{Consideraciones de infraestructura}
-
-La arquitectura de despliegue seleccionada proporciona una base para la evolución independiente de los componentes del sistema, permitiendo realizar actualizaciones sobre la interfaz, los servicios REST y los modelos de aprendizaje automático. Sin embargo, el rendimiento del sistema depende de los recursos computacionales disponibles en las plataformas de alojamiento, especialmente durante la ejecución de los procesos de generación adaptativa.
-
-En particular, los tiempos de respuesta pueden verse afectados por la inicialización del servicio backend, las dimensiones de los mapas solicitados y la cantidad de candidatos generados durante cada solicitud. Estos factores son relevantes para la evaluación del rendimiento y la identificación de futuras oportunidades de optimización del prototipo.
-
-La evaluación de los tiempos de respuesta y los resultados de las pruebas realizadas se presentan posteriormente en el capítulo de pruebas y validación.
+La Tabla~\ref{tab:infraestructura_despliegue} resume los servicios y sus responsabilidades. El navegador ejecuta el frontend y el entorno local permite implementar y validar los cambios antes de publicarlos.
 
 \begin{table}[htbp]
 	\centering
@@ -188,16 +135,16 @@ La evaluación de los tiempos de respuesta y los resultados de las pruebas reali
 	\caption{Distribución de los servicios de Rhyzome}
 	\label{tab:infraestructura_despliegue}
 	
-	\renewcommand{\arraystretch}{1.5}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3cm}|
-			>{\raggedright\arraybackslash}p{3cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{3cm}|
+			L{3cm}|
+			Y|
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Plataforma} &
 		\textbf{Componente} &
 		\textbf{Responsabilidad} \\
@@ -243,12 +190,25 @@ La evaluación de los tiempos de respuesta y los resultados de las pruebas reali
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} La distribución presentada corresponde a la infraestructura tecnológica utilizada en Rhyzome V2. La separación de los servicios permite administrar de manera independiente los componentes de presentación, procesamiento, autenticación y persistencia de información.
-	
+	\notatabla{La distribución presentada corresponde a la infraestructura tecnológica utilizada en Rhyzome V2. La separación de los servicios permite administrar de manera independiente los componentes de presentación, procesamiento, autenticación y persistencia de información.}
 \end{table}
+
+
+\textbf{Comunicación entre los componentes.} La comunicación entre los diferentes nodos del sistema se realiza mediante protocolos web y servicios REST.
+
+Inicialmente, el navegador del usuario establece una conexión HTTPS con Vercel para obtener los archivos necesarios para la ejecución del frontend. Una vez cargada la aplicación, las solicitudes relacionadas con la generación procedural de mapas se envían directamente desde el navegador hacia los servicios REST desplegados en Render, mediante estructuras de datos en formato JSON. El backend procesa los parámetros recibidos, ejecuta los algoritmos de generación procedural, calcula las características estructurales de los mapas y utiliza el modelo de aprendizaje automático para apoyar la evaluación y selección de los escenarios generados. Por otra parte, las operaciones relacionadas con la autenticación, la administración de sesiones y la persistencia de mapas se realizan mediante los servicios proporcionados por Supabase.
+
+Esta distribución permite que las operaciones de generación procedural y aprendizaje automático se ejecuten en el backend, evitando trasladar el procesamiento computacional al dispositivo del usuario.
+
+\textbf{Estrategia de despliegue.} El proyecto utiliza repositorios independientes para la administración del código fuente del frontend y backend, permitiendo gestionar de manera separada los cambios realizados sobre cada componente. La integración continua se apoya en GitHub Actions, mediante flujos de trabajo destinados a la ejecución de pruebas automatizadas y la verificación del código fuente.
+
+La publicación del frontend se realiza mediante Vercel, mientras que el backend se encuentra alojado en Render. Para la versión actual de la aplicación, el despliegue del backend requiere la activación manual del proceso de publicación. La separación entre los ambientes de desarrollo y producción facilita la validación de los cambios antes de su incorporación a la versión disponible para los usuarios.
+
+\textbf{Consideraciones de infraestructura.} La arquitectura de despliegue seleccionada proporciona una base para la evolución independiente de los componentes del sistema, permitiendo realizar actualizaciones sobre la interfaz, los servicios REST y el modelo de aprendizaje automático. Sin embargo, el rendimiento del sistema depende de los recursos computacionales disponibles en las plataformas de alojamiento, especialmente durante la ejecución de los procesos de generación adaptativa.
+
+En particular, los tiempos de respuesta pueden verse afectados por la inicialización del servicio backend, las dimensiones de los mapas solicitados y la cantidad de candidatos generados durante cada solicitud. Estos factores son relevantes para la evaluación del rendimiento y la identificación de futuras oportunidades de optimización de la aplicación.
+
+La evaluación de los tiempos de respuesta y los resultados de las pruebas realizadas se presentan en el Capítulo~\ref{cap:06_pruebas_validacion}.
 
 \FloatBarrier
 
@@ -257,11 +217,11 @@ La evaluación de los tiempos de respuesta y los resultados de las pruebas reali
 
 El desarrollo de Rhyzome se fundamenta en la integración de tecnologías orientadas al desarrollo web, la generación procedural de contenido, el aprendizaje automático y la administración de servicios en la nube.
 
-La selección de estas tecnologías se realizó considerando criterios de compatibilidad, modularidad, facilidad de integración, mantenimiento y disponibilidad de herramientas para el desarrollo del prototipo.
+La selección de estas tecnologías se realizó considerando criterios de compatibilidad, modularidad, facilidad de integración, mantenimiento y disponibilidad de herramientas para el desarrollo de la aplicación.
 
 La arquitectura tecnológica permite separar las responsabilidades de presentación, procesamiento, persistencia de información e inferencia de los modelos de aprendizaje automático.
 
-\subsection{Stack tecnológico}
+\subsection{Stack tecnológico y herramientas de soporte}
 
 La Tabla~\ref{tab:stack_tecnologico} presenta las principales tecnologías y frameworks utilizados en la implementación de Rhyzome, identificando su categoría y responsabilidad dentro del sistema.
 
@@ -271,16 +231,16 @@ La Tabla~\ref{tab:stack_tecnologico} presenta las principales tecnologías y fra
 	\caption{Tecnologías y frameworks utilizados en Rhyzome}
 	\label{tab:stack_tecnologico}
 	
-	\renewcommand{\arraystretch}{1.5}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{2.8cm}|
-			>{\raggedright\arraybackslash}p{2.8cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{2.8cm}|
+			L{2.8cm}|
+			Y|
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Tecnología} &
 		\textbf{Categoría} &
 		\textbf{Responsabilidad} \\
@@ -335,11 +295,10 @@ La Tabla~\ref{tab:stack_tecnologico} presenta las principales tecnologías y fra
 		
 		\hline
 		
-		\textbf{SciPy} &
-		Computación científica &
-		Apoyo al procesamiento numérico y análisis de características estructurales. \\
-		
-		\hline
+		\textbf{Pandas} & Procesamiento de datos & Preparación de las características de entrada del clasificador. \\ \hline
+		\textbf{Flask-Cors} & Comunicación web & Configuración de CORS. \\ \hline
+		\textbf{Gunicorn} & Servidor WSGI & Ejecución del backend en producción. \\ \hline
+		\textbf{Python-dotenv} & Configuración & Carga de variables de entorno. \\ \hline
 		
 		\textbf{Scikit-learn} &
 		Aprendizaje automático &
@@ -367,16 +326,10 @@ La Tabla~\ref{tab:stack_tecnologico} presenta las principales tecnologías y fra
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Las tecnologías presentadas corresponden al stack tecnológico de Rhyzome y se encuentran agrupadas de acuerdo con su responsabilidad dentro de la arquitectura del sistema.
-	
+	\notatabla{Las tecnologías presentadas corresponden al stack tecnológico de Rhyzome y se encuentran agrupadas de acuerdo con su responsabilidad dentro de la arquitectura del sistema.}
 \end{table}
 
-\FloatBarrier
-
-\subsection{Herramientas de desarrollo y soporte}
+\textbf{Herramientas de desarrollo y soporte.}
 
 Además de las tecnologías utilizadas en la implementación del sistema, el proyecto incorpora herramientas de soporte orientadas al control de versiones, la automatización de pruebas, el despliegue y la gestión del desarrollo.
 
@@ -388,16 +341,16 @@ La Tabla~\ref{tab:herramientas_soporte} presenta las herramientas que respaldan 
 	\caption{Herramientas de desarrollo y soporte de Rhyzome}
 	\label{tab:herramientas_soporte}
 	
-	\renewcommand{\arraystretch}{1.5}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{2.8cm}|
-			>{\raggedright\arraybackslash}p{2.8cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{2.8cm}|
+			L{2.8cm}|
+			Y|
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Herramienta} &
 		\textbf{Categoría} &
 		\textbf{Responsabilidad} \\
@@ -466,14 +419,8 @@ La Tabla~\ref{tab:herramientas_soporte} presenta las herramientas que respaldan 
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Las herramientas de soporte contribuyen a la trazabilidad, verificación, documentación y mantenimiento del proyecto durante su ciclo de desarrollo.
-	
+	\notatabla{Las herramientas de soporte contribuyen a la trazabilidad, verificación, documentación y mantenimiento del proyecto durante su ciclo de desarrollo.}
 \end{table}
-
-\FloatBarrier
 
 \subsection{Justificación de la selección tecnológica}
 
@@ -481,19 +428,15 @@ La selección de las tecnologías utilizadas en Rhyzome responde a las necesidad
 
 \subsubsection{Tecnologías de frontend}
 
-React fue seleccionado por su enfoque basado en componentes reutilizables, el cual facilita la construcción de interfaces modulares y la separación de responsabilidades visuales.
-
-Su integración con Vite y Tailwind CSS permite disponer de un entorno de desarrollo orientado a la construcción de interfaces web interactivas y al mantenimiento de una estructura visual consistente.
+React fue seleccionado por su enfoque basado en componentes reutilizables, el cual facilita la construcción de interfaces modulares y la separación de responsabilidades visuales. Su integración con Vite y Tailwind CSS permite disponer de un entorno de desarrollo orientado a la construcción de interfaces web interactivas y al mantenimiento de una estructura visual consistente.
 
 \subsubsection{Tecnologías de backend}
 
-Python fue seleccionado debido a su ecosistema de bibliotecas orientadas al procesamiento numérico, la generación procedural y el aprendizaje automático.
-
-Flask proporciona una estructura flexible para la implementación de servicios REST, permitiendo organizar las funcionalidades del backend mediante módulos y mantener separada la lógica de procesamiento de la interfaz de usuario.
+Python fue seleccionado debido a su ecosistema de bibliotecas orientadas al procesamiento numérico, la generación procedural y el aprendizaje automático. Flask proporciona una estructura flexible para la implementación de servicios REST, permitiendo organizar las funcionalidades del backend mediante módulos y mantener separada la lógica de procesamiento de la interfaz de usuario.
 
 \subsubsection{Generación procedural y aprendizaje automático}
 
-NumPy y SciPy proporcionan herramientas para el procesamiento de matrices y el análisis numérico de las estructuras generadas por los algoritmos procedurales.
+NumPy y Pandas proporcionan herramientas para el procesamiento de matrices y el análisis numérico de las estructuras generadas por los algoritmos procedurales.
 
 Scikit-learn permite integrar modelos de clasificación supervisada dentro del proceso de generación adaptativa, mientras que Joblib facilita la serialización y carga de los modelos entrenados.
 
@@ -501,17 +444,15 @@ La utilización de estas tecnologías permite integrar la generación procedural
 
 \subsubsection{Autenticación y persistencia}
 
-Supabase fue seleccionado como servicio externo para la administración de usuarios, sesiones y persistencia de información.
-
-La integración con PostgreSQL permite gestionar los datos asociados a los usuarios y los mapas almacenados, reduciendo la necesidad de implementar desde cero un servicio independiente de administración de datos.
+Supabase fue seleccionado como servicio externo para la administración de usuarios, sesiones y persistencia de información. La integración con PostgreSQL permite gestionar los datos asociados a los usuarios y los mapas almacenados, reduciendo la necesidad de implementar desde cero un servicio independiente de administración de datos.
 
 \subsubsection{Despliegue y aseguramiento de la calidad}
 
-La utilización de Vercel y Render permite mantener separados los ambientes de alojamiento del frontend y backend.
+La utilización de Vercel y Render permite mantener separados los ambientes de alojamiento del frontend y backend. GitHub Actions, Pytest y Vitest complementan esta arquitectura mediante mecanismos de integración continua y validación automatizada, contribuyendo a la detección de errores y al mantenimiento del código fuente.
 
-GitHub Actions, Pytest y Vitest complementan esta arquitectura mediante mecanismos de integración continua y validación automatizada, contribuyendo a la detección de errores y al mantenimiento del código fuente.
+En conjunto, las tecnologías seleccionadas proporcionan una base modular para el desarrollo de la aplicación, facilitando la integración de sus componentes y permitiendo su evolución de acuerdo con las necesidades identificadas durante el proyecto.
 
-En conjunto, las tecnologías seleccionadas proporcionan una base modular para el desarrollo del prototipo, facilitando la integración de sus componentes y permitiendo su evolución de acuerdo con las necesidades identificadas durante el proyecto.
+\FloatBarrier
 
 \section{Diseño de la interfaz de usuario}
 \label{sec:diseno_interfaz_usuario}
@@ -556,22 +497,19 @@ Las interfaces públicas permiten realizar operaciones de autenticación, regist
 
 La Figura~\ref{fig:navegacion_interfaz} representa la organización funcional de las interfaces y las relaciones de navegación existentes entre ellas.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
-	\includegraphics[width=\textwidth]{imagenes/navegacion.png}
 	\caption{Arquitectura de navegación de Rhyzome V2}
 	\label{fig:navegacion_interfaz}
+	\includegraphics[width=0.95\linewidth,height=0.55\textheight,keepaspectratio]{imagenes/navegacion.png}
+	\notatabla{Elaboración propia.}
 \end{figure}
 
-\FloatBarrier
-
-Como se observa en la figura, el acceso a las funcionalidades principales se encuentra condicionado por la existencia de una sesión válida.
-
-Una vez autenticado, el usuario puede acceder al panel principal de generación y consultar los mapas almacenados.
+Como se observa en la figura, el acceso a las funcionalidades principales se encuentra condicionado por la existencia de una sesión válida. Una vez autenticado, el usuario puede acceder al panel principal de generación y consultar los mapas almacenados.
 
 Esta organización permite diferenciar las operaciones relacionadas con la administración de usuarios de aquellas orientadas a la generación, visualización y gestión de mapas procedurales.
 
-\subsection{Criterios y decisiones de diseño}
+\subsection{Criterios de diseño y evolución de la interfaz}
 
 El diseño de la interfaz de Rhyzome consideró criterios orientados a facilitar la interacción, mantener la consistencia visual y organizar las funcionalidades de acuerdo con las tareas realizadas por el usuario.
 
@@ -583,15 +521,15 @@ La Tabla~\ref{tab:criterios_diseno_interfaz} presenta los principales criterios 
 	\caption{Criterios de diseño de la interfaz de Rhyzome}
 	\label{tab:criterios_diseno_interfaz}
 	
-	\renewcommand{\arraystretch}{1.5}
+	\estilotabla
 	
 	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{3.5cm}|
-			>{\raggedright\arraybackslash}X|
+			|L{3.5cm}|
+			Y|
 		}
 		\hline
 		
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Criterio} &
 		\textbf{Aplicación en Rhyzome} \\
 		
@@ -639,40 +577,35 @@ La Tabla~\ref{tab:criterios_diseno_interfaz} presenta los principales criterios 
 		
 	\end{tabularx}
 	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} Los criterios descritos corresponden a decisiones de diseño aplicadas durante el desarrollo incremental de la interfaz de Rhyzome.
-	
+	\notatabla{Los criterios descritos corresponden a decisiones de diseño aplicadas durante el desarrollo incremental de la interfaz de Rhyzome.}
 \end{table}
 
-\FloatBarrier
+La aplicación de estos criterios busca reducir la complejidad de interacción con los algoritmos de generación procedural y el componente inteligente. Asimismo, la separación de las funcionalidades permite organizar la experiencia de usuario alrededor de las principales tareas del sistema, evitando que los detalles técnicos de implementación interfieran directamente con el proceso de generación de mapas.
 
-La aplicación de estos criterios busca reducir la complejidad de interacción con los algoritmos de generación procedural y el componente inteligente.
-
-Asimismo, la separación de las funcionalidades permite organizar la experiencia de usuario alrededor de las principales tareas del sistema, evitando que los detalles técnicos de implementación interfieran directamente con el proceso de generación de mapas.
-
-\subsection{Interfaz definitiva del prototipo}
+\textbf{Evolución de la interfaz.}
 \label{subsec:resultados_diseno_interfaz}
+Las Figuras~\ref{fig:interfaz_rhyzome_v1} y~\ref{fig:resultado_final_interfaz} presentan las interfaces inicial y definitiva. En V1 los parámetros y los indicadores de evaluación se concentran en el panel lateral.
 
-La interfaz de usuario de Rhyzome integra las funcionalidades de configuración, generación procedural, visualización, evaluación, almacenamiento y exportación de mapas dentro de un entorno web unificado.
-
-El diseño presenta una organización funcional orientada a facilitar la interacción con los algoritmos de generación
-procedural y el componente de aprendizaje automático, permitiendo configurar las características de los escenarios
-sin requerir conocimientos sobre su implementación interna.
-
-La representación gráfica de los mapas utiliza elementos visuales asociados a los diferentes tipos de terreno, permitiendo identificar las características y estructuras que conforman cada escenario generado.
-
-La Figura~\ref{fig:resultado_final_interfaz} presenta la interfaz correspondiente a la versión definitiva del prototipo Rhyzome.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
-	\includegraphics[width=\textwidth]{imagenes/mazmorra.png}
-	\caption{Interfaz definitiva del prototipo Rhyzome}
-	\label{fig:resultado_final_interfaz}
+	\caption{Interfaz inicial de Rhyzome V1}
+	\label{fig:interfaz_rhyzome_v1}
+	\includegraphics[width=\linewidth,height=.45\textheight,keepaspectratio]{imagenes/Interfaces/interfaz_v1.png}
+	\notatabla{Elaboración propia.}
 \end{figure}
 
-El dashboard reúne los controles de terreno, dimensiones, complejidad y semilla, el área de visualización del mapa y las opciones de consulta de métricas, almacenamiento y exportación JSON y PNG. Los criterios de diseño se recogen en la Tabla~\ref{tab:criterios_diseno_interfaz}; la comprobación funcional corresponde al Capítulo~\ref{cap:06_pruebas_validacion}.
+En V2 se separan la generación y las métricas mediante pestañas, se simplifica la selección del algoritmo mediante una recomendación por terreno y se amplía la representación visual con objetos y una leyenda diferenciada. Se mantienen las opciones de almacenamiento y exportación JSON y PNG.
+
+\begin{figure}[!htbp]
+	\centering
+	\caption{Interfaz definitiva de Rhyzome V2}
+	\label{fig:resultado_final_interfaz}
+	\label{fig:interfaz_rhyzome_v2}
+	\includegraphics[width=\linewidth,height=.45\textheight,keepaspectratio]{imagenes/Interfaces/interfaz_v2.png}
+	\notatabla{Elaboración propia.}
+\end{figure}
+
+Las capturas corresponden a configuraciones distintas de mazmorra; evidencian cambios visuales y funcionales, no una comparación controlada de rendimiento o usabilidad. La validación funcional se presenta en el Capítulo~\ref{cap:06_pruebas_validacion}.
 
 \FloatBarrier
 
@@ -684,141 +617,81 @@ El dashboard reúne los controles de terreno, dimensiones, complejidad y semilla
 
 La generación adaptativa integra la construcción procedural de mapas con la clasificación de complejidad mediante aprendizaje automático. El servicio de generación coordina la evaluación de los candidatos y selecciona el escenario que mejor se ajusta a la solicitud del usuario.
 
-La Figura~\ref{fig:integracion_modelo_ia} presenta el diagrama de secuencia de este proceso. A diferencia del flujo funcional de la Figura~\ref{fig:flujo_funcional}, esta representación describe los intercambios entre los componentes de software durante una solicitud de generación.
+La Figura~\ref{fig:integracion_modelo_ia} presenta el diagrama de secuencia de este proceso. A diferencia del flujo funcional de la Figura~\ref{fig:flujo_generacion}, esta representación describe los intercambios entre los componentes de software durante una solicitud de generación.
+
+La API REST recibe y valida los parámetros de generación. El servicio adaptativo coordina la construcción de los mapas candidatos mediante el algoritmo procedural correspondiente al terreno seleccionado. Para cada candidato se extraen sus características, se estima su complejidad mediante el clasificador compartido V2 y se realiza la evaluación estructural. La selección considera los resultados obtenidos dentro del límite de intentos configurado. La respuesta se entrega en formato JSON e incluye el mapa seleccionado, su clasificación y sus métricas estructurales.
+
+\subsubsection{Formalización del mecanismo de selección}
+\label{subsubsec:formalizacion_seleccion}
+
+Sea el conjunto de candidatos:
+\begin{equation}
+	\mathcal{M}=\{M_1,\ldots,M_N\},\qquad 1\leq N\leq 50.
+	\label{eq:conjunto_candidatos}
+\end{equation}
+El valor predeterminado de $N$ es 10. Las semillas se asignan mediante $s_i=s_0+i-1$, respetando el rango permitido de enteros entre cero y $2^{31}-1$. Para cada candidato, el clasificador estima la clase $\hat c_i$ y la probabilidad de la clase solicitada $c^*$ a partir del vector de ocho características $\mathbf{x}_i$:
+\begin{equation}
+	p_i=P_{\theta}(y=c^*\mid\mathbf{x}_i).
+	\label{eq:probabilidad_clase_objetivo}
+\end{equation}
+Se define el indicador de coincidencia:
+\begin{equation}
+	m_i=\begin{cases}1,&\hat c_i=c^*,\\0,&\hat c_i\neq c^*.\end{cases}
+\end{equation}
+La selección utiliza un orden lexicográfico que prioriza la coincidencia de clase y posteriormente la probabilidad objetivo:
+\begin{equation}
+	i^*=\min\left(\underset{1\leq i\leq N}{\operatorname{arg\,max}}_{\mathrm{lex}}(m_i,p_i)\right),\qquad M^*=M_{i^*}.
+	\label{eq:seleccion_mapa}
+\end{equation}
+El mínimo conserva el primer candidato en caso de empate exacto. Si ninguno coincide con la clase solicitada, se selecciona el de mayor probabilidad objetivo. Las métricas estructurales acompañan la respuesta, pero no constituyen un criterio adicional de ordenamiento en el servicio adaptativo V2. Por tanto, no se garantiza una coincidencia exacta en todas las solicitudes.
 
 \FloatBarrier
 
 \begin{landscape}
 	\begin{figure}[H]
 		\centering
+		\caption{Diagrama de secuencia de integración del modelo de IA en Rhyzome}
+		\label{fig:integracion_modelo_ia}
 		\includegraphics[
 		width=\linewidth,
 		height=0.78\vsize,
 		keepaspectratio
 		]{imagenes/integracion_modelo_ia.png}
-		\caption{Diagrama de secuencia de integración del modelo de IA en Rhyzome}
-		\label{fig:integracion_modelo_ia}
+		\notatabla{Elaboración propia.}
 	\end{figure}
 \end{landscape}
 
-\FloatBarrier
-
-La API REST recibe y valida los parámetros de generación. El servicio adaptativo coordina la construcción de los mapas candidatos mediante el algoritmo procedural correspondiente al terreno seleccionado. Para cada candidato se extraen sus características, se estima su complejidad mediante el clasificador correspondiente y se realiza la evaluación estructural. La selección considera los resultados obtenidos dentro del límite de intentos configurado. La respuesta se entrega en formato JSON e incluye el mapa seleccionado, su clasificación y sus métricas estructurales.
-
-\subsubsection{Formalización del mecanismo de selección}
-\label{subsubsec:formalizacion_seleccion}
-
-El mecanismo de selección es el componente de la generación adaptativa encargado de comparar los mapas candidatos producidos por los algoritmos procedurales, con el propósito de identificar el escenario que mejor se ajusta al nivel de complejidad solicitado por el usuario. Para ello, integra los resultados de la clasificación mediante aprendizaje automático y la evaluación de las características estructurales de cada mapa. La siguiente formalización matemática describe los elementos que intervienen en este proceso, la estimación de la probabilidad de pertenencia a la clase objetivo y la representación conceptual del criterio utilizado para seleccionar el mapa resultante.
-
-Sea $\mathcal{M}$ el conjunto de mapas candidatos obtenidos durante una solicitud de generación:
-
-\begin{equation}
-	\mathcal{M} = \{M_1,M_2,\ldots,M_n\}
-	\label{eq:conjunto_candidatos}
-\end{equation}
-
-En esta expresión, $n$ representa la cantidad de candidatos considerados durante el proceso de generación adaptativa. Para cada mapa candidato se obtiene su representación numérica, su clasificación de complejidad y los resultados de evaluación estructural. A partir de su vector de características, el modelo de aprendizaje automático proporciona una estimación de la probabilidad de pertenencia a la clase de complejidad solicitada por el usuario, expresada mediante:
-
-\begin{equation}
-	p_i = P_{\theta}(y=c^{*}\mid\mathbf{x}_i)
-	\label{eq:probabilidad_clase_objetivo}
-\end{equation}
-
-Los términos de la expresión se definen de la siguiente manera:
-
-\begin{itemize}
-	
-	\item $c^{*}$ representa la clase de complejidad solicitada por el usuario.
-	
-	\item $\mathbf{x}_i$ corresponde al vector de características del mapa candidato $M_i$.
-	
-	\item $p_i$ representa la probabilidad estimada de pertenencia a la clase objetivo.
-	
-	\item $\theta$ representa los parámetros del modelo de aprendizaje automático entrenado.
-	
-	\item $y$ representa la variable asociada a la clase de complejidad.
-	
-\end{itemize}
-
-La estrategia de selección utiliza la coincidencia entre la clase predicha y la clase objetivo, las probabilidades proporcionadas por el modelo y los resultados de evaluación estructural. Estos elementos permiten establecer criterios de preferencia entre los diferentes escenarios candidatos. Como representación conceptual, la selección del mapa resultante puede expresarse mediante:
-
-\begin{equation}
-	M^{*} =
-	\underset{M_i \in \mathcal{M}}{\operatorname{arg\,max}}
-	\; S(M_i,c^{*})
-	\label{eq:seleccion_mapa}
-\end{equation}
-
-En esta expresión, $S$ representa el criterio de selección utilizado para comparar los escenarios candidatos y $M^{*}$ corresponde al mapa seleccionado. Esta expresión constituye una abstracción del mecanismo de selección y no implica necesariamente la utilización de una suma ponderada de métricas.
-
-Cuando los candidatos no coinciden exactamente con la complejidad solicitada, el mecanismo de selección identifica el escenario disponible que presenta las condiciones más favorables de acuerdo con los criterios establecidos. Por consiguiente, la generación adaptativa se orienta a mejorar la correspondencia entre las características solicitadas y el escenario obtenido, sin garantizar una coincidencia absoluta en todas las solicitudes.
-
-\subsection{Gestión de los modelos en producción}
+\subsection{Gestión del modelo y decisiones técnicas de integración}
 \label{subsec:gestion_modelos_produccion}
-El entrenamiento de los modelos de aprendizaje automático se realiza fuera del entorno de producción, separando la experimentación de la inferencia ejecutada por la aplicación. El backend carga artefactos serializados mediante Joblib y ejecuta la inferencia con scikit-learn \parencite{pedregosa2011}. La Tabla~\ref{tab:gestion_modelos_ia} identifica los artefactos, módulos y servicios documentados para la integración del componente inteligente.
-
-\begin{table}[htbp]
-	\centering
-	
-	\caption{Elementos técnicos de integración del modelo de IA}
-	\label{tab:gestion_modelos_ia}
-	
-	\renewcommand{\arraystretch}{1.5}
-	
-	\begin{tabularx}{\textwidth}{
-			|>{\raggedright\arraybackslash}p{5.5cm}|
-			>{\raggedright\arraybackslash}X|
-		}
-		\hline
-		
-		\rowcolor{gray!15}
-		\textbf{Elemento} &
-		\textbf{Responsabilidad o justificación} \\
-		\hline
-		
-		\texttt{best\_\allowbreak cellular.joblib} &
-		Clasificador de complejidad para mapas generados mediante Autómatas Celulares. \\
-		\hline
-		
-		\texttt{best\_\allowbreak perlin.joblib} &
-		Clasificador de complejidad para mapas generados mediante Perlin Noise. \\
-		\hline
-		
-		\texttt{feature\_\allowbreak config.json} &
-		Configuración del orden de las características de entrada y la codificación de las clases. \\
-		\hline
-		
-		\texttt{experiment\_\allowbreak manifest.json} &
-		Registro de la selección de los modelos obtenidos durante el proceso experimental. \\
-		\hline
-		
-		\texttt{adaptive\_\allowbreak generator\_\allowbreak ml.py} &
-		Coordinación de la generación de candidatos, inferencia y selección adaptativa de mapas. \\
-		\hline
-		
-		\texttt{evaluation\_\allowbreak metrics.py} &
-		Cálculo de las métricas utilizadas para la evaluación estructural de los mapas. \\
-		\hline
-		
-		\texttt{/api/maps/\allowbreak generate-adaptive} &
-		Endpoint REST responsable de atender las solicitudes de generación adaptativa. \\
-		\hline
-		
-	\end{tabularx}
-	
-	\par\smallskip
-	\raggedright
-	
-	\textit{Nota.} La tabla presenta los artefactos, módulos de software y servicios REST asociados con la integración del componente de aprendizaje automático en Rhyzome.
-	
-\end{table}
-
-\FloatBarrier
-
-\subsection{Decisiones técnicas de integración}
 \label{subsec:decisiones_integracion_ia}
 
-La actualización de modelos requiere conservar el orden de las características, la codificación de clases y la compatibilidad de las dependencias con el entorno de entrenamiento. No se realiza entrenamiento continuo durante las solicitudes. La selección experimental se documenta en el Capítulo~\ref{cap:04_modelo_ia} y la validación funcional en el Capítulo~\ref{cap:06_pruebas_validacion}.
+El entrenamiento se realiza fuera del flujo de solicitudes. El adaptador V2 carga mediante Joblib un único clasificador compartido por Perlin y autómatas celulares, utilizando scikit-learn \parencite{pedregosa2011}. La carga se conserva en caché por proceso mediante \texttt{lru\_cache(maxsize=1)}. No se realiza reentrenamiento durante la generación.
+
+La matriz de colisión V2 emplea cero para celdas transitables y uno para obstáculos; el adaptador invierte esta codificación para el extractor de características. Las ocho entradas son \path{floor_ratio}, \path{n_regions}, \path{largest_region_ratio}, \path{edge_density}, \path{row_entropy}, \path{col_entropy}, \path{local_variance} y \path{perimeter_area_ratio}. El adaptador conserva su orden y valida que los valores sean finitos. Las clases bajo, medio y alto se codifican como 0, 1 y 2, respectivamente.
+
+La Tabla~\ref{tab:gestion_modelos_ia} identifica los componentes utilizados en V2.
+\begin{table}[htbp]
+	\centering
+	\caption{Elementos técnicos de integración del modelo de IA}
+	\label{tab:gestion_modelos_ia}
+	\estilotabla
+	\begin{tabularx}{\textwidth}{|L{5cm}|Y|}
+		\hline
+		\encabezadotabla
+		\textbf{Elemento} & \textbf{Responsabilidad} \\ \hline
+		\path{best_model_v2.joblib} & Artefacto del clasificador compartido. \\ \hline
+		\path{ml_adapter.py} & Conversión de colisión, preparación de entradas, carga e inferencia. \\ \hline
+		\path{feature_extractor.py} & Extracción de características. \\ \hline
+		\path{adaptive_service.py} & Generación, comparación y selección de candidatos. \\ \hline
+		\path{map_service.py} & Servicio de generación reutilizado por el flujo adaptativo. \\ \hline
+		\path{metrics.py} & Módulo V2 de evaluación estructural. \\ \hline
+	\end{tabularx}
+	\notatabla{Elaboración propia a partir de los archivos de la rama master del backend.}
+\end{table}
+
+El artefacto se encuentra en \path{application/v2/experiments/results/ml_v2/best_model_v2.joblib}. Los modelos especializados \path{best_perlin.joblib} y \path{best_cellular.joblib}, junto con sus archivos de configuración y manifiesto, permanecen como antecedentes de la implementación anterior; no son cargados por el adaptador V2 analizado.
+
+La respuesta adaptativa registra las semillas, intentos, clases predichas, probabilidades objetivo, coincidencias y tiempo de ejecución. El modo informado por el servicio es \path{experimental_v2}; el campo \path{compatibility_validated} se devuelve como falso, por lo que no constituye evidencia de una validación de compatibilidad. La actualización del modelo requiere preservar el contrato de características y clases y verificar las dependencias y las pruebas de regresión. El proceso experimental se desarrolla en el Capítulo~\ref{cap:04_modelo_ia} y la validación funcional en el Capítulo~\ref{cap:06_pruebas_validacion}.
 
 \FloatBarrier
 
@@ -832,4 +705,4 @@ La autenticación se apoya en Supabase Auth y la navegación privada requiere un
 La separación del frontend en Vercel y del procesamiento en Render permite administrar ambos servicios de forma independiente. El costo de generación depende de las dimensiones, la cantidad de candidatos y la extracción de características. La reutilización de modelos cargados evita repetir su deserialización. La inicialización del servicio en Render puede afectar la latencia. No se afirma una capacidad de escalamiento determinada sin pruebas de carga; los resultados de rendimiento se abordan en el Capítulo~\ref{cap:06_pruebas_validacion}.
 
 \subsection{Mantenimiento y evolución}
-Los repositorios de frontend y backend se gestionan mediante GitHub. GitHub Actions ejecuta pruebas automatizadas y genera reportes; la publicación del backend requiere activación manual. El mantenimiento contempla el control de versiones de dependencias, artefactos de aprendizaje automático y contratos REST. Los cambios en características o algoritmos requieren evaluar su compatibilidad con los modelos entrenados y ejecutar pruebas de regresión antes del despliegue.
+Los repositorios de \href{https://github.com/s4bb4k/Rhyzome-Front}{frontend} y \href{https://github.com/s4bb4k/Rhyzome-Back}{backend} se gestionan mediante GitHub. Las ramas de trabajo son \texttt{develop}, \texttt{release} y \texttt{master}, destinadas al desarrollo, estabilización y consolidación de versiones. Para consultar el código estable se dispone de las ramas \href{https://github.com/s4bb4k/Rhyzome-Front/tree/master}{master del frontend} y \href{https://github.com/s4bb4k/Rhyzome-Back/tree/master}{master del backend}. GitHub Actions ejecuta pruebas automatizadas y genera reportes; la publicación del backend requiere activación manual. El mantenimiento contempla el control de versiones de dependencias, artefactos de aprendizaje automático y contratos REST. Los cambios en características o algoritmos requieren evaluar su compatibilidad con los modelos entrenados y ejecutar pruebas de regresión antes del despliegue.

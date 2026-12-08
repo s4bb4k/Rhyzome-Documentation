@@ -1,105 +1,300 @@
+
 \chapter{Despliegue y documentación}
 \label{chap:despliegue_documentacion}
 
-\FloatBarrier
+Este capítulo presenta los ambientes de despliegue de Rhyzome, 
+las actividades de verificación de su funcionamiento y los 
+documentos elaborados para facilitar la instalación, utilización 
+y mantenimiento de la versión V2 de la aplicación.
 
+Con el propósito de evitar la duplicación de información y 
+facilitar la consulta de los procedimientos técnicos y funcionales, 
+la documentación detallada se organizó en tres manuales 
+independientes, complementados con material demostrativo.
+
+\section{Ambientes de despliegue}
+\label{sec:ambientes_despliegue}
+
+La implementación de Rhyzome comprende un entorno de desarrollo 
+local y un entorno de despliegue en la nube. Esta distribución 
+permite realizar actividades de desarrollo, integración y pruebas 
+antes de publicar los componentes de la aplicación.
+
+El despliegue se realizó mediante servicios independientes para 
+el frontend, el backend y la gestión de autenticación y 
+persistencia, de acuerdo con la arquitectura descrita en el 
+Capítulo~\ref{cap:03_diseno_arquitectura}.
+
+La Tabla~\ref{tab:ambientes_despliegue} presenta los ambientes 
+y servicios utilizados en la versión V2 de Rhyzome.
+
+\begin{table}[!htbp]
+	\centering
+	\estilotabla
+	\caption{Ambientes y servicios de despliegue de Rhyzome}
+	\label{tab:ambientes_despliegue}
+	
+	\begin{tabularx}{\textwidth}{|L{3cm}|L{3.2cm}|Y|}
+		\hline
+		\encabezadotabla
+		\textbf{Ambiente o componente} &
+		\textbf{Tecnología o servicio} &
+		\textbf{Propósito} \\ \hline
+		
+		Desarrollo local &
+		Python, Flask, React y Vite &
+		Desarrollo, configuración, integración y ejecución 
+		de pruebas locales. \\ \hline
+		
+		Backend en la nube &
+		Render &
+		Ejecución de los servicios de la API, los algoritmos 
+		de generación procedural y el componente de 
+		aprendizaje automático. \\ \hline
+		
+		Frontend en la nube &
+		Vercel &
+		Publicación de la interfaz web y acceso a las 
+		funcionalidades de la aplicación. \\ \hline
+		
+		Servicios de autenticación y datos &
+		Supabase &
+		Gestión de usuarios, autenticación y persistencia 
+		de los mapas almacenados. \\ \hline
+		
+	\end{tabularx}
+	
+	\notatabla{Elaboración propia a partir de la arquitectura 
+		y los servicios utilizados en la versión V2 de Rhyzome.}
+\end{table}
+
+\textbf{Entorno local.} Se utiliza para la implementación 
+de funcionalidades, la configuración de dependencias y la 
+ejecución de pruebas sobre los componentes del frontend y 
+del backend.
+
+\textbf{Entorno en la nube.} Permite acceder a la aplicación 
+mediante un navegador web, sin requerir la instalación local 
+de sus componentes. El frontend consume los servicios de 
+la API desplegada en Render y utiliza los servicios de 
+Supabase para la autenticación y persistencia de información.
+
+Los componentes desplegados pueden consultarse mediante 
+los siguientes enlaces:
+
+\begin{itemize}
+	\item Aplicación web: 
+	\url{https://rhyzome-front-lilac.vercel.app/}.
+	
+	\item Servicio backend: 
+	\url{https://rhyzome-back.onrender.com/api/health}.
+\end{itemize}
+
+Los requisitos, dependencias, variables de entorno y 
+procedimientos de configuración se encuentran documentados 
+en el manual de instalación y configuración presentado 
+en la Sección~\ref{sec:manual_instalacion_configuracion}.
+
+\section{Verificación del despliegue}
+\label{sec:verificacion_despliegue}
+
+La verificación del despliegue tuvo como propósito comprobar 
+el funcionamiento de los componentes de Rhyzome y su 
+integración en el entorno publicado.
+
+Para ello, se utilizaron las evidencias de las pruebas 
+funcionales, de integración y de rendimiento documentadas 
+en el Capítulo~\ref{cap:06_pruebas_validacion}, evitando 
+duplicar los resultados y registros de ejecución.
+
+La Tabla~\ref{tab:verificacion_despliegue} presenta los 
+principales aspectos considerados durante la verificación.
+
+\begin{table}[!htbp]
+	\centering
+	\estilotabla
+	\caption{Aspectos considerados en la verificación del despliegue}
+	\label{tab:verificacion_despliegue}
+	
+	\begin{tabularx}{\textwidth}{|L{3.5cm}|Y|}
+		\hline
+		\encabezadotabla
+		\textbf{Aspecto} &
+		\textbf{Verificación realizada} \\ \hline
+		
+		Disponibilidad del frontend &
+		Acceso a la interfaz web publicada en Vercel. \\ \hline
+		
+		Disponibilidad del backend &
+		Consulta del servicio de estado de la API desplegada 
+		en Render. \\ \hline
+		
+		Comunicación entre componentes &
+		Envío de solicitudes desde el frontend y procesamiento 
+		de las respuestas proporcionadas por el backend. \\ \hline
+		
+		Autenticación &
+		Acceso a las funcionalidades de la aplicación mediante 
+		los mecanismos de autenticación implementados. \\ \hline
+		
+		Generación procedural &
+		Ejecución de solicitudes de generación de mapas y 
+		visualización de los resultados obtenidos. \\ \hline
+		
+		Componente inteligente &
+		Ejecución de la generación adaptativa mediante la 
+		clasificación de complejidad y selección de mapas 
+		candidatos. \\ \hline
+		
+		Persistencia &
+		Almacenamiento y consulta de mapas mediante las 
+		funcionalidades disponibles en la aplicación. \\ \hline
+		
+	\end{tabularx}
+	
+	\notatabla{Elaboración propia a partir de las actividades 
+		de validación documentadas en el 
+		Capítulo~\ref{cap:06_pruebas_validacion}.}
+\end{table}
+
+Los resultados de las pruebas respaldan el funcionamiento 
+de los componentes y su integración dentro de los escenarios 
+evaluados. Asimismo, las mediciones de rendimiento permitieron 
+identificar diferencias entre las solicitudes iniciales y las 
+ejecuciones posteriores en el entorno de despliegue.
+
+Estas verificaciones corresponden a las condiciones de 
+ejecución documentadas y no constituyen una garantía de 
+disponibilidad permanente ni de cumplimiento de acuerdos 
+de nivel de servicio.
+
+\FloatBarrier
 
 \section{Manual de instalación y configuración}
 \label{sec:manual_instalacion_configuracion}
 
-Como parte de los entregables del proyecto, se elaboró el Manual de instalación y configuración de Rhyzome, identificado mediante el código RHY-MAN-01, versión 1.0, correspondiente a la versión V2 del sistema.
+Como parte de los entregables del proyecto, se elaboró el 
+Manual de instalación y configuración de Rhyzome, identificado 
+mediante el código RHY-MAN-01, versión 1.0, correspondiente 
+a la versión V2 de la aplicación.
 
-El propósito de este documento es proporcionar las instrucciones necesarias para instalar, configurar y desplegar los componentes del prototipo, facilitando la reproducción del entorno de desarrollo y la puesta en funcionamiento de la aplicación.
+El documento está dirigido principalmente a desarrolladores 
+y responsables técnicos. Su propósito es proporcionar las 
+instrucciones necesarias para instalar, configurar y desplegar 
+los componentes de Rhyzome, facilitando la reproducción 
+del entorno de desarrollo y la puesta en funcionamiento 
+de la aplicación.
 
-El manual está dirigido principalmente a desarrolladores, personal técnico y responsables de la instalación y configuración del sistema. Su contenido comprende:
+\textbf{Contenido del manual.} Comprende los requisitos 
+previos de hardware y software, la instalación y configuración 
+del backend y del frontend, la verificación del entorno local, 
+el despliegue mediante Render y Vercel, la configuración de 
+Supabase y la identificación y solución de problemas frecuentes.
 
-\begin{itemize}
-	\item Requisitos previos de hardware y software.
-	\item Instalación y configuración del backend.
-	\item Instalación y configuración del frontend.
-	\item Verificación del funcionamiento en el entorno local.
-	\item Despliegue del backend en Render.
-	\item Despliegue del frontend en Vercel.
-	\item Configuración de los servicios de Supabase.
-	\item Identificación y solución de problemas frecuentes.
-\end{itemize}
+Este documento contribuye a la reproducibilidad técnica 
+del proyecto mediante la consolidación de los procedimientos 
+necesarios para configurar los componentes de software y 
+los servicios externos utilizados.
 
-Este documento contribuye a la reproducibilidad técnica del proyecto, al consolidar los procedimientos necesarios para configurar los componentes de software y los servicios externos utilizados por Rhyzome.
-
-El manual se presenta como un documento digital independiente y se encuentra referenciado en el Anexo~\ref{anexo_manual_instalacion}.
+El manual se presenta como un documento digital independiente, 
+disponible en el apartado~\ref{anexo:manual_instalacion} 
+del capítulo de anexos.
 
 \section{Manual de usuario}
 \label{sec:manual_usuario}
 
-El Manual de usuario de Rhyzome, identificado mediante el código RHY-MAN-02, versión 1.0, tiene como propósito orientar a los usuarios en la utilización de las funcionalidades disponibles en la versión V2 del prototipo.
+El Manual de usuario de Rhyzome, identificado mediante 
+el código RHY-MAN-02, versión 1.0, tiene como propósito 
+orientar a los usuarios en la utilización de las 
+funcionalidades disponibles en la versión V2 de la aplicación.
 
-El documento describe los procedimientos de interacción con la aplicación mediante explicaciones y recursos visuales que facilitan la comprensión de sus funcionalidades, sin requerir conocimientos previos de programación, generación procedural o aprendizaje automático.
+El documento describe los procedimientos de interacción 
+con el sistema mediante explicaciones y recursos visuales, 
+sin requerir conocimientos previos de programación, 
+generación procedural o aprendizaje automático.
 
-Su alcance comprende las principales operaciones disponibles en el sistema:
+\textbf{Contenido del manual.} Comprende los procedimientos 
+de registro, inicio de sesión y recuperación de contraseña, 
+la navegación por la interfaz, la configuración de los 
+parámetros de generación, la generación procedural y 
+adaptativa de mapas, la interpretación de las métricas 
+y la consulta del historial mediante la sección 
+\textit{Mis Mapas}.
 
-\begin{itemize}
-	\item Registro e inicio de sesión.
-	\item Recuperación de contraseña.
-	\item Navegación por la interfaz de usuario.
-	\item Configuración de los parámetros de generación.
-	\item Generación procedural de mapas.
-	\item Generación adaptativa mediante niveles de complejidad.
-	\item Visualización e interpretación de las métricas asociadas a los mapas generados.
-	\item Consulta del historial de mapas mediante la sección Mis Mapas.
-\end{itemize}
+El manual constituye un recurso de apoyo para la exploración 
+y utilización de las funcionalidades implementadas, 
+facilitando la comprensión de los mecanismos de interacción 
+disponibles en la aplicación.
 
-El manual constituye un recurso de apoyo para la exploración y utilización del prototipo, permitiendo que los usuarios conozcan las funcionalidades implementadas y los mecanismos de interacción disponibles.
-
-El documento se presenta de manera independiente y se encuentra referenciado en el Anexo~\ref{manual_usuario}.
+El documento se presenta de manera independiente y se 
+encuentra disponible en el apartado~\ref{anexo:manual_usuario} 
+del capítulo de anexos.
 
 \section{Manual técnico y de mantenimiento}
 \label{sec:manual_tecnico}
 
-El Manual técnico y de mantenimiento de Rhyzome, identificado mediante el código RHY-MAN-03, versión 1.0, consolida la información técnica necesaria para comprender la implementación, estructura y mantenimiento de la versión V2 del sistema.
+El Manual técnico y de mantenimiento de Rhyzome, identificado 
+mediante el código RHY-MAN-03, versión 1.0, consolida la 
+información necesaria para comprender la implementación, 
+estructura y mantenimiento de la versión V2 de la aplicación.
 
-Este documento está dirigido a desarrolladores y responsables técnicos interesados en comprender, mantener o extender las funcionalidades del prototipo.
+Está dirigido a desarrolladores y responsables técnicos 
+interesados en comprender, mantener o extender las 
+funcionalidades del sistema. A diferencia del manual de 
+instalación y configuración, se centra en la organización 
+interna de la aplicación y en las decisiones técnicas 
+relacionadas con su implementación.
 
-A diferencia del manual de instalación y configuración, que se centra en la puesta en funcionamiento de la aplicación, el manual técnico describe la organización interna del sistema, sus componentes y los mecanismos implementados para garantizar su funcionamiento.
+\textbf{Contenido del manual.} Comprende la arquitectura 
+técnica, la organización del código fuente, los servicios 
+y contratos de comunicación de la API, los algoritmos 
+de generación procedural, la integración del componente 
+de aprendizaje automático, la generación adaptativa, 
+los mecanismos de autenticación y persistencia, la 
+configuración del despliegue, las pruebas automatizadas, 
+el control de versiones y las recomendaciones de mantenimiento.
 
-Su contenido comprende:
+La elaboración de este documento contribuye a la 
+mantenibilidad y continuidad técnica del proyecto, 
+proporcionando una referencia para futuras modificaciones 
+o extensiones de la aplicación.
 
-\begin{itemize}
-	\item Arquitectura técnica del sistema.
-	\item Estructura y organización del código fuente.
-	\item Servicios y contratos de comunicación de la API.
-	\item Algoritmos de generación procedural.
-	\item Integración de los modelos de aprendizaje automático y generación adaptativa.
-	\item Mecanismos de persistencia y autenticación.
-	\item Configuración técnica de los ambientes de despliegue.
-	\item Pruebas automatizadas y control de versiones.
-	\item Procedimientos y recomendaciones de mantenimiento.
-\end{itemize}
-
-La elaboración de este manual contribuye a la mantenibilidad y continuidad técnica del proyecto, facilitando la comprensión de las decisiones de implementación y proporcionando una referencia para futuras modificaciones o extensiones del sistema.
-
-El manual se presenta como un documento digital independiente y se encuentra referenciado en el Anexo~\ref{anexo_manual_tecnico}.
+El manual se presenta como un documento digital independiente, 
+disponible en el apartado~\ref{anexo:manual_tecnico} 
+del capítulo de anexos.
 
 \section{Material demostrativo}
 \label{sec:material_demostrativo}
 
-Como complemento de la documentación técnica y funcional del proyecto, se contempla la incorporación de material audiovisual demostrativo orientado a presentar el funcionamiento de la versión V2 del prototipo Rhyzome.
+Como complemento de la documentación técnica y funcional, 
+se contempla una presentación web interactiva orientada 
+a comunicar los resultados del proyecto y demostrar las 
+funcionalidades implementadas en la versión V2 de Rhyzome.
 
-El propósito de este material es facilitar la comprensión de las funcionalidades implementadas mediante una demostración práctica de la interacción con el sistema.
+El material se plantea mediante tecnologías HTML, CSS 
+y JavaScript, permitiendo organizar la información del 
+proyecto en un formato navegable que facilite su 
+presentación y evaluación académica.
 
-La demostración contempla los siguientes aspectos:
+\textbf{Contenido de la demostración.} Se contempla la 
+presentación del contexto y los objetivos del proyecto, 
+la arquitectura de la aplicación, los mecanismos de 
+generación procedural y adaptativa, el componente de 
+aprendizaje automático, los resultados de validación 
+y los principales entregables desarrollados.
 
-\begin{itemize}
-	\item Acceso a la aplicación desplegada.
-	\item Autenticación de usuarios.
-	\item Configuración de los parámetros de generación.
-	\item Generación procedural de diferentes tipos de terreno.
-	\item Generación adaptativa mediante aprendizaje automático.
-	\item Visualización de mapas y métricas asociadas.
-	\item Consulta del historial de mapas generados.
-\end{itemize}
+La presentación se complementará con una demostración 
+práctica de la aplicación desplegada, incluyendo la 
+configuración de los parámetros de generación, la 
+visualización de mapas y métricas y la consulta de 
+los mapas almacenados.
 
-Este recurso complementa el manual de usuario y permite presentar de manera práctica las capacidades del prototipo desarrollado, facilitando su divulgación y evaluación académica.
+Este recurso complementa los manuales elaborados y 
+facilita la comunicación de los resultados técnicos, 
+funcionales y metodológicos del proyecto.
 
-La referencia de acceso al material audiovisual se incorporará en el Anexo~\ref{anexo_material_demostrativo}.
+La referencia de acceso a la presentación se incorporará 
+en el apartado~\ref{anexo:material_demostrativo} del 
+capítulo de anexos una vez finalizada su publicación.
 
 \FloatBarrier

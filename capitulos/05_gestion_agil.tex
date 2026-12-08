@@ -3,14 +3,14 @@
 
 La gestión de Rhyzome se fundamentó en una adaptación de Scrum al desarrollo individual y académico, mediante planificación iterativa, inspección de resultados y adaptación del trabajo \parencite{schwaber2020}. El proyecto evolucionó desde ClickUp hacia Jira, con Confluence como repositorio documental y GitHub como soporte del control de versiones y la integración continua.
 
-Este capítulo sintetiza la organización del backlog, la planificación, los indicadores de ejecución, las evidencias de seguimiento y las responsabilidades. El análisis cuantitativo comprende los cuatro sprints gestionados en Jira; los tres primeros se encuentran cerrados según los registros consolidados y el cuarto se presenta como escenario de cierre previsto, no como resultado verificado.
+Este capítulo sintetiza la organización del backlog, la planificación, los indicadores de ejecución, las evidencias de seguimiento y las responsabilidades. La consolidación histórica del capítulo de información general comprende registros de ClickUp y Jira, mientras que el análisis de ejecución de este capítulo se limita a trece historias seleccionadas de cuatro sprints gestionados en Jira, con 85 puntos de alcance final. La exportación del backlog incluye además historias históricas migradas; por tanto, los totales de ambos alcances no son directamente comparables ni constituyen una conciliación de las estimaciones históricas.
+
+Los tres primeros sprints se encuentran cerrados según los registros consolidados. El cuarto permanece activo: el informe final ha sido elaborado y se encuentra en revisión académica. Se distinguen los resultados registrados en Jira de las proyecciones condicionadas al cierre formal.
 
 \FloatBarrier
 
 \section{Backlog del producto}
 \label{sec:backlog_producto}
-
-\FloatBarrier
 
 \subsection{Organización del Product Backlog}
 \label{subsec:organizacion_product_backlog}
@@ -20,18 +20,18 @@ El Product Backlog es una lista ordenada y evolutiva del trabajo necesario para 
 La exportación analizada contiene 114 incidencias: nueve épicas, 45 historias y 60 subtareas (Tablas~\ref{tab:composicion_product_backlog} y \ref{tab:epicas_product_backlog}).
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Composición del Product Backlog registrado en Jira}
 	\label{tab:composicion_product_backlog}
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	
+	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}X|
 			>{\centering\arraybackslash}p{2.5cm}|
 			>{\centering\arraybackslash}p{3cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Tipo de incidencia} &
 		\textbf{Cantidad} &
 		\textbf{Porcentaje} \\ \hline
@@ -46,26 +46,22 @@ La exportación analizada contiene 114 incidencias: nueve épicas, 45 historias 
 		\textbf{114} &
 		\textbf{100\%} \\ \hline
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de la exportación de incidencias del proyecto Rhyzome en Jira. Los porcentajes individuales se presentan redondeados.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de la exportación de incidencias del proyecto Rhyzome en Jira. Los porcentajes individuales se presentan redondeados.}
 \end{table}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Distribución de historias de usuario por épica}
 	\label{tab:epicas_product_backlog}
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	
+	
 	\begin{tabularx}{\textwidth}{
 			|>{\centering\arraybackslash}p{1.5cm}|
 			>{\raggedright\arraybackslash}X|
 			>{\centering\arraybackslash}p{2cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{ID} &
 		\textbf{Épica} &
 		\textbf{Historias} \\ \hline
@@ -103,13 +99,9 @@ La exportación analizada contiene 114 incidencias: nueve épicas, 45 historias 
 		\multicolumn{2}{|l|}{\textbf{Total}} &
 		\textbf{45} \\ \hline
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir
+	\notatabla{Elaboración propia a partir
 		de las relaciones jerárquicas registradas
-		en Jira.
-	\end{minipage}
+		en Jira.}
 \end{table}
 
 La cantidad de historias por épica refleja la organización del trabajo, no una medida directa de esfuerzo. Los registros históricos de ClickUp se conservaron como respaldo de la migración selectiva.
@@ -119,25 +111,23 @@ La cantidad de historias por épica refleja la organización del trabajo, no una
 \section{Historias de usuario, criterios de aceptación y DoD}
 \label{sec:historias_usuario_dod}
 
-\FloatBarrier
-
 \subsection{Estructura de las historias de usuario}
 \label{subsec:estructura_historias_usuario}
 
 Las historias se formularon mediante el formato \textit{Como [actor], quiero [necesidad], para [beneficio]}, complementado con criterios de aceptación, validación, DoD y subtareas. La Tabla~\ref{tab:estructura_historias_usuario} resume esta estructura.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Estructura de las historias de usuario en Rhyzome}
 	\label{tab:estructura_historias_usuario}
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	
+	
 	\begin{tabularx}{\textwidth}{
 			|>{\raggedright\arraybackslash}p{4cm}|
 			>{\raggedright\arraybackslash}X|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Elemento} &
 		\textbf{Descripción} \\ \hline
 		Historia de usuario &
@@ -167,21 +157,18 @@ Las historias se formularon mediante el formato \textit{Como [actor], quiero [ne
 		de usuario.
 		\\ \hline
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir del formato
+	\notatabla{Elaboración propia a partir del formato
 		utilizado para documentar las historias de usuario
-		del proyecto Rhyzome en Jira.
-	\end{minipage}
+		del proyecto Rhyzome en Jira.}
 \end{table}
 
-La HU-35, asociada a la épica HU-32, ilustra su aplicación: elaboración del informe final, Release 6.0, Sprint 4, 13 puntos, 14 criterios de aceptación, 11 criterios de validación y seis subtareas. La Figura~\ref{fig:estructura_hu35_jira} corresponde a una captura durante su ejecución.
+La \href{https://rhyzome.atlassian.net/jira/browse/HU-35}{HU-35}, asociada a la épica HU-32, ilustra su aplicación: elaboración del informe final, Release 6.0, Sprint 4, 13 puntos, 14 criterios de aceptación, 11 criterios de validación y seis subtareas. La Figura~\ref{fig:estructura_hu35_jira} corresponde a una captura durante su ejecución.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[
-	width=\textwidth,
+	width=0.90\textwidth,
+	height=0.45\textheight,
 	keepaspectratio
 	]{imagenes/estructura_hu35_jira.png}
 	\caption{Estructura y organización de la historia de usuario HU-35 en Jira}
@@ -198,44 +185,53 @@ La HU-35, asociada a la épica HU-32, ilustra su aplicación: elaboración del i
 \subsection{Definición de criterios de aceptación}
 \label{subsec:criterios_aceptacion}
 
-Los criterios de aceptación establecen condiciones verificables del resultado; los criterios de validación determinan cómo comprobarlas. Un procedimiento puede verificar varias condiciones. Para la HU-35 se destacan los siguientes ejemplos:
+Los criterios de aceptación establecen condiciones verificables del resultado; los criterios de validación determinan cómo comprobarlas. Un procedimiento puede verificar varias condiciones. La Tabla~\ref{tab:ejemplos_criterios_aceptacion} sintetiza ejemplos y la Figura~\ref{fig:hu35_criterios_aceptacion} presenta los 14 criterios registrados. Los once criterios de validación pueden consultarse en la \href{https://rhyzome.atlassian.net/jira/browse/HU-35}{historia original}.
 
 \begin{table}[htbp]
-	\centering\small
+	\centering\estilotabla
 	\caption{Ejemplos de criterios de aceptación y validación de la HU-35}
 	\label{tab:ejemplos_criterios_aceptacion}
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Criterio de aceptación} & \textbf{Validación} \\ \hline 
 		Informe en LaTeX y PDF & Compilación sin errores que impidan generar el PDF. \\ \hline
 		Nueve apartados institucionales & Revisión del índice frente a la guía. \\ \hline
 		Arquitectura e IA documentadas & Contraste con implementación y evidencias experimentales. \\ \hline
 		Pruebas y gestión Scrum documentadas & Contraste con registros de pruebas y Jira. \\ \hline
+		Revisión del informe & Atención de observaciones antes del cierre. \\ \hline
 		
 	\end{tabularx}
 \end{table}
 
 \FloatBarrier
 
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.82\textwidth,height=0.65\textheight,keepaspectratio]{imagenes/HU35_criterios_aceptacion.png}
+	\caption{Criterios de aceptación registrados para la HU-35}
+	\label{fig:hu35_criterios_aceptacion}
+	\notatabla{Captura de Jira aportada durante la revisión del informe.}
+\end{figure}
 \subsection{Definition of Done (DoD)}
 \label{subsec:definition_of_done}
 
-La definición de terminado (DoD) establece las condiciones comunes de calidad del incremento \parencite{schwaber2020}. Rhyzome adoptó seis condiciones en su versión 1.0 (Tabla~\ref{tab:definition_of_done}).
+La definición de terminado (DoD) establece las condiciones comunes de calidad del incremento \parencite{schwaber2020}. Rhyzome adoptó seis condiciones en su \href{https://rhyzome.atlassian.net/wiki/x/AYA6AQ}{Definition of Done, versión 1.0, registrada en Confluence} (Tabla~\ref{tab:definition_of_done}).
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Condiciones de la definición de terminado del proyecto Rhyzome}
 	\label{tab:definition_of_done}
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	
+	
 	\begin{tabularx}{\textwidth}{
 			|>{\centering\arraybackslash}p{1.6cm}|
 			>{\raggedright\arraybackslash}p{3cm}|
 			>{\raggedright\arraybackslash}X|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{ID} &
 		\textbf{Condición} &
 		\textbf{Requisitos de cumplimiento}
@@ -284,14 +280,12 @@ La definición de terminado (DoD) establece las condiciones comunes de calidad d
 		en Jira (Finalizado en el DoD).
 		\\ \hline
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir del documento \textit{Definition of Done (DoD)}, versión 1.0, del proyecto Rhyzome. Las condiciones se presentan de manera sintetizada, conservando su identificación y alcance original.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir del documento \textit{Definition of Done (DoD)}, versión 1.0, del proyecto Rhyzome. Las condiciones se presentan de manera sintetizada, conservando su identificación y alcance original.}
 \end{table}
 
-El cierre requiere verificar los criterios particulares y las condiciones aplicables del DoD, conservar evidencias y actualizar el estado a Listo en Jira (denominado Finalizado en el documento del DoD).
+El cierre requiere verificar los criterios particulares y las condiciones aplicables del DoD, conservar evidencias y actualizar el estado a Listo en Jira (denominado Finalizado en el documento del DoD). En la HU-35, la elaboración de los nueve capítulos ha finalizado, pero la revisión académica y la atención de observaciones continúan. Durante el desarrollo se compartieron progresivamente los enlaces a las versiones de los capítulos con la profesora asesora; los tiempos de revisión fueron superiores a los de elaboración de algunos apartados, lo que permitió avanzar en los capítulos restantes mientras se recibían observaciones.
+
+La historia permanece en curso hasta completar la validación y formalizar su cierre. Los archivos fuente y las modificaciones del informe se gestionan en el repositorio \href{https://github.com/s4bb4k/Rhyzome-Documentation}{Rhyzome-Documentation}, como evidencia complementaria de avance y trazabilidad. La existencia del entregable no implica que se haya verificado íntegramente el DoD.
 
 \FloatBarrier
 
@@ -300,7 +294,7 @@ El cierre requiere verificar los criterios particulares y las condiciones aplica
 
 La trazabilidad relacionó requisitos, historias, subtareas, implementación, validación y evidencias. La Figura~\ref{fig:trazabilidad_historias_usuario} sintetiza el mecanismo; la Figura~\ref{fig:trazabilidad_github_hu111} muestra un ejemplo de vinculación técnica mediante solicitudes de integración.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[
 	width=0.95\textwidth,
@@ -316,7 +310,7 @@ La trazabilidad relacionó requisitos, historias, subtareas, implementación, va
 	\end{minipage}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[
 	width=0.95\textwidth,
@@ -333,11 +327,11 @@ La trazabilidad relacionó requisitos, historias, subtareas, implementación, va
 \end{figure}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Consolidación de las historias de usuario seleccionadas para el análisis de trazabilidad}
 	\label{tab:consolidado_trazabilidad_hu}
-	\renewcommand{\arraystretch}{1.3}
-	\small
+	
+	
 	\begin{tabularx}{\textwidth}{
 			|>{\centering\arraybackslash}p{1.3cm}|
 			>{\raggedright\arraybackslash}X|
@@ -347,7 +341,7 @@ La trazabilidad relacionó requisitos, historias, subtareas, implementación, va
 			>{\centering\arraybackslash}p{1.3cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{HU} &
 		\textbf{Ámbito} &
 		\textbf{Puntos} &
@@ -376,22 +370,18 @@ La trazabilidad relacionó requisitos, historias, subtareas, implementación, va
 		\textbf{Listo}
 		\\ \hline
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los registros de Jira y las referencias documentales asociadas en Confluence. Las tres historias presentan la totalidad de sus subtareas en estado finalizado.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los registros de Jira y las referencias documentales asociadas en Confluence. Las tres historias presentan la totalidad de sus subtareas en estado finalizado.}
 \end{table}
 
 Las HU-36, HU-37 y HU-38 reúnen 16 subtareas finalizadas con referencias documentales identificadas. Se presentan ejemplos de las tres historias en la Tabla~\ref{tab:matriz_trazabilidad_historias_usuario}.
 
 \begin{table}[htbp]
-	\centering\footnotesize
+	\centering\estilotabla
 	\caption{Matriz representativa de trazabilidad}
 	\label{tab:matriz_trazabilidad_historias_usuario}
 	\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{HU} & \textbf{Subtarea} & \textbf{Verificación o entregable} & \textbf{Evidencia} \\ \hline 
 		HU-36 & HU-111 & Algoritmos y pruebas & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/23396364}{Confluence} \\ \hline
 		HU-36 & HU-112 & Integración de IA & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/26738692}{Confluence} \\ \hline
@@ -415,14 +405,12 @@ El indicador $C_{\mathrm{doc}}=16/16\times100=100\%$ corresponde exclusivamente 
 \section{Planificación de sprints}
 \label{sec:planificacion_sprints}
 
-\FloatBarrier
-
 \subsection{Estrategia de planificación}
 \label{subsec:estrategia_planificacion}
 
 La planificación partió de la revisión del backlog, la definición del objetivo, la selección y estimación de historias, la organización de actividades y la identificación de riesgos. Los registros de los dos primeros sprints se consolidaron retrospectivamente. El análisis no reconstruye las planificaciones históricas de ClickUp.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[
 	width=0.90\textwidth,
@@ -446,12 +434,12 @@ La planificación partió de la revisión del backlog, la definición del objeti
 El Release Plan organiza los hitos de evolución del proyecto y no equivale a la numeración de las versiones del prototipo. Los releases 0.0 a 3.0 corresponden a etapas históricas; los posteriores reflejan la transición a Jira, las mejoras y el cierre. La Tabla~\ref{tab:release_plan_consolidado} y la Figura~\ref{fig:release_plan_jira} presentan el registro consolidado.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Release Plan consolidado del proyecto Rhyzome}
 	\label{tab:release_plan_consolidado}
-	\renewcommand{\arraystretch}{1.2}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{
 			|>{\centering\arraybackslash}p{0.9cm}
 			|>{\raggedright\arraybackslash}p{2.6cm}
@@ -460,7 +448,7 @@ El Release Plan organiza los hitos de evolución del proyecto y no equivale a la
 			|>{\centering\arraybackslash}p{1.6cm}|
 		}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Release} &
 		\textbf{Objetivo} &
 		\textbf{Entregables principales} &
@@ -514,14 +502,10 @@ El Release Plan organiza los hitos de evolución del proyecto y no equivale a la
 		01/11 -- 13/12 &
 		Sin publicar \\ \hline
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los registros históricos de ClickUp, las publicaciones registradas en Jira y los documentos de planificación del proyecto Rhyzome. Los objetivos y entregables se presentan de manera sintetizada. La fecha de publicación del Release 6.0 corresponde a la fecha prevista de finalización.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los registros históricos de ClickUp, las publicaciones registradas en Jira y los documentos de planificación del proyecto Rhyzome. Los objetivos y entregables se presentan de manera sintetizada. La fecha de publicación del Release 6.0 corresponde a la fecha prevista de finalización.}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[
 	width=\textwidth,
@@ -540,21 +524,30 @@ El Release 3.0 aparece publicado sin actividades asociadas en Jira; su reconstru
 
 \FloatBarrier
 
+El \href{https://rhyzome.atlassian.net/projects/HU/versions/10002/tab/release-report-all-issues}{Release 6.0} permanece sin publicar, con inicio el 1 de noviembre y publicación prevista el 13 de diciembre de 2026 (Figura~\ref{fig:release6_estado_actual}). Su alcance comprende 31 puntos: 18 del Sprint 3 y 13 del Sprint 4. La publicación queda pendiente del cierre formal.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{imagenes/release6_estado_actual.png}
+	\caption{Estado de publicación del Release 6.0}
+	\label{fig:release6_estado_actual}
+	\notatabla{Captura de Jira durante la revisión del informe; la fecha de publicación es prevista.}
+\end{figure}
 \subsection{Distribución de historias por sprint}
 \label{subsec:distribucion_historias_sprint}
 
-La Tabla~\ref{tab:distribucion_sprints} presenta el alcance final de los cuatro sprints. El compromiso inicial fue de once historias y 72 puntos; las HU-85 y HU-86 ampliaron el alcance a trece historias y 85 puntos. Las subtareas no se contabilizan por separado.
+La Tabla~\ref{tab:distribucion_sprints} presenta el alcance final de los cuatro sprints. Las HU-85 y HU-86 añadieron trece puntos y dos historias. La HU-35 fue reestimada de ocho a trece puntos. Considerando estas variaciones, el alcance final comprende trece historias y 85 puntos; la base anterior a ambos ajustes es de 67 puntos (once historias). Las subtareas no se contabilizan por separado.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Distribución consolidada de historias de usuario por sprint}
 	\label{tab:distribucion_sprints}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.4}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.1cm}|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|c|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Periodo} &
 		\textbf{Objetivo} &
@@ -618,31 +611,36 @@ La Tabla~\ref{tab:distribucion_sprints} presenta el alcance final de los cuatro 
 		\textbf{85} \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los registros de Jira y los documentos de Sprint Planning consolidados en Confluence. Los valores entre paréntesis corresponden a las estimaciones individuales en puntos de historia. La consolidación comprende únicamente los sprints gestionados
-		en Jira y no incluye las iteraciones históricas desarrolladas en ClickUp.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los registros de Jira y los documentos de Sprint Planning consolidados en Confluence. Los valores entre paréntesis corresponden a las estimaciones individuales en puntos de historia. La consolidación comprende únicamente los sprints gestionados
+		en Jira y no incluye las iteraciones históricas desarrolladas en ClickUp.}
 \end{table}
 
 \FloatBarrier
 
+La Figura~\ref{fig:sprint4_estado_actual} muestra el Sprint 4 activo, con la HU-35 en curso, 13 puntos y un backlog sin actividades pendientes de asignación en el tablero mostrado. Este último dato no equivale al cierre de todas las historias.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{imagenes/sprint4_estado_actual.png}
+	\caption{Estado del Sprint 4 y del backlog en Jira}
+	\label{fig:sprint4_estado_actual}
+	\notatabla{Captura de Jira durante la revisión académica del informe.}
+\end{figure}
 \subsection{Ajustes durante la ejecución}
 \label{subsec:ajustes_ejecucion}
 
 Los principales ajustes se resumen en la Tabla~\ref{tab:ajustes_ejecucion}. Se distinguieron los cambios de alcance de las decisiones de implementación y organización.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Principales ajustes realizados durante la ejecución del proyecto}
 	\label{tab:ajustes_ejecucion}
-	\footnotesize
-	\setlength{\tabcolsep}{5pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Ajuste realizado} &
 		\textbf{Justificación} &
 		\textbf{Implicación en la planificación} \\ \hline
@@ -708,11 +706,7 @@ Los principales ajustes se resumen en la Tabla~\ref{tab:ajustes_ejecucion}. Se d
 		documental y académico. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los registros de planificación, las historias de usuario gestionadas en Jira y las decisiones técnicas documentadas durante el desarrollo del proyecto.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los registros de planificación, las historias de usuario gestionadas en Jira y las decisiones técnicas documentadas durante el desarrollo del proyecto.}
 \end{table}
 
 \FloatBarrier
@@ -720,22 +714,20 @@ Los principales ajustes se resumen en la Tabla~\ref{tab:ajustes_ejecucion}. Se d
 \section{Velocidad por sprint}
 \label{sec:velocidad_sprint}
 
-\FloatBarrier
-
 \subsection{Método de estimación}
 \label{subsec:metodo_estimacion}
 
 Los puntos de historia representaron estimaciones relativas de esfuerzo, complejidad e incertidumbre. La escala utilizada se sintetiza en la Tabla~\ref{tab:escala_estimacion}; no se documentó una aplicación formal de Planning Poker.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Interpretación de los puntos de historia utilizados en los sprints}
 	\label{tab:escala_estimacion}
-	\small
-	\renewcommand{\arraystretch}{1.3}
+	
+	
 	\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Puntos} &
 		\textbf{Esfuerzo relativo} &
 		\textbf{Descripción de referencia} \\ \hline
@@ -759,11 +751,7 @@ Los puntos de historia representaron estimaciones relativas de esfuerzo, complej
 		varias subtareas. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia. Los niveles presentados constituyen una interpretación relativa de las estimaciones registradas en Jira y no representan equivalencias temporales ni umbrales formalmente establecidos.
-	\end{minipage}
+	\notatabla{Elaboración propia. Los niveles presentados constituyen una interpretación relativa de las estimaciones registradas en Jira y no representan equivalencias temporales ni umbrales formalmente establecidos.}
 \end{table}
 
 \begin{equation}
@@ -795,15 +783,15 @@ El cumplimiento se calcula respecto al alcance final, incluidas las incorporacio
 \label{subsec:resultados_velocidad}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Resultados de velocidad y cumplimiento por sprint}
 	\label{tab:resultados_velocidad_sprints}
-	\small
-	\setlength{\tabcolsep}{5pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\shortstack{\textbf{Puntos}\\
 			\textbf{alcance final}} &
@@ -815,31 +803,27 @@ El cumplimiento se calcula respecto al alcance final, incluidas las incorporacio
 		Sprint 1 & 20 & 20 & 20 & 100\% \\ \hline
 		Sprint 2 & 34 & 34 & 34 & 100\% \\ \hline
 		Sprint 3 & 18 & 18 & 18 & 100\% \\ \hline
-		Sprint 4 (proy.) & 13 & 13 & 13 & 100\% \\ \hline
+		Sprint 4 (activo) & 13 & 0 & -- & 0\% \\ \hline
 		
 		\rowcolor{gray!10}
 		
 		\textbf{Total} &
 		\textbf{85} &
-		\textbf{85} &
+		\textbf{72} &
 		-- &
-		\textbf{100\%} \\ \hline
+		\textbf{84,71\%} \\ \hline
 		\rowcolor{gray!10}
-		\textbf{Promedio} &
-		\textbf{21,25} &
-		\textbf{21,25} &
-		\textbf{21,25} &
+		\textbf{Promedio (sprints cerrados)} &
+		\textbf{24} &
+		\textbf{24} &
+		\textbf{24} &
 		\textbf{100\%} \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de las estimaciones y los registros de finalización de las historias de usuario gestionadas en Jira. Sprint 4 y totales de cuatro sprints: escenario proyectado.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de las estimaciones y los registros de finalización de las historias de usuario gestionadas en Jira. Sprint 4 activo; el promedio corresponde únicamente a los tres sprints cerrados.}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[
 	width=0.95\textwidth,
@@ -850,11 +834,11 @@ El cumplimiento se calcula respecto al alcance final, incluidas las incorporacio
 	\vspace{0.2cm}
 	\begin{minipage}{\textwidth}
 		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los resultados consolidados de los cuatro sprints gestionados en Jira.
+		\textit{Nota.} Elaboración propia. Los tres primeros sprints corresponden a resultados consolidados; cualquier valor de cierre del Sprint 4 mostrado en la gráfica es una proyección, no un resultado registrado.
 	\end{minipage}
 \end{figure}
 
-Los tres sprints cerrados suman 72 puntos completados y una velocidad promedio observada de 24 puntos. Si la HU-35 finaliza según lo previsto, el promedio de los cuatro sprints será:
+La Tabla~\ref{tab:resultados_velocidad_sprints} presenta 72 de 85 puntos formalmente completados (84,71\% del alcance final). La Figura~\ref{fig:velocidad_sprints} conserva la comparación ilustrativa del cierre previsto. Los tres sprints cerrados suman 72 puntos completados y una velocidad promedio observada de 24 puntos. Si la HU-35 finaliza según lo previsto, el promedio de los cuatro sprints será:
 
 \begin{equation}
 	\overline{V} =
@@ -882,8 +866,6 @@ Los tres sprints cerrados alcanzaron el 100\% de su alcance final. El Sprint 2 r
 \section{Burndown charts}
 \label{sec:burndown_charts}
 
-\FloatBarrier
-
 \subsection{Seguimiento del trabajo comprometido}
 \label{subsec:seguimiento_trabajo_comprometido}
 
@@ -902,15 +884,15 @@ Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando n
 \label{subsec:resultados_burndown_sprints}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Consolidación del trabajo pendiente por sprint}
 	\label{tab:resultados_burndown_sprints}
-	\small
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Iniciales} &
 		\textbf{Añadidos} &
@@ -921,26 +903,22 @@ Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando n
 		Sprint 1 & 20 & 0  & 20 & 20 & 0 \\ \hline
 		Sprint 2 & 21 & 13 & 34 & 34 & 0 \\ \hline
 		Sprint 3 & 18 & 0  & 18 & 18 & 0 \\ \hline
-		Sprint 4 & 13 & 0  & 13 & 13 & 0 \\ \hline
+		Sprint 4 & 8 & 5 & 13 & 0 & 13 \\ \hline
 		
 		\rowcolor{gray!10}
 		
 		\textbf{Total} &
+		\textbf{67} &
+		\textbf{18} &
+		\textbf{85} &
 		\textbf{72} &
-		\textbf{13} &
-		\textbf{85} &
-		\textbf{85} &
-		\textbf{0} \\ \hline
+		\textbf{13} \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los registros de planificación y seguimiento del proyecto Rhyzome. Los valores del Sprint 4 corresponden al escenario de cierre satisfactorio de la historia HU-35.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los registros de planificación y seguimiento del proyecto Rhyzome. Los valores del Sprint 4 reflejan la reestimación y el estado activo de la HU-35; los añadidos incluyen cambios de estimación.}
 \end{table}
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 	
 	\begin{minipage}[t]{0.48\textwidth}\centering
 		\includegraphics[width=\linewidth]{imagenes/burndown_sprint_1.png}
@@ -952,9 +930,10 @@ Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando n
 		\caption{Trabajo pendiente del Sprint 2}\label{fig:burndown_sprint_2}
 	\end{minipage}
 	
-	\par\smallskip\footnotesize\textit{Nota.} Elaboración propia. Curvas ilustrativas; el Sprint 4 representa un cierre proyectado.\end{figure}
+	\par\smallskip\footnotesize
+	\textit{Nota.} Elaboración propia. Curvas ilustrativas reconstruidas a partir de los registros disponibles.	\end{figure}
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 	
 	\begin{minipage}[t]{0.48\textwidth}\centering
 		\includegraphics[width=\linewidth]{imagenes/burndown_sprint_3.png}
@@ -973,7 +952,7 @@ Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando n
 \subsection{Análisis de desviaciones}
 \label{subsec:analisis_desviaciones_burndown}
 
-El Sprint 1 cerró el 21 de octubre, antes del 25 previsto. En el Sprint 2 se añadieron cinco puntos el 24 de octubre (HU-85) y ocho el 25 (HU-86). El Sprint 3 mantuvo sus 18 puntos. Para el Sprint 4, los 13 puntos se reconocen únicamente al finalizar la HU-35, no al cerrar cada subtarea.
+La Tabla~\ref{tab:resultados_burndown_sprints} presenta los puntos pendientes registrados. Las Figuras~\ref{fig:burndown_sprint_1} a \ref{fig:burndown_sprint_4} son reconstrucciones ilustrativas; la última conserva un escenario de cierre previsto. El Sprint 1 cerró el 21 de octubre, antes del 25 previsto. En el Sprint 2 se añadieron cinco puntos el 24 de octubre (HU-85) y ocho el 25 (HU-86). El Sprint 3 mantuvo sus 18 puntos. Para el Sprint 4, los 13 puntos se reconocen únicamente al finalizar la HU-35, no al cerrar cada subtarea.
 
 \begin{equation}
 	\Delta A =
@@ -984,19 +963,17 @@ El Sprint 1 cerró el 21 de octubre, antes del 25 previsto. En el Sprint 2 se a�
 
 \begin{equation}
 	\Delta A_{\mathrm{total}} =
-	\frac{85-72}{72}\times 100
-	= 18{,}06\%
+	\frac{85-67}{67}\times 100
+	= 26{,}87\%
 	\label{eq:variacion_alcance_total}
 \end{equation}
 
-La ampliación del Sprint 2 fue del 61,90\%, equivalente al 18,06\% del compromiso inicial global. Los gráficos permiten interpretar estas variaciones, sin atribuir precisión histórica a los valores intermedios reconstruidos.
+La ampliación del Sprint 2 fue del 61,90\%. Incluyendo la reestimación de cinco puntos de la HU-35, la variación global respecto de la base anterior a ambos ajustes fue del 26,87\%. Los gráficos permiten interpretar estas variaciones, sin atribuir precisión histórica a los valores intermedios reconstruidos.
 
 \FloatBarrier
 
 \section{Evidencias de dailies, retrospectivas y revisiones}
 \label{sec:evidencias_eventos_scrum}
-
-\FloatBarrier
 
 \subsection{Seguimiento diario}
 \label{subsec:seguimiento_diario}
@@ -1004,14 +981,14 @@ La ampliación del Sprint 2 fue del 61,90\%, equivalente al 18,06\% del compromi
 El seguimiento se apoyó en Jira, Confluence y GitHub mediante registros individuales y periódicos. La Tabla~\ref{tab:evidencias_seguimiento_sprints} identifica los documentos disponibles. No se dispone de actas que demuestren reuniones Daily Scrum formales ni una frecuencia diaria durante todos los periodos.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Evidencias documentales del seguimiento de los sprints}
 	\label{tab:evidencias_seguimiento_sprints}
-	\footnotesize
-	\renewcommand{\arraystretch}{1.3}
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.2cm}|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Contenido de la evidencia} &
 		\textbf{Referencia} \\ \hline
@@ -1044,11 +1021,7 @@ El seguimiento se apoyó en Jira, Confluence y GitHub mediante registros individ
 		En elaboración. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Los enlaces corresponden a los registros internos del proyecto Rhyzome en Confluence. Su consulta puede requerir permisos de acceso.
-	\end{minipage}
+	\notatabla{Los enlaces corresponden a los registros internos del proyecto Rhyzome en Confluence. Su consulta puede requerir permisos de acceso.}
 \end{table}
 
 \FloatBarrier
@@ -1059,15 +1032,15 @@ El seguimiento se apoyó en Jira, Confluence y GitHub mediante registros individ
 Las revisiones permitieron inspeccionar los incrementos y contrastarlos con los objetivos y criterios de aceptación. Los resultados y evidencias se sintetizan en las tablas siguientes; la revisión del Sprint 4 permanece en desarrollo.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Resultados consolidados de las revisiones de los sprints}
 	\label{tab:resultados_sprint_review}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{1.8cm}|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Tipo de incremento} &
 		\textbf{Resultado de la revisión} &
@@ -1100,28 +1073,23 @@ Las revisiones permitieron inspeccionar los incrementos y contrastarlos con los 
 		
 		Sprint 4 &
 		Académico y documental &
-		Elaboración, revisión y consolidación
-		del informe final de trabajo de grado. &
-		En desarrollo \\ \hline
+		Informe elaborado; revisión académica y atención de observaciones en curso. &
+		En curso \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los documentos de Sprint Review registrados en Confluence y las historias de usuario gestionadas en Jira.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los documentos de Sprint Review registrados en Confluence y las historias de usuario gestionadas en Jira.}
 \end{table}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Evidencias representativas de las revisiones de los sprints}
 	\label{tab:evidencias_sprint_review}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.5cm}|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Evidencias representativas} &
 		\textbf{Ubicación} \\ \hline
@@ -1157,11 +1125,7 @@ Las revisiones permitieron inspeccionar los incrementos y contrastarlos con los 
 		Evidencias en consolidación. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de las evidencias identificadas en los documentos de Sprint Review del proyecto.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de las evidencias identificadas en los documentos de Sprint Review del proyecto.}
 \end{table}
 
 \FloatBarrier
@@ -1172,15 +1136,15 @@ Las revisiones permitieron inspeccionar los incrementos y contrastarlos con los 
 Las retrospectivas identificaron fortalezas, dificultades y oportunidades de mejora. El registro del Sprint 3 es preliminar y las observaciones del Sprint 4 no constituyen una retrospectiva de cierre verificada.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Resultados consolidados de las retrospectivas de los sprints}
 	\label{tab:resultados_retrospectivas}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Aspectos positivos} &
 		\textbf{Dificultades identificadas} &
@@ -1234,23 +1198,19 @@ Las retrospectivas identificaron fortalezas, dificultades y oportunidades de mej
 		periódicas de los entregables. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los documentos de Sprint Retrospective registrados en Confluence. Los resultados del Sprint 3 corresponden al registro preliminar disponible; los del Sprint 4 son observaciones preliminares.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los documentos de Sprint Retrospective registrados en Confluence. Los resultados del Sprint 3 corresponden al registro preliminar disponible; los del Sprint 4 son observaciones preliminares.}
 \end{table}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Seguimiento de las acciones de mejora continua del Sprint 3}
 	\label{tab:acciones_mejora_continua}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Identificador} &
 		\textbf{Acción de mejora} &
 		\textbf{Estado registrado} \\ \hline
@@ -1285,11 +1245,7 @@ Las retrospectivas identificaron fortalezas, dificultades y oportunidades de mej
 		Implementada \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir del plan de mejora continua documentado en la retrospectiva del Sprint 3. Los estados corresponden al momento de elaboración del registro y no necesariamente a su estado definitivo al cierre del proyecto.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir del plan de mejora continua documentado en la retrospectiva del Sprint 3. Los estados corresponden al momento de elaboración del registro y no necesariamente a su estado definitivo al cierre del proyecto.}
 \end{table}
 
 \FloatBarrier
@@ -1300,15 +1256,15 @@ Las retrospectivas identificaron fortalezas, dificultades y oportunidades de mej
 La inspección y adaptación del trabajo permitió atender dificultades técnicas, organizativas y documentales \parencite{schwaber2020}. No todas las dificultades constituyeron bloqueos completos. Las tablas siguientes distinguen los impedimentos de las decisiones adoptadas para mejorar el producto y su gestión.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Principales impedimentos y dificultades identificados durante la ejecución de los sprints}
 	\label{tab:principales_impedimentos}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Sprint} &
 		\textbf{Dificultad identificada} &
 		\textbf{Acción adoptada} &
@@ -1378,23 +1334,19 @@ La inspección y adaptación del trabajo permitió atender dificultades técnica
 		informe final. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de los registros de seguimiento, revisiones y retrospectivas de los sprints, así como de las evidencias documentadas en Jira y Confluence.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de los registros de seguimiento, revisiones y retrospectivas de los sprints, así como de las evidencias documentadas en Jira y Confluence.}
 \end{table}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Consolidación de decisiones técnicas y de gestión del proyecto}
 	\label{tab:decisiones_tecnicas_gestion}
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.5cm}|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Tipo} &
 		\textbf{Decisión adoptada} &
 		\textbf{Justificación} &
@@ -1495,11 +1447,7 @@ La inspección y adaptación del trabajo permitió atender dificultades técnica
 		HU-37 y HU-38. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de las historias de usuario registradas en Jira, los documentos de decisiones técnicas y los registros de seguimiento y retrospectiva disponibles en Confluence.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de las historias de usuario registradas en Jira, los documentos de decisiones técnicas y los registros de seguimiento y retrospectiva disponibles en Confluence.}
 \end{table}
 
 \FloatBarrier
@@ -1507,23 +1455,21 @@ La inspección y adaptación del trabajo permitió atender dificultades técnica
 \section{Responsabilidades y colaboración del equipo}
 \label{sec:responsabilidades_equipo}
 
-\FloatBarrier
-
 \subsection{Roles y responsabilidades}
 \label{subsec:roles_responsabilidades}
 
 El desarrollo individual concentró las responsabilidades de planificación, implementación, validación y documentación en el estudiante, con acompañamiento académico. La distribución representa una adaptación de las responsabilidades de Scrum, no la existencia de un equipo formal con roles independientes.
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Distribución de responsabilidades durante el desarrollo de Rhyzome}
 	\label{tab:roles_responsabilidades_rhyzome}
-	\small
-	\setlength{\tabcolsep}{5pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Responsabilidad} &
 		\textbf{Participante} &
 		\textbf{Actividades desarrolladas} \\ \hline
@@ -1563,11 +1509,7 @@ El desarrollo individual concentró las responsabilidades de planificación, imp
 		del proyecto. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia. Las responsabilidades asociadas con Scrum corresponden a una adaptación metodológica al contexto individual del proyecto y no a una asignación formal de roles entre diferentes integrantes.
-	\end{minipage}
+	\notatabla{Elaboración propia. Las responsabilidades asociadas con Scrum corresponden a una adaptación metodológica al contexto individual del proyecto y no a una asignación formal de roles entre diferentes integrantes.}
 \end{table}
 
 \FloatBarrier
@@ -1576,15 +1518,15 @@ El desarrollo individual concentró las responsabilidades de planificación, imp
 \label{subsec:herramientas_gestion_colaboracion}
 
 \begin{table}[htbp]
-	\centering
+	\centering\estilotabla
 	\caption{Herramientas de gestión y colaboración utilizadas en Rhyzome}
 	\label{tab:herramientas_gestion_rhyzome}
-	\small
-	\setlength{\tabcolsep}{5pt}
-	\renewcommand{\arraystretch}{1.3}
+	
+	
+	
 	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 		\hline
-		\rowcolor{gray!15}
+		\encabezadotabla
 		\textbf{Herramienta} &
 		\textbf{Propósito} &
 		\textbf{Contribución al proyecto} \\ \hline
@@ -1623,18 +1565,13 @@ El desarrollo individual concentró las responsabilidades de planificación, imp
 		del informe académico. \\ \hline
 		
 	\end{tabularx}
-	\vspace{0.2cm}
-	\begin{minipage}{\textwidth}
-		\footnotesize
-		\textit{Nota.} Elaboración propia a partir de las herramientas utilizadas durante las diferentes etapas del proyecto.
-	\end{minipage}
+	\notatabla{Elaboración propia a partir de las herramientas utilizadas durante las diferentes etapas del proyecto.}
 \end{table}
 
 Las herramientas facilitaron la conservación de evidencias y el control de versiones, aunque la integración entre Jira y GitHub no fue sistemática para todos los cambios.
 
-\FloatBarrier
-
-\subsection{Adaptación de Scrum al contexto académico}
+\par
+\phantomsection
 \label{subsec:adaptacion_scrum_contexto_academico}
 
 La adaptación de Scrum permitió organizar incrementos, inspeccionar resultados y ajustar prioridades conforme a los compromisos académicos \parencite{schwaber2020}. Sus limitaciones incluyen la concentración de responsabilidades, la documentación retrospectiva de parte del trabajo y la ausencia de evidencia de todos los eventos formales de un equipo Scrum.
