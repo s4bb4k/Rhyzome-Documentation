@@ -1,15 +1,11 @@
 \chapter{Anexos}
 \label{cap:09_anexos}
 
-El presente capítulo reúne los recursos complementarios,
-entregables digitales y materiales de soporte asociados
-al desarrollo del proyecto Rhyzome.
+El presente capítulo reúne los recursos complementarios, entregables digitales y materiales de soporte asociados al desarrollo del proyecto Rhyzome.
 
-Su propósito es facilitar la consulta de los artefactos
-generados durante el proyecto, favorecer la reproducibilidad
-de los resultados y proporcionar información de apoyo para
-la instalación, utilización, mantenimiento y evolución
-del sistema.
+Su propósito es facilitar la consulta de los artefactos generados durante el proyecto, favorecer la reproducibilidad de los resultados y proporcionar información de apoyo para la instalación, utilización, mantenimiento y evolución del sistema.
+
+Los recursos presentados complementan la información contenida en los capítulos anteriores y permiten centralizar el acceso a los principales entregables asociados a la versión V2 de Rhyzome.
 
 % ==================================================
 % 9.1. ENLACES A REPOSITORIOS DE CÓDIGO
@@ -18,15 +14,9 @@ del sistema.
 \section{Enlaces a repositorios de código}
 \label{anexo:repositorios}
 
-El código fuente y la documentación del proyecto Rhyzome
-se encuentran organizados en cuatro repositorios
-independientes alojados en GitHub. Esta organización
-permite separar los componentes del sistema, facilitar
-su mantenimiento y conservar la trazabilidad de los
-cambios realizados durante el desarrollo del proyecto.
+El código fuente y la documentación del proyecto Rhyzome se encuentran organizados en cuatro repositorios independientes alojados en GitHub. Esta organización permite separar los componentes del sistema, facilitar su mantenimiento y conservar la trazabilidad de los cambios realizados durante el desarrollo del proyecto.
 
-En la Tabla~\ref{tab:anexo_repositorios} se presentan
-los repositorios asociados al proyecto y su propósito.
+En la Tabla~\ref{tab:anexo_repositorios} se presentan los repositorios asociados al proyecto y su propósito.
 
 \begin{table}[htbp]
 	\centering
@@ -64,8 +54,7 @@ los repositorios asociados al proyecto y su propósito.
 	\small Fuente: elaboración propia.
 \end{table}
 
-Los repositorios pueden consultarse mediante los
-siguientes enlaces:
+Los repositorios pueden consultarse mediante los siguientes enlaces:
 
 \begin{itemize}
 	\item \textbf{Backend:}\\
@@ -81,10 +70,7 @@ siguientes enlaces:
 	\url{https://github.com/s4bb4k/Rhyzome-Manuals}
 \end{itemize}
 
-La separación de los repositorios favorece la
-mantenibilidad, la organización de los entregables
-y la continuidad del proyecto, permitiendo que cada
-componente pueda evolucionar de manera independiente.
+La separación de los repositorios favorece la mantenibilidad, la organización de los entregables y la continuidad del proyecto, permitiendo que cada componente pueda evolucionar de manera independiente.
 
 % ==================================================
 % 9.2. ENLACES A DATASETS UTILIZADOS
@@ -93,107 +79,229 @@ componente pueda evolucionar de manera independiente.
 \section{Enlaces a datasets utilizados}
 \label{anexo:datasets}
 
-El componente de Machine Learning de Rhyzome fue
-desarrollado utilizando un conjunto de datos generado
-específicamente para el proyecto, mediante los algoritmos
-de generación procedural Perlin Noise y Autómatas
-Celulares.
+El componente de Machine Learning de Rhyzome fue desarrollado utilizando conjuntos de datos generados específicamente para el proyecto, mediante los algoritmos de generación procedural Perlin Noise y Autómatas Celulares.
 
-Los datos, artefactos y resultados asociados al proceso
-experimental se encuentran organizados en el directorio
-\texttt{experiment} del repositorio Rhyzome-Back.
+Durante el desarrollo del componente inteligente se realizaron diferentes etapas experimentales, partiendo de un conjunto inicial de 1.000 mapas hasta llegar a un experimento de clasificación especializada documentado sobre un conjunto de 10.000 mapas.
 
-En la Tabla~\ref{tab:anexo_recursos_experimentales}
-se presenta la ubicación de los principales recursos
-identificados en la estructura del componente
-experimental.
+Los datos, configuraciones, modelos entrenados y resultados asociados al proceso experimental se encuentran organizados en el directorio \texttt{experiment} del repositorio Rhyzome-Back.
+
+El directorio principal del componente experimental puede consultarse mediante el siguiente enlace:
+
+\begin{itemize}
+	\item \textbf{Componente experimental:}\\
+	\url{https://github.com/s4bb4k/Rhyzome-Back/tree/master/experiment}
+\end{itemize}
+
+% --------------------------------------------------
+% 9.2.1. DATASET EXPERIMENTAL INICIAL
+% --------------------------------------------------
+
+\subsection{Dataset experimental inicial}
+\label{anexo:dataset_inicial}
+
+El conjunto de datos experimental inicial se encuentra disponible en el directorio \texttt{experiment/dataset/} del repositorio del backend.
+
+Mediante la revisión de los archivos locales y de los archivos versionados en Git, se verificó la existencia de 1.000 mapas almacenados en formato JSON, distribuidos entre los dos algoritmos de generación procedural utilizados durante esta etapa.
+
+En la Tabla~\ref{tab:anexo_dataset_inicial} se presenta la distribución del conjunto de datos experimental inicial.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Recursos del componente experimental}
+	\caption{Distribución del dataset experimental inicial}
+	\label{tab:anexo_dataset_inicial}
+	\begin{tabular}{p{8cm} r}
+		\hline
+		\textbf{Algoritmo} & \textbf{Cantidad de mapas} \\
+		\hline
+		
+		Perlin Noise & 500 \\
+		Autómatas Celulares & 500 \\
+		
+		\hline
+		\textbf{Total} & \textbf{1.000} \\
+		\hline
+	\end{tabular}
+	
+	\smallskip
+	\small Fuente: elaboración propia a partir de los metadatos del dataset experimental inicial.
+\end{table}
+
+Este conjunto de datos fue utilizado durante las primeras etapas de exploración y evaluación del componente inteligente, considerando siete características asociadas a las propiedades estructurales de los mapas generados.
+
+Las características utilizadas durante esta etapa fueron las siguientes:
+
+\begin{itemize}
+	\item Conectividad.
+	\item Accesibilidad.
+	\item Densidad de obstáculos.
+	\item Cantidad de componentes conectados.
+	\item Mayor área abierta.
+	\item Proporción de obstáculos en los bordes.
+	\item Balance.
+\end{itemize}
+
+Los archivos correspondientes al dataset inicial pueden consultarse mediante los siguientes enlaces:
+
+\begin{itemize}
+	\item \textbf{Directorio del dataset:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/tree/master/experiment/dataset}
+	{Consultar dataset experimental inicial}.
+	
+	\item \textbf{Metadatos del dataset:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/dataset/dataset_metadata.json}
+	{Consultar archivo de metadatos}.
+	
+	\item \textbf{Mapas generados:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/tree/master/experiment/dataset/maps}
+	{Consultar archivos JSON de los mapas}.
+\end{itemize}
+
+La conservación de este conjunto de datos permite consultar ejemplos de mapas generados durante las primeras etapas del proyecto y proporciona una muestra auditable del proceso experimental.
+
+% --------------------------------------------------
+% 9.2.2. DATASET EXPERIMENTAL FINAL
+% --------------------------------------------------
+
+\subsection{Dataset experimental final}
+\label{anexo:dataset_final}
+
+Como parte de la evolución del componente inteligente, se documentó un experimento de clasificación especializada basado en un conjunto de 10.000 mapas generados proceduralmente.
+
+El experimento consideró cuatro tipos de terreno: bosque, desierto, ciudad y mazmorra, utilizando Perlin Noise para los tres primeros y Autómatas Celulares para el último.
+
+En la Tabla~\ref{tab:anexo_dataset_final} se presenta la distribución del conjunto de datos reportada en la documentación experimental final.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Distribución del dataset experimental final}
+	\label{tab:anexo_dataset_final}
+	\begin{tabular}{p{4cm} p{5cm} r}
+		\hline
+		\textbf{Terreno} &
+		\textbf{Algoritmo} &
+		\textbf{Cantidad} \\
+		\hline
+		
+		Bosque & Perlin Noise & 2.500 \\
+		Desierto & Perlin Noise & 2.500 \\
+		Ciudad & Perlin Noise & 2.500 \\
+		Mazmorra & Autómatas Celulares & 2.500 \\
+		
+		\hline
+		\textbf{Total} & & \textbf{10.000} \\
+		\hline
+	\end{tabular}
+	
+	\smallskip
+	\small Fuente: elaboración propia a partir del manifiesto y los resultados finales del experimento.
+\end{table}
+
+El conjunto experimental final fue utilizado para la evaluación de modelos de clasificación orientados a la identificación de tres niveles de complejidad: bajo, medio y alto.
+
+A diferencia de la etapa experimental inicial, el experimento final incorporó diez características de entrada relacionadas con las dimensiones, la distribución espacial y las propiedades estructurales de los mapas.
+
+La información correspondiente al diseño experimental, la distribución de los datos, los modelos evaluados y los resultados obtenidos se encuentra registrada en los siguientes archivos:
+
+\begin{itemize}
+	\item \textbf{Manifiesto del experimento:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/artifacts/experiment_manifest.json}
+	{Consultar manifiesto experimental}.
+	
+	\item \textbf{Resultados experimentales finales:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/final_experiment_results.json}
+	{Consultar resultados finales del experimento}.
+	
+	\item \textbf{Configuración de características:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/artifacts/feature_config.json}
+	{Consultar configuración de características}.
+\end{itemize}
+
+Es importante señalar que el conjunto completo de 10.000 mapas correspondiente al experimento final no se encuentra almacenado físicamente en el directorio del dataset versionado en el repositorio.
+
+El conjunto disponible de 1.000 mapas corresponde a una etapa experimental anterior y no debe interpretarse como la totalidad de los datos utilizados durante el experimento final.
+
+Por lo tanto, los archivos de resultados, configuraciones y manifiestos permiten consultar la información documentada del experimento final, mientras que la reproducción integral del proceso de entrenamiento requiere disponer del conjunto original de datos o de un procedimiento que permita reconstruirlo bajo las condiciones experimentales correspondientes.
+
+% --------------------------------------------------
+% 9.2.3. ARTEFACTOS DE MACHINE LEARNING
+% --------------------------------------------------
+
+\subsection{Artefactos de Machine Learning}
+\label{anexo:artefactos_ml}
+
+Como resultado del proceso experimental se conservaron diferentes artefactos asociados a la configuración, evaluación y selección de los modelos de Machine Learning incorporados en Rhyzome.
+
+Estos recursos se encuentran organizados principalmente en el directorio \texttt{experiment/artifacts/} del repositorio Rhyzome-Back.
+
+En la Tabla~\ref{tab:anexo_recursos_experimentales} se presentan los principales archivos asociados al componente experimental.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Principales artefactos del componente experimental}
 	\label{tab:anexo_recursos_experimentales}
 	\begin{tabular}{p{6cm} p{7.5cm}}
 		\hline
-		\textbf{Recurso} & \textbf{Descripción} \\
+		\textbf{Artefacto} & \textbf{Descripción} \\
 		\hline
 		
-		\texttt{experiment/dataset/} &
-		Directorio destinado al almacenamiento del
-		conjunto de datos experimental. \\
+		\texttt{experiment\_manifest.json} &
+		Manifiesto que registra la configuración,
+		metodología y selección de modelos del
+		experimento final. \\
 		
-		\texttt{experiment/dataset/maps/} &
-		Directorio que contiene los archivos asociados
-		a los mapas generados proceduralmente. \\
+		\texttt{experiment\_results.json} &
+		Resultados asociados al proceso experimental. \\
 		
-		\texttt{experiment/artifacts/} &
-		Artefactos, configuraciones y resultados
-		asociados al componente de Machine Learning. \\
+		\texttt{feature\_config.json} &
+		Configuración de las características
+		utilizadas por los modelos de clasificación. \\
 		
-		\texttt{experiment/artifacts/models/} &
-		Directorio destinado al almacenamiento de
-		los modelos entrenados. \\
+		\texttt{model\_comparison.csv} &
+		Resultados de la comparación de los
+		modelos evaluados. \\
 		
-		\texttt{experiment/README.md} &
-		Documentación complementaria del componente
-		experimental. \\
+		\texttt{split\_cellular.json} &
+		Información asociada a la partición
+		de datos para Autómatas Celulares. \\
+		
+		\texttt{split\_perlin.json} &
+		Información asociada a la partición
+		de datos para Perlin Noise. \\
+		
+		\texttt{best\_perlin.joblib} &
+		Modelo de Regresión Logística seleccionado
+		para los mapas generados mediante
+		Perlin Noise. \\
+		
+		\texttt{best\_cellular.joblib} &
+		Modelo de Perceptrón Multicapa (MLP)
+		seleccionado para los mapas generados
+		mediante Autómatas Celulares. \\
 		
 		\hline
 	\end{tabular}
 	
 	\smallskip
-	\small Fuente: elaboración propia.
+	\small Fuente: elaboración propia a partir de los artefactos experimentales del proyecto.
 \end{table}
 
-Dentro del directorio de artefactos experimentales
-se identificaron los siguientes archivos:
+Los recursos pueden consultarse mediante los siguientes enlaces:
 
 \begin{itemize}
-	\item \texttt{experiment\_manifest.json}:
-	manifiesto del experimento.
+	\item \textbf{Directorio de artefactos:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/tree/master/experiment/artifacts}
+	{Consultar artefactos experimentales}.
 	
-	\item \texttt{experiment\_results.json}:
-	resultados experimentales.
+	\item \textbf{Modelos entrenados:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/tree/master/experiment/artifacts/models}
+	{Consultar modelos de Machine Learning}.
 	
-	\item \texttt{feature\_config.json}:
-	configuración de las características utilizadas
-	por los modelos.
-	
-	\item \texttt{model\_comparison.csv}:
-	resultados de la comparación de modelos.
-	
-	\item \texttt{split\_cellular.json}:
-	información asociada a la partición de datos
-	del algoritmo de Autómatas Celulares.
-	
-	\item \texttt{split\_perlin.json}:
-	información asociada a la partición de datos
-	del algoritmo Perlin Noise.
+	\item \textbf{Documentación experimental:}\\
+	\href{https://github.com/s4bb4k/Rhyzome-Back/blob/master/experiment/README.md}
+	{Consultar documentación del componente experimental}.
 \end{itemize}
 
-Adicionalmente, el directorio principal del experimento
-contiene el archivo
-\texttt{final\_experiment\_results.json},
-correspondiente a los resultados finales del proceso
-experimental.
-
-El repositorio asociado a estos recursos puede
-consultarse mediante el siguiente enlace:
-
-\begin{itemize}
-	\item \textbf{Repositorio del backend:}\\
-	\url{https://github.com/s4bb4k/Rhyzome-Back}
-\end{itemize}
-
-La conservación de estos recursos contribuye a la
-trazabilidad del proceso experimental y facilita
-la revisión de los resultados y la evolución futura
-del componente inteligente del sistema.
-
-\pendiente{Verificar la cantidad de mapas almacenados
-	localmente, su correspondencia con el conjunto de datos
-	utilizado durante el experimento y la disponibilidad
-	de los archivos versionados en el repositorio.
-	Incorporar los enlaces directos correspondientes.}
+La conservación de estos recursos contribuye a la trazabilidad del proceso experimental y facilita la revisión de los resultados, la utilización de los modelos entrenados y la evolución futura del componente inteligente del sistema.
 
 % ==================================================
 % 9.3. MANUALES DEL SISTEMA
@@ -202,17 +310,11 @@ del componente inteligente del sistema.
 \section{Manuales del sistema}
 \label{anexo:manuales}
 
-Como parte de los entregables finales del proyecto,
-se elaboraron tres manuales independientes correspondientes
-a la versión V2 de Rhyzome.
+Como parte de los entregables finales del proyecto, se elaboraron tres manuales independientes correspondientes a la versión V2 de Rhyzome.
 
-Los documentos se encuentran disponibles en formato PDF,
-mientras que su código fuente en LaTeX se conserva en
-el repositorio Rhyzome-Manuals, facilitando su consulta,
-actualización y mantenimiento.
+Los documentos se encuentran disponibles en formato PDF, mientras que su código fuente en LaTeX se conserva en el repositorio Rhyzome-Manuals, facilitando su consulta, actualización y mantenimiento.
 
-Los recursos se encuentran disponibles mediante los
-siguientes enlaces:
+Los recursos se encuentran disponibles mediante los siguientes enlaces:
 
 \begin{itemize}
 	\item \textbf{Repositorio de manuales:}\\
@@ -222,13 +324,16 @@ siguientes enlaces:
 	\url{https://github.com/s4bb4k/Rhyzome-Manuals/tree/master/entregables}
 \end{itemize}
 
+% --------------------------------------------------
+% 9.3.1. MANUAL DE INSTALACIÓN Y CONFIGURACIÓN
+% --------------------------------------------------
+
 \subsection{Manual de instalación y configuración}
 \label{anexo:manual_instalacion}
 
-Documento dirigido al personal técnico responsable
-de la instalación, configuración y despliegue del
-sistema Rhyzome, tanto en el entorno local como en
-los servicios utilizados para su despliegue en la nube.
+Documento dirigido al personal técnico responsable de la instalación, configuración y despliegue del sistema Rhyzome, tanto en el entorno local como en los servicios utilizados para su despliegue en la nube.
+
+Su contenido comprende los requisitos previos, la instalación de los componentes del sistema, la configuración de los servicios externos, la verificación del funcionamiento y la solución de problemas frecuentes.
 
 \begin{itemize}
 	\item \textbf{Código:} RHY-MAN-01.
@@ -241,15 +346,16 @@ los servicios utilizados para su despliegue en la nube.
 	{Consultar manual de instalación y configuración}.
 \end{itemize}
 
+% --------------------------------------------------
+% 9.3.2. MANUAL DE USUARIO
+% --------------------------------------------------
+
 \subsection{Manual de usuario}
 \label{anexo:manual_usuario}
 
-Documento dirigido a los usuarios finales, orientado
-a facilitar el uso de las funcionalidades disponibles
-en la aplicación Rhyzome, incluyendo la generación
-procedural de mapas, la generación adaptativa, la
-interpretación de métricas y la consulta del historial
-de mapas.
+Documento dirigido a los usuarios finales, orientado a facilitar el uso de las funcionalidades disponibles en la aplicación Rhyzome, incluyendo la generación procedural de mapas, la generación adaptativa, la interpretación de métricas y la consulta del historial de mapas.
+
+El manual proporciona instrucciones y ejemplos visuales que permiten comprender el funcionamiento general de la aplicación sin requerir conocimientos previos de programación o Machine Learning.
 
 \begin{itemize}
 	\item \textbf{Código:} RHY-MAN-02.
@@ -262,19 +368,16 @@ de mapas.
 	{Consultar manual de usuario}.
 \end{itemize}
 
+% --------------------------------------------------
+% 9.3.3. MANUAL TÉCNICO Y DE MANTENIMIENTO
+% --------------------------------------------------
+
 \subsection{Manual técnico y de mantenimiento}
 \label{anexo:manual_tecnico}
 
-Documento dirigido a desarrolladores y responsables
-del mantenimiento, soporte y evolución técnica del
-sistema Rhyzome.
+Documento dirigido a desarrolladores y responsables del mantenimiento, soporte y evolución técnica del sistema Rhyzome.
 
-Su contenido comprende la arquitectura técnica,
-la organización del código fuente, los servicios
-de la API, los algoritmos de generación procedural,
-el componente de Machine Learning y las consideraciones
-asociadas a las pruebas, el despliegue y el mantenimiento
-de la aplicación.
+Su contenido comprende la arquitectura técnica, la organización del código fuente, los servicios de la API, los algoritmos de generación procedural, el componente de Machine Learning y las consideraciones asociadas a las pruebas, el despliegue y el mantenimiento de la aplicación.
 
 \begin{itemize}
 	\item \textbf{Código:} RHY-MAN-03.
@@ -287,6 +390,8 @@ de la aplicación.
 	{Consultar manual técnico y de mantenimiento}.
 \end{itemize}
 
+En conjunto, los tres manuales constituyen recursos de apoyo para la instalación, utilización, mantenimiento y continuidad técnica del sistema, complementando la documentación presentada en el informe final.
+
 % ==================================================
 % 9.4. REFERENCIAS BIBLIOGRÁFICAS O TÉCNICAS
 % ==================================================
@@ -294,20 +399,120 @@ de la aplicación.
 \section{Referencias bibliográficas o técnicas}
 \label{anexo:referencias_tecnicas}
 
-Las referencias bibliográficas utilizadas como
-fundamento conceptual, metodológico y tecnológico
-del proyecto se encuentran consolidadas en la
-bibliografía del presente informe.
+Las referencias bibliográficas utilizadas como fundamento conceptual, metodológico y tecnológico del proyecto se encuentran consolidadas en la bibliografía del presente informe.
 
-Este apartado está destinado a reunir los recursos
-técnicos complementarios que faciliten la consulta
-de la documentación oficial de las tecnologías,
-bibliotecas, herramientas y servicios utilizados
-durante el desarrollo de Rhyzome.
+Como complemento, este apartado reúne los enlaces a la documentación oficial de las principales tecnologías, bibliotecas, herramientas y servicios utilizados durante el desarrollo de Rhyzome.
 
-\pendiente{Consolidar los enlaces a la documentación
-	técnica oficial de las principales tecnologías
-	utilizadas en el proyecto.}
+Estos recursos facilitan la consulta de información técnica relacionada con la implementación, configuración, mantenimiento y evolución del sistema.
+
+% --------------------------------------------------
+% 9.4.1. TECNOLOGÍAS DE DESARROLLO
+% --------------------------------------------------
+
+\subsection{Tecnologías de desarrollo}
+
+\begin{itemize}
+	\item \textbf{Python:}\\
+	\url{https://docs.python.org/3/}
+	
+	\item \textbf{Flask:}\\
+	\url{https://flask.palletsprojects.com/}
+	
+	\item \textbf{React:}\\
+	\url{https://react.dev/}
+	
+	\item \textbf{Vite:}\\
+	\url{https://vite.dev/guide/}
+	
+	\item \textbf{Tailwind CSS:}\\
+	\url{https://tailwindcss.com/docs}
+\end{itemize}
+
+% --------------------------------------------------
+% 9.4.2. MACHINE LEARNING Y PROCESAMIENTO DE DATOS
+% --------------------------------------------------
+
+\subsection{Bibliotecas de Machine Learning y procesamiento de datos}
+
+\begin{itemize}
+	\item \textbf{Scikit-learn:}\\
+	\url{https://scikit-learn.org/stable/}
+	
+	\item \textbf{NumPy:}\\
+	\url{https://numpy.org/doc/}
+	
+	\item \textbf{Pandas:}\\
+	\url{https://pandas.pydata.org/docs/}
+	
+	\item \textbf{Joblib:}\\
+	\url{https://joblib.readthedocs.io/}
+\end{itemize}
+
+% --------------------------------------------------
+% 9.4.3. INFRAESTRUCTURA Y DESPLIEGUE
+% --------------------------------------------------
+
+\subsection{Servicios de infraestructura y despliegue}
+
+\begin{itemize}
+	\item \textbf{Supabase:}\\
+	\url{https://supabase.com/docs}
+	
+	\item \textbf{Render:}\\
+	\url{https://render.com/docs}
+	
+	\item \textbf{Vercel:}\\
+	\url{https://vercel.com/docs}
+\end{itemize}
+
+% --------------------------------------------------
+% 9.4.4. CONTROL DE VERSIONES E INTEGRACIÓN CONTINUA
+% --------------------------------------------------
+
+\subsection{Control de versiones e integración continua}
+
+\begin{itemize}
+	\item \textbf{Git:}\\
+	\url{https://git-scm.com/doc}
+	
+	\item \textbf{GitHub:}\\
+	\url{https://docs.github.com/}
+	
+	\item \textbf{GitHub Actions:}\\
+	\url{https://docs.github.com/actions}
+\end{itemize}
+
+% --------------------------------------------------
+% 9.4.5. HERRAMIENTAS DE PRUEBAS
+% --------------------------------------------------
+
+\subsection{Herramientas de pruebas automatizadas}
+
+\begin{itemize}
+	\item \textbf{Pytest:}\\
+	\url{https://docs.pytest.org/}
+	
+	\item \textbf{Vitest:}\\
+	\url{https://vitest.dev/}
+	
+	\item \textbf{Testing Library:}\\
+	\url{https://testing-library.com/docs/}
+\end{itemize}
+
+% --------------------------------------------------
+% 9.4.6. RECURSOS GRÁFICOS
+% --------------------------------------------------
+
+\subsection{Recursos gráficos}
+
+\begin{itemize}
+	\item \textbf{Kenney:}\\
+	\url{https://kenney.nl/assets}
+\end{itemize}
+
+Los recursos anteriormente relacionados constituyen material de consulta complementario a los manuales del sistema y a la documentación técnica conservada en los repositorios del proyecto.
+
+Su inclusión tiene como propósito facilitar la continuidad técnica de Rhyzome y proporcionar fuentes de consulta para futuras actividades de mantenimiento, actualización y ampliación de sus funcionalidades.
 
 % ==================================================
 % 9.5. LICENCIAS DE USO
@@ -316,36 +521,159 @@ durante el desarrollo de Rhyzome.
 \section{Licencias de uso}
 \label{anexo:licencias}
 
-Rhyzome fue desarrollado como un proyecto de carácter
-académico en el marco del programa de maestría de la
-Universidad del Valle.
+El desarrollo de Rhyzome incorpora código fuente de elaboración propia, bibliotecas de software, herramientas de desarrollo y recursos gráficos de terceros.
 
-Al momento de la elaboración del presente informe,
-no se ha identificado un archivo de licencia de
-distribución explícita en los directorios raíz de
-los cuatro repositorios del proyecto.
+En este apartado se identifican las principales condiciones de licenciamiento asociadas a estos componentes, con el propósito de facilitar su consulta y promover el uso adecuado de los recursos utilizados durante el desarrollo del proyecto.
 
-La disponibilidad del código fuente en los repositorios
-no implica automáticamente la autorización para su
-reutilización, modificación o redistribución.
+% --------------------------------------------------
+% 9.5.1. LICENCIAMIENTO DEL PROYECTO
+% --------------------------------------------------
 
-Por otra parte, el desarrollo del sistema incorpora
-bibliotecas, herramientas, componentes de software
-y recursos gráficos de terceros, los cuales se
-encuentran sujetos a sus respectivas licencias
-y condiciones de uso.
+\subsection{Licenciamiento del proyecto}
 
-La definición de una licencia de distribución para
-el código fuente y la documentación de Rhyzome
-podrá considerarse como parte de las actividades
-futuras de mantenimiento y evolución del proyecto,
-teniendo en cuenta las disposiciones institucionales
-aplicables en materia de propiedad intelectual.
+Rhyzome fue desarrollado como un proyecto de carácter académico en el marco del programa de maestría de la Universidad del Valle.
 
-\pendiente{Verificar y documentar las licencias
-	de las principales dependencias de software y
-	los recursos gráficos de terceros utilizados
-	en la aplicación.}
+Al momento de la elaboración del presente informe, no se identificó un archivo de licencia de distribución explícita en los directorios raíz de los cuatro repositorios del proyecto:
+
+\begin{itemize}
+	\item Rhyzome-Back.
+	\item Rhyzome-Front.
+	\item Rhyzome-Documentation.
+	\item Rhyzome-Manuals.
+\end{itemize}
+
+La disponibilidad del código fuente y de la documentación en los repositorios no implica automáticamente la autorización para su modificación, reutilización o redistribución.
+
+La definición de una licencia de distribución para el código fuente y la documentación de Rhyzome podrá considerarse como parte de las actividades futuras de mantenimiento y evolución del proyecto, teniendo en cuenta las disposiciones institucionales aplicables en materia de propiedad intelectual.
+
+% --------------------------------------------------
+% 9.5.2. LICENCIAS DE COMPONENTES DE SOFTWARE
+% --------------------------------------------------
+
+\subsection{Licencias de componentes de software}
+
+Para el desarrollo del sistema se utilizaron bibliotecas y herramientas de software de terceros, principalmente distribuidas bajo licencias permisivas de código abierto.
+
+La identificación de las dependencias directas se realizó a partir de los archivos \texttt{requirements.txt} del backend y \texttt{package.json} del frontend.
+
+En la Tabla~\ref{tab:anexo_licencias_backend} se presentan las licencias de referencia de las principales dependencias del backend.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Licencias de las principales dependencias del backend}
+	\label{tab:anexo_licencias_backend}
+	\begin{tabular}{p{7cm} p{6.5cm}}
+		\hline
+		\textbf{Componente} & \textbf{Licencia} \\
+		\hline
+		
+		Flask & BSD-3-Clause \\
+		Flask-Cors & MIT \\
+		Joblib & BSD-3-Clause \\
+		Pandas & BSD-3-Clause \\
+		Python-dotenv & BSD-3-Clause \\
+		Scikit-learn & BSD-3-Clause \\
+		Supabase Python & MIT \\
+		Gunicorn & MIT \\
+		NumPy & BSD-3-Clause \\
+		
+		\hline
+	\end{tabular}
+	
+	\smallskip
+	\small Fuente: elaboración propia a partir de las dependencias declaradas por el proyecto y sus licencias de referencia.
+\end{table}
+
+Por su parte, la Tabla~\ref{tab:anexo_licencias_frontend} presenta las licencias de referencia de las principales bibliotecas y herramientas utilizadas en el frontend.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Licencias de las principales dependencias del frontend}
+	\label{tab:anexo_licencias_frontend}
+	\begin{tabular}{p{7cm} p{6.5cm}}
+		\hline
+		\textbf{Componente} & \textbf{Licencia} \\
+		\hline
+		
+		React y React DOM & MIT \\
+		React Router DOM & MIT \\
+		Tailwind CSS & MIT \\
+		Supabase JS & MIT \\
+		Lucide React & ISC \\
+		Sonner & MIT \\
+		Vite & MIT \\
+		Vitest & MIT \\
+		ESLint & MIT \\
+		Testing Library & MIT \\
+		
+		\hline
+	\end{tabular}
+	
+	\smallskip
+	\small Fuente: elaboración propia a partir de las dependencias declaradas por el proyecto y sus licencias de referencia.
+\end{table}
+
+Las licencias MIT, BSD-3-Clause e ISC permiten, en términos generales, el uso, modificación y redistribución del software, siempre que se respeten las condiciones establecidas en sus respectivos textos de licencia.
+
+Los textos de referencia de estas licencias pueden consultarse mediante los siguientes enlaces:
+
+\begin{itemize}
+	\item \textbf{Licencia MIT:}\\
+	\url{https://opensource.org/license/mit}
+	
+	\item \textbf{Licencia BSD-3-Clause:}\\
+	\url{https://opensource.org/license/bsd-3-clause}
+	
+	\item \textbf{Licencia ISC:}\\
+	\url{https://opensource.org/license/isc-license-txt}
+\end{itemize}
+
+La identificación presentada corresponde a las principales dependencias directas del proyecto y no constituye un inventario exhaustivo de las dependencias transitivas ni una auditoría formal de cumplimiento de licencias.
+
+Las licencias indicadas corresponden a las licencias de referencia de los componentes identificados. No se realizó una verificación individual de los archivos de licencia de todas las versiones efectivamente instaladas.
+
+Para futuras actividades de distribución del sistema deberán verificarse las licencias, avisos de derechos de autor y condiciones asociadas a las versiones utilizadas.
+
+% --------------------------------------------------
+% 9.5.3. LICENCIAS DE RECURSOS GRÁFICOS
+% --------------------------------------------------
+
+\subsection{Licencias de recursos gráficos}
+
+Para la representación visual de los mapas generados proceduralmente, Rhyzome incorpora recursos gráficos provenientes de Kenney, plataforma que proporciona recursos destinados al desarrollo de videojuegos y aplicaciones interactivas.
+
+Los paquetes de recursos gráficos de Kenney se distribuyen generalmente bajo la licencia Creative Commons CC0 1.0 Universal, la cual permite su uso, modificación y distribución bajo las condiciones establecidas en dicho instrumento.
+
+Los recursos y las condiciones generales de uso pueden consultarse mediante los siguientes enlaces:
+
+\begin{itemize}
+	\item \textbf{Proveedor de recursos gráficos:}\\
+	\url{https://kenney.nl/}
+	
+	\item \textbf{Catálogo de recursos:}\\
+	\url{https://kenney.nl/assets}
+	
+	\item \textbf{Creative Commons CC0 1.0 Universal:}\\
+	\url{https://creativecommons.org/publicdomain/zero/1.0/}
+\end{itemize}
+
+Durante la revisión del directorio de recursos públicos del frontend no se identificó un archivo de licencia asociado a los recursos gráficos incorporados.
+
+Por esta razón, no se verificaron de manera individual las condiciones de licenciamiento del paquete gráfico específico utilizado en Rhyzome.
+
+Se recomienda conservar la identificación del paquete gráfico original y su correspondiente información de licenciamiento como parte de las actividades futuras de mantenimiento documental.
+
+% --------------------------------------------------
+% 9.5.4. SERVICIOS EXTERNOS
+% --------------------------------------------------
+
+\subsection{Condiciones de uso de servicios externos}
+
+Los servicios externos utilizados para la autenticación, persistencia y despliegue del sistema, tales como Supabase, Render y Vercel, se encuentran sujetos a sus respectivos términos y condiciones de servicio.
+
+La utilización de estos servicios durante el desarrollo y despliegue del proyecto no implica la adquisición de derechos de propiedad sobre sus plataformas ni modifica las condiciones de licenciamiento de los componentes propios de Rhyzome.
+
+Cualquier modificación futura relacionada con el despliegue, distribución o explotación del sistema deberá considerar las condiciones vigentes de los servicios y recursos utilizados.
 
 % ==================================================
 % 9.6. PRESENTACIÓN FINAL Y/O VIDEO PITCH
@@ -354,16 +682,132 @@ aplicables en materia de propiedad intelectual.
 \section{Presentación final y/o video pitch}
 \label{anexo:material_demostrativo}
 
-Como complemento al informe final y a los entregables
-técnicos del proyecto, este apartado está destinado
-a reunir el material utilizado para la presentación,
-demostración y sustentación de Rhyzome.
+Como complemento al informe final y a los entregables técnicos del proyecto, se preparó una versión preliminar de una presentación web interactiva orientada a la exposición de los resultados obtenidos durante el desarrollo de Rhyzome.
 
-El material permitirá complementar la descripción
-del sistema mediante la exposición de los objetivos,
-la solución desarrollada, las principales funcionalidades,
-los resultados obtenidos y las conclusiones del proyecto.
+Este material tiene como propósito sintetizar los principales aspectos del proyecto, presentar la evolución del sistema y facilitar la demostración de las funcionalidades incorporadas en su versión V2.
 
-\pendiente{Incorporar los enlaces a la presentación
-	final, al material demostrativo y al video pitch,
-	según corresponda a los entregables de sustentación.}\right) 
+Asimismo, la presentación está orientada a comunicar el trabajo realizado durante el Sprint 3, el cumplimiento del alcance previsto y la consolidación de los entregables técnicos y documentales.
+
+% --------------------------------------------------
+% 9.6.1. PRESENTACIÓN FINAL DEL PROYECTO
+% --------------------------------------------------
+
+\subsection{Presentación final del proyecto}
+\label{anexo:presentacion_final}
+
+La presentación se plantea como un recurso digital independiente, implementado mediante HTML, CSS y JavaScript, permitiendo su consulta desde un navegador web sin necesidad de instalar herramientas adicionales.
+
+El formato seleccionado facilita la incorporación de enlaces a los repositorios del proyecto, los manuales del sistema y la aplicación desplegada.
+
+La presentación contempla los siguientes contenidos:
+
+\begin{itemize}
+	\item Contexto, problemática y objetivos
+	del proyecto.
+	
+	\item Evolución del sistema durante
+	los sprints de desarrollo.
+	
+	\item Alcance y cumplimiento de las
+	historias de usuario del Sprint 3.
+	
+	\item Arquitectura y tecnologías
+	utilizadas.
+	
+	\item Algoritmos de generación
+	procedural de mapas.
+	
+	\item Componente de Machine Learning
+	y generación adaptativa.
+	
+	\item Diseño experimental y principales
+	resultados obtenidos.
+	
+	\item Funcionalidades incorporadas
+	en Rhyzome V2.
+	
+	\item Pruebas y validación del sistema.
+	
+	\item Despliegue y entregables
+	documentales.
+	
+	\item Conclusiones y oportunidades
+	de mejora.
+\end{itemize}
+
+En la Tabla~\ref{tab:anexo_presentacion_final} se presentan los datos de identificación propuestos para este entregable.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Identificación de la presentación final del proyecto}
+	\label{tab:anexo_presentacion_final}
+	\begin{tabular}{p{5cm} p{8.5cm}}
+		\hline
+		\textbf{Atributo} & \textbf{Descripción} \\
+		\hline
+		
+		Código & RHY-PRES-01 \\
+		
+		Nombre &
+		Presentación final del proyecto Rhyzome \\
+		
+		Versión prevista & 1.0 \\
+		
+		Versión del sistema & V2 \\
+		
+		Formato &
+		Presentación web interactiva \\
+		
+		Tecnologías &
+		HTML, CSS y JavaScript \\
+		
+		Repositorio previsto &
+		Rhyzome-Documentation \\
+		
+		Estado &
+		Versión preliminar pendiente de revisión
+		y publicación definitiva. \\
+		
+		\hline
+	\end{tabular}
+	
+	\smallskip
+	\small Fuente: elaboración propia.
+\end{table}
+
+La presentación constituye un recurso complementario para la revisión de los resultados del proyecto y podrá utilizarse como material de apoyo durante las actividades de exposición y sustentación.
+
+El cumplimiento técnico del alcance del Sprint 3 y la aceptación académica de sus entregables constituyen aspectos diferenciados. El cierre formal del sprint se encuentra sujeto a la revisión y aprobación correspondiente por parte del docente.
+
+\pendiente{Finalizar la revisión de la presentación
+	web interactiva RHY-PRES-01, publicar su versión
+	definitiva e incorporar el enlace de acceso
+	al presente apartado.}
+
+% --------------------------------------------------
+% 9.6.2. ACCESO A LA APLICACIÓN DESPLEGADA
+% --------------------------------------------------
+
+\subsection{Acceso a la aplicación desplegada}
+\label{anexo:aplicacion_desplegada}
+
+Como complemento al material de presentación, se incluyen los enlaces correspondientes a los componentes desplegados de Rhyzome.
+
+Estos recursos permiten acceder al prototipo funcional y consultar el estado del servicio del backend, sujeto a la disponibilidad de las plataformas de despliegue utilizadas.
+
+\begin{itemize}
+	\item \textbf{Aplicación web:}\\
+	\url{https://rhyzome-front-lilac.vercel.app/}
+	
+	\item \textbf{Servicio del backend:}\\
+	\url{https://rhyzome-back.onrender.com/}
+	
+	\item \textbf{Verificación del estado del backend:}\\
+	\url{https://rhyzome-back.onrender.com/api/health}
+\end{itemize}
+
+La aplicación desplegada permite realizar demostraciones de las funcionalidades del sistema, incluyendo la generación procedural de mapas, la generación adaptativa basada en niveles de complejidad, la consulta de métricas y la visualización del historial de mapas.
+
+La presentación web, los manuales y los repositorios del proyecto complementan la demostración del prototipo y proporcionan los recursos necesarios para consultar los resultados obtenidos durante el desarrollo de Rhyzome.
+
+De esta manera, los anexos del presente informe centralizan el acceso a los principales artefactos técnicos, experimentales y documentales del proyecto, favoreciendo su consulta, mantenimiento y continuidad.
