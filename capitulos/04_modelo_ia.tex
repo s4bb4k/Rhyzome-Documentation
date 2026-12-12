@@ -130,8 +130,6 @@ La Tabla~\ref{tab:modelos_considerados} sintetiza los fundamentos y propósitos 
 	
 \end{table}
 
-\FloatBarrier
-
 La selección de los clasificadores se fundamenta en los resultados obtenidos mediante los protocolos de evaluación experimental. El estudio especializado considera modelos independientes por familia procedural, mientras que Rhyzome incorpora un único clasificador Random Forest para los cuatro biomas.
 
 Los criterios de selección y la configuración definitiva del modelo se presentan en la Sección~\ref{sec:desempeno_ia}.
@@ -143,7 +141,7 @@ Los criterios de selección y la configuración definitiva del modelo se present
 \section{Dataset: fuente, características y preprocesamiento}
 \label{sec:dataset_ia}
 
-El entrenamiento del componente inteligente de Rhyzome  se fundamenta en conjuntos de datos sintéticos obtenidos mediante generación procedural, complementados con muestras externas destinadas al análisis de propiedades estructurales.
+El entrenamiento del componente inteligente de Rhyzome se fundamenta exclusivamente en conjuntos de datos sintéticos obtenidos mediante generación procedural. El estudio especializado considera, por separado, muestras externas con fines exploratorios.
 
 % ============================================================
 % 4.2.1 ORIGEN Y COMPOSICIÓN DEL DATASET
@@ -220,17 +218,15 @@ La Tabla~\ref{tab:comparacion_datasets_experimentales} resume la composición de
 	
 \end{table}
 
-\FloatBarrier
-
 Ambos conjuntos presentan una distribución aproximadamente equilibrada entre las categorías de complejidad. En el estudio especializado, Perlin Noise representa el 75\% de las muestras, mientras que autómatas celulares representa el 25\% restante.
 
-\textbf{Datos externos complementarios.}
+\subsubsection{Datos externos complementarios}
 
-Como referencia externa se utiliza The Video Game Level Corpus (VGLC), un repositorio académico de niveles de videojuegos destinado a investigaciones sobre inteligencia artificial y generación procedural de contenido \parencite{summerville2016}.
+La utilización de The Video Game Level Corpus (VGLC) \parencite{summerville2016} respondió al interés de disponer de una referencia externa de mapas procedentes de videojuegos existentes, con el propósito de explorar las diferencias entre sus propiedades estructurales y las de los escenarios generados proceduralmente.
 
 A partir de archivos correspondientes a The Legend of Zelda se obtuvieron 200 ventanas de $32 \times 32$ celdas, utilizando desplazamientos de 16 celdas. Los caracteres \texttt{X}, \texttt{\#} y \texttt{W} se interpretaron como obstáculos, mientras que los restantes se consideraron espacios transitables. Se aplicó relleno con obstáculos cuando fue necesario y se seleccionaron ventanas con proporciones de espacio transitable entre el 5\% y el 95\%.
 
-Estas muestras se mantuvieron separadas del entrenamiento y de la evaluación supervisada, debido a que no disponen de etiquetas de complejidad equivalentes a las definidas en Rhyzome. Su finalidad fue comparar distribuciones de propiedades estructurales.
+Estas muestras tuvieron un propósito exclusivamente exploratorio y se mantuvieron separadas del entrenamiento y de la evaluación supervisada, debido a la ausencia de etiquetas de complejidad equivalentes a las definidas en Rhyzome. Por tanto, su utilización no constituye una validación externa del desempeño predictivo del modelo definitivo.
 
 El repositorio utilizado se encuentra disponible en \url{https://github.com/TheVGLC/TheVGLC}. La descarga se realizó desde la rama \texttt{master}, sin registrar el identificador específico del commit, lo cual limita la reproducción exacta de las muestras externas seleccionadas.
 
@@ -322,8 +318,6 @@ La Tabla~\ref{tab:caracteristicas_entrada_ml} presenta las ocho características
 	
 \end{table}
 
-\FloatBarrier
-
 El estudio especializado incorpora adicionalmente las dimensiones del mapa, representadas mediante las variables \texttt{width} y \texttt{height}, obteniendo un total de diez características.
 
 La Figura~\ref{fig:representacion_estructural_mapas} ilustra la transformación de la matriz de colisiones y la extracción de características estructurales.
@@ -345,8 +339,6 @@ La Figura~\ref{fig:representacion_estructural_mapas} ilustra la transformación 
 	
 	\notatabla{Elaboración propia. Ejemplo ilustrativo de la extracción de características.}
 \end{figure}
-
-\FloatBarrier
 
 En el ejemplo se identifican dos regiones transitables mediante búsqueda en anchura (BFS), considerando una conectividad de cuatro vecinos. La proporción de espacio transitable es de $0{,}20$, el número de regiones conectadas es dos y la proporción correspondiente a la región de mayor tamaño es de $0{,}80$.
 
@@ -438,12 +430,10 @@ La Tabla~\ref{tab:perfiles_complejidad_v2} presenta los parámetros utilizados p
 	
 \end{table}
 
-\FloatBarrier
-
 Estos parámetros constituyen hipótesis experimentales orientadas a producir diferencias estructurales entre los perfiles generativos. Durante la construcción del dataset V2, la predicción mediante aprendizaje automático permanece desactivada, de manera que las etiquetas corresponden exclusivamente a los
 perfiles solicitados.
 
-\textbf{Índice auxiliar de complejidad estructural.}
+\subsubsection{Índice auxiliar de complejidad estructural}
 
 En el estudio especializado se utiliza un índice denominado \texttt{complexity\_score}, destinado a analizar la correspondencia entre los perfiles solicitados y las propiedades estructurales de los mapas.
 
@@ -470,7 +460,7 @@ La coincidencia entre la complejidad solicitada y la observada fue del 58,59\%, 
 
 El índice auxiliar y la complejidad observada no se utilizan como variables de entrada ni como etiquetas del entrenamiento supervisado.
 
-\textbf{Codificación de las categorías.}
+\subsubsection{Codificación de las categorías}
 
 La evaluación global del estudio especializado utiliza la correspondencia bajo (0), medio (1) y alto (2), mientras que los artefactos especializados utilizan alto (0), bajo (1) y medio (2).
 
@@ -487,7 +477,7 @@ Las etiquetas representan perfiles generativos definidos experimentalmente y no 
 
 El preprocesamiento comprende la validación de los registros, la selección de características, la codificación de las etiquetas y la estandarización de las variables cuando el algoritmo de clasificación lo requiere.
 
-\textbf{Validación e integridad de los datos.}
+\subsubsection{Validación e integridad de los datos}
 
 Los procedimientos experimentales verifican la existencia de las características requeridas, la ausencia de valores nulos o no finitos y la validez de las categorías de complejidad.
 
@@ -496,7 +486,7 @@ La revisión del archivo
 
 La ausencia de registros duplicados no garantiza que todos los mapas presenten estructuras diferentes, debido a que el archivo contiene características extraídas y metadatos, en lugar de las matrices completas de los escenarios.
 
-\textbf{Preparación y estandarización.}
+\subsubsection{Preparación y estandarización}
 
 Las variables de entrada se organizan en una matriz de características $\mathbf{X}$ y las etiquetas en un vector $\mathbf{y}$. Las dimensiones de las matrices experimentales se expresan mediante:
 
@@ -523,7 +513,7 @@ donde $\mu_j$ y $s_j$ corresponden a la media y al factor de escala de la caract
 
 La transformación se incorpora mediante pipelines, evitando utilizar estadísticas de los conjuntos de validación o prueba durante su ajuste. Random Forest y Gradient Boosting no requieren esta etapa de estandarización.
 
-\textbf{Partición del estudio especializado.}
+\subsubsection{Partición del estudio especializado}
 
 El estudio especializado utiliza una separación estratificada del 80\% para entrenamiento y 20\% para prueba, mediante \texttt{train\_test\_split}.
 
@@ -531,7 +521,7 @@ La evaluación global comprende 8.000 muestras de entrenamiento y 2.000 de prueb
 
 El procedimiento se repite utilizando las semillas experimentales 42, 123 y 2026, aplicando validación cruzada estratificada de cinco particiones sobre el conjunto de entrenamiento, conforme a la Sección~\ref{sec:validacion_cruzada_ia}.
 
-\textbf{Partición del conjunto de datos V2.}
+\subsubsection{Partición del conjunto de datos V2}
 
 El entrenamiento definitivo utiliza una separación agrupada mediante \texttt{GroupShuffleSplit}, considerando la semilla de generación como identificador de grupo.
 
@@ -583,13 +573,11 @@ La Tabla~\ref{tab:particion_dataset_unificado} presenta las particiones obtenida
 	
 \end{table}
 
-\FloatBarrier
-
 El conjunto de entrenamiento se utiliza para ajustar los clasificadores, el de validación para seleccionar el modelo con mayor F1 Macro y el de prueba para evaluar exclusivamente el clasificador seleccionado.
 
 Aunque la separación agrupada no aplica estratificación explícita, el procedimiento verifica la presencia de las tres categorías en cada partición.
 
-\textbf{Prevención de fuga de información.}
+\subsubsection{Prevención de fuga de información}
 
 El entrenamiento de Rhyzome verifica que los conjuntos de semillas de entrenamiento, validación y prueba sean disjuntos:
 
@@ -707,8 +695,6 @@ La Tabla~\ref{tab:estrategias_experimentales_ml} resume las principales diferenc
 	
 \end{table}
 
-\FloatBarrier
-
 El protocolo especializado comprende 270 ajustes de estimadores durante la validación cruzada, correspondientes a seis clasificadores, tres semillas, cinco particiones y tres ámbitos de evaluación. Adicionalmente, se realizan 54 ajustes sobre los conjuntos completos de entrenamiento para su evaluación en prueba.
 
 Estas cantidades corresponden a los ajustes principales del protocolo y no incluyen operaciones internas de los estimadores ni ajustes adicionales asociados a la exportación de artefactos.
@@ -803,11 +789,9 @@ La Tabla~\ref{tab:hiperparametros_ia} presenta los principales hiperparámetros 
 	
 \end{table}
 
-\FloatBarrier
-
 La estandarización de las características se aplica a Regresión Logística, KNN, SVM y MLP mediante pipelines de scikit-learn \parencite{pedregosa2011}, conforme al procedimiento descrito en la Subsección~\ref{subsec:preprocesamiento_dataset}. Random Forest y Gradient Boosting utilizan las características sin estandarización.
 
-\textbf{Reproducibilidad del entrenamiento.}
+\subsubsection{Reproducibilidad del entrenamiento}
 
 El estudio especializado utiliza las semillas experimentales 42, 123 y 2026, mientras que los artefactos seleccionados corresponden a la configuración con semilla 42.
 
@@ -911,8 +895,6 @@ La Tabla~\ref{tab:metricas_clasificacion_ia} presenta las métricas utilizadas, 
 	\end{tabularx}
 	
 \end{table}
-
-\FloatBarrier
 
 En las expresiones anteriores, $P_k$ y $R_k$ corresponden a la precisión y sensibilidad de la clase $k$, respectivamente.
 
@@ -1054,8 +1036,6 @@ La Tabla~\ref{tab:metricas_estructurales_v2} consolida los indicadores estructur
 	
 \end{table}
 
-\FloatBarrier
-
 Los indicadores calculados por el servicio de evaluación estructural se incorporan al objeto \texttt{metrics} de la respuesta del backend. La interfaz gráfica complementa estos valores mediante cálculos derivados de las capas del mapa.
 
 La transitabilidad, conectividad, densidades y mayor área transitable se expresan entre 0 y 1. Una conectividad cercana a 1 indica que casi todo el espacio transitable pertenece a una sola región, mientras que una densidad elevada indica una mayor ocupación por el elemento medido. El número de regiones, tipos de terreno, tipos de objetos y solapamientos son conteos enteros no negativos; cero solapamientos inválidos es el resultado deseable. El balance definido en la tabla varía entre 0,35 y 1, con su máximo cuando la transitabilidad es 0,65. Salvo los solapamientos inválidos, no existe un valor óptimo universal para todos los perfiles y biomas.
@@ -1076,7 +1056,7 @@ La entropía semántica del terreno se diferencia de la entropía binaria utiliz
 
 El gráfico radar de la interfaz representa conjuntamente la accesibilidad, conectividad, mayor área transitable, balance estructural, densidad de bordes y densidad de obstáculos. Esta representación tiene un propósito descriptivo y no constituye una puntuación global de calidad.
 
-\textbf{Relación con el componente inteligente.}
+\subsubsection{Relación con el componente inteligente}
 
 Las ocho características utilizadas por el clasificador definitivo se presentan en la Tabla~\ref{tab:caracteristicas_entrada_ml}.
 
@@ -1127,7 +1107,7 @@ La estabilidad del desempeño se analiza mediante la desviación estándar muest
 
 Los resultados y su relación con la selección de los clasificadores se presentan en la Sección~\ref{sec:desempeno_ia}.
 
-\textbf{Protocolo de validación de Rhyzome.}
+\subsection*{Protocolo de validación de Rhyzome}
 
 A diferencia del estudio especializado, el entrenamiento definitivo de Rhyzome no utiliza validación cruzada de cinco particiones.
 
@@ -1228,8 +1208,6 @@ La Tabla~\ref{tab:resultados_validacion_cruzada} presenta los resultados consoli
 	
 \end{table}
 
-\FloatBarrier
-
 En la evaluación global, el perceptrón multicapa (MLP) obtuvo el mayor F1 Macro promedio (0,8022).
 
 En las evaluaciones especializadas, la Regresión Logística alcanzó el mayor promedio para Perlin Noise (0,8203), mientras que el MLP obtuvo el mayor promedio para autómatas celulares (0,8054).
@@ -1303,8 +1281,6 @@ La Tabla~\ref{tab:seleccion_modelo_v2} presenta los resultados utilizados para s
 	
 \end{table}
 
-\FloatBarrier
-
 Random Forest obtuvo el mayor F1 Macro sobre el conjunto de validación, con un valor de 0,9840, seguido de KNN con 0,9813. De acuerdo con el criterio establecido en el procedimiento de entrenamiento, Random Forest fue seleccionado como clasificador definitivo de Rhyzome.
 
 Posteriormente, el modelo seleccionado fue evaluado sobre el conjunto independiente de prueba, compuesto por 1.512 mapas, obteniendo una exactitud del 98,08\% y un F1 Macro de 0,9808.
@@ -1317,7 +1293,7 @@ Sin embargo, esta ventaja arquitectónica constituye un beneficio de la estrateg
 
 Las diferencias entre los conjuntos de datos, las características de entrada y los protocolos de evaluación impiden atribuir directamente el incremento de desempeño respecto al estudio especializado al cambio de algoritmo.
 
-\textbf{Análisis de los resultados en prueba.}
+\subsubsection{Análisis de los resultados en prueba}
 
 La Tabla~\ref{tab:confusion_rf_v2} presenta la matriz de confusión del clasificador definitivo, conforme a la interpretación descrita en la Subsección~\ref{subsec:matrices_confusion}.
 
@@ -1476,8 +1452,6 @@ La Tabla~\ref{tab:configuracion_definitiva_modelo} presenta los principales par�
 	
 \end{table}
 
-\FloatBarrier
-
 El clasificador seleccionado conserva los parámetros aprendidos durante su ajuste sobre el conjunto de entrenamiento.
 
 Una vez evaluado sobre los conjuntos de validación y prueba, el modelo se serializa mediante Joblib, sin realizar un nuevo entrenamiento después de su selección.
@@ -1577,8 +1551,6 @@ La Tabla~\ref{tab:trazabilidad_componente_ia} consolida los principales archivos
 	\end{tabularx}
 	
 \end{table}
-
-\FloatBarrier
 
 Los artefactos \texttt{best\_perlin.joblib} y \texttt{best\_cellular.joblib}, obtenidos durante el estudio especializado, se conservan como evidencia experimental y no corresponden al modelo utilizado por el adaptador de inferencia de Rhyzome.
 
