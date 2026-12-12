@@ -194,17 +194,23 @@ La Tabla~\ref{tab:infraestructura_despliegue} resume los servicios y sus respons
 \end{table}
 
 
-\textbf{Comunicación entre los componentes.} La comunicación entre los diferentes nodos del sistema se realiza mediante protocolos web y servicios REST.
+\subsubsection{Comunicación entre los componentes}
+
+La comunicación entre los diferentes nodos del sistema se realiza mediante protocolos web y servicios REST.
 
 Inicialmente, el navegador del usuario establece una conexión HTTPS con Vercel para obtener los archivos necesarios para la ejecución del frontend. Una vez cargada la aplicación, las solicitudes relacionadas con la generación procedural de mapas se envían directamente desde el navegador hacia los servicios REST desplegados en Render, mediante estructuras de datos en formato JSON. El backend procesa los parámetros recibidos, ejecuta los algoritmos de generación procedural, calcula las características estructurales de los mapas y utiliza el modelo de aprendizaje automático para apoyar la evaluación y selección de los escenarios generados. Por otra parte, las operaciones relacionadas con la autenticación, la administración de sesiones y la persistencia de mapas se realizan mediante los servicios proporcionados por Supabase.
 
 Esta distribución permite que las operaciones de generación procedural y aprendizaje automático se ejecuten en el backend, evitando trasladar el procesamiento computacional al dispositivo del usuario.
 
-\textbf{Estrategia de despliegue.} El proyecto utiliza repositorios independientes para la administración del código fuente del frontend y backend, permitiendo gestionar de manera separada los cambios realizados sobre cada componente. La integración continua se apoya en GitHub Actions, mediante flujos de trabajo destinados a la ejecución de pruebas automatizadas y la verificación del código fuente.
+\subsubsection{Estrategia de despliegue}
+
+El proyecto utiliza repositorios independientes para la administración del código fuente del frontend y backend, permitiendo gestionar de manera separada los cambios realizados sobre cada componente. La integración continua se apoya en GitHub Actions, mediante flujos de trabajo destinados a la ejecución de pruebas automatizadas y la verificación del código fuente.
 
 La publicación del frontend se realiza mediante Vercel, mientras que el backend se encuentra alojado en Render. Para la versión actual de la aplicación, el despliegue del backend requiere la activación manual del proceso de publicación. La separación entre los ambientes de desarrollo y producción facilita la validación de los cambios antes de su incorporación a la versión disponible para los usuarios.
 
-\textbf{Consideraciones de infraestructura.} La arquitectura de despliegue seleccionada proporciona una base para la evolución independiente de los componentes del sistema, permitiendo realizar actualizaciones sobre la interfaz, los servicios REST y el modelo de aprendizaje automático. Sin embargo, el rendimiento del sistema depende de los recursos computacionales disponibles en las plataformas de alojamiento, especialmente durante la ejecución de los procesos de generación adaptativa.
+\subsubsection{Consideraciones de infraestructura}
+
+La arquitectura de despliegue seleccionada proporciona una base para la evolución independiente de los componentes del sistema, permitiendo realizar actualizaciones sobre la interfaz, los servicios REST y el modelo de aprendizaje automático. Sin embargo, el rendimiento del sistema depende de los recursos computacionales disponibles en las plataformas de alojamiento, especialmente durante la ejecución de los procesos de generación adaptativa.
 
 En particular, los tiempos de respuesta pueden verse afectados por la inicialización del servicio backend, las dimensiones de los mapas solicitados y la cantidad de candidatos generados durante cada solicitud. Estos factores son relevantes para la evaluación del rendimiento y la identificación de futuras oportunidades de optimización de la aplicación.
 
@@ -329,7 +335,9 @@ La Tabla~\ref{tab:stack_tecnologico} presenta las principales tecnologías y fra
 	\notatabla{Las tecnologías presentadas corresponden al stack tecnológico de Rhyzome y se encuentran agrupadas de acuerdo con su responsabilidad dentro de la arquitectura del sistema.}
 \end{table}
 
-\textbf{Herramientas de desarrollo y soporte.}
+\subsubsection{Herramientas de desarrollo y soporte}
+
+
 
 Además de las tecnologías utilizadas en la implementación del sistema, el proyecto incorpora herramientas de soporte orientadas al control de versiones, la automatización de pruebas, el despliegue y la gestión del desarrollo.
 
@@ -499,7 +507,7 @@ La Figura~\ref{fig:navegacion_interfaz} representa la organización funcional de
 
 \begin{figure}[!htbp]
 	\centering
-	\caption{Arquitectura de navegación de Rhyzome V2}
+	\caption{Arquitectura de navegación de Rhyzome}
 	\label{fig:navegacion_interfaz}
 	\includegraphics[width=0.95\linewidth,height=0.55\textheight,keepaspectratio]{imagenes/navegacion.png}
 	\notatabla{Elaboración propia.}
@@ -582,7 +590,9 @@ La Tabla~\ref{tab:criterios_diseno_interfaz} presenta los principales criterios 
 
 La aplicación de estos criterios busca reducir la complejidad de interacción con los algoritmos de generación procedural y el componente inteligente. Asimismo, la separación de las funcionalidades permite organizar la experiencia de usuario alrededor de las principales tareas del sistema, evitando que los detalles técnicos de implementación interfieran directamente con el proceso de generación de mapas.
 
-\textbf{Evolución de la interfaz.}
+\subsubsection{Evolución de la interfaz}
+
+
 \label{subsec:resultados_diseno_interfaz}
 Las Figuras~\ref{fig:interfaz_rhyzome_v1} y~\ref{fig:resultado_final_interfaz} presentan las interfaces inicial y definitiva. En V1 los parámetros y los indicadores de evaluación se concentran en el panel lateral.
 
@@ -598,7 +608,7 @@ En V2 se separan la generación y las métricas mediante pestañas, se simplific
 
 \begin{figure}[!htbp]
 	\centering
-	\caption{Interfaz definitiva de Rhyzome V2}
+	\caption{Interfaz definitiva de Rhyzome}
 	\label{fig:resultado_final_interfaz}
 	\label{fig:interfaz_rhyzome_v2}
 	\includegraphics[width=\linewidth,height=.45\textheight,keepaspectratio]{imagenes/Interfaces/interfaz_v2.png}
@@ -643,7 +653,8 @@ La selección utiliza un orden lexicográfico que prioriza la coincidencia de cl
 	i^*=\min\left(\underset{1\leq i\leq N}{\operatorname{arg\,max}}_{\mathrm{lex}}(m_i,p_i)\right),\qquad M^*=M_{i^*}.
 	\label{eq:seleccion_mapa}
 \end{equation}
-El mínimo conserva el primer candidato en caso de empate exacto. Si ninguno coincide con la clase solicitada, se selecciona el de mayor probabilidad objetivo. Las métricas estructurales acompañan la respuesta, pero no constituyen un criterio adicional de ordenamiento en el servicio adaptativo V2. Por tanto, no se garantiza una coincidencia exacta en todas las solicitudes.
+
+En caso de empate, se conserva el primer candidato. Si ninguno coincide con la clase solicitada, se selecciona el de mayor probabilidad objetivo. Las métricas estructurales acompañan la respuesta, pero no intervienen en el ordenamiento de los candidatos. Por tanto, la coincidencia con la clase solicitada no está garantizada.
 
 \FloatBarrier
 
