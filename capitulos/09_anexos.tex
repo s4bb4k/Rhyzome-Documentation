@@ -199,7 +199,7 @@ En la Tabla~\ref{tab:anexo_dataset_final} se presenta la distribución del conju
 	\notatabla{elaboración propia a partir del manifiesto y los resultados del experimento especializado.}
 \end{table}
 
-El conjunto experimental final fue utilizado para la evaluación de modelos de clasificación orientados a la identificación de tres niveles de complejidad: bajo, medio y alto.
+El conjunto experimental especializado fue utilizado para la evaluación de modelos de clasificación orientados a la identificación de tres niveles de complejidad: bajo, medio y alto.
 
 A diferencia de la etapa experimental inicial, el experimento especializado incorporó diez características de entrada relacionadas con las dimensiones, la distribución espacial y las propiedades estructurales de los mapas.
 
@@ -246,7 +246,7 @@ El experimento especializado y sus modelos se conservan como antecedentes y no d
 \subsection{Artefactos de Machine Learning}
 \label{anexo:artefactos_ml}
 
-Como resultado del proceso experimental se conservaron diferentes artefactos asociados a la configuración, evaluación y selección de los modelos de Machine Learning incorporados en Rhyzome.
+Como resultado del proceso experimental se conservaron diferentes artefactos asociados a la configuración, evaluación y selección de los modelos de Machine Learning evaluados durante el estudio especializado de Rhyzome.
 
 Estos recursos se encuentran organizados principalmente en el directorio \texttt{experiment/artifacts/} del repositorio Rhyzome-Back.
 
@@ -523,7 +523,7 @@ Estos recursos facilitan la consulta de información técnica relacionada con la
 
 \subsection{Recurso externo de referencia}
 
-El Video Game Level Corpus (VGLC) constituye un recurso externo de consulta para el estudio de niveles de videojuegos. Se distingue de los conjuntos de datos generados específicamente para Rhyzome.
+El Video Game Level Corpus (VGLC) constituye un recurso externo de referencia exploratoria para el estudio de las propiedades estructurales de niveles de videojuegos. Sus muestras no formaron parte del entrenamiento ni de la evaluación supervisada del modelo definitivo de Rhyzome.
 
 \url{https://github.com/TheVGLC/TheVGLC}
 
@@ -702,17 +702,15 @@ La utilización de estos servicios durante el desarrollo y despliegue del proyec
 Cualquier modificación futura relacionada con el despliegue, distribución o explotación del sistema deberá considerar las condiciones vigentes de los servicios y recursos utilizados.
 
 % ==================================================
-% 9.6. PRESENTACIÓN FINAL Y/O VIDEO PITCH
+% 9.6. MATERIAL DEMOSTRATIVO
 % ==================================================
 
-\section{Presentación final y/o video pitch}
+\section{Material demostrativo}
 \label{anexo:material_demostrativo}
 
-Como complemento al informe final y a los entregables técnicos del proyecto, se preparó una versión preliminar de una presentación web interactiva orientada a la exposición de los resultados obtenidos durante el desarrollo de Rhyzome.
+Como complemento al informe final y a los entregables técnicos del proyecto, se dispone de un video demostrativo de Rhyzome V2 y se contempla una presentación académica orientada a comunicar la evolución y los resultados del proyecto.
 
-Este material tiene como propósito sintetizar los principales aspectos del proyecto, presentar la evolución del sistema y facilitar la demostración de las funcionalidades incorporadas en su versión V2.
-
-Asimismo, la presentación está orientada a comunicar el trabajo realizado durante el Sprint 4, el estado del alcance previsto y la consolidación de los entregables técnicos y documentales.
+Estos recursos cumplen propósitos complementarios: la presentación sintetiza el desarrollo del proyecto y el video muestra la interacción con la aplicación desplegada.
 
 % --------------------------------------------------
 % 9.6.1. PRESENTACIÓN FINAL DEL PROYECTO
@@ -721,9 +719,7 @@ Asimismo, la presentación está orientada a comunicar el trabajo realizado dura
 \subsection{Presentación final del proyecto}
 \label{anexo:presentacion_final}
 
-La presentación se plantea como un recurso digital independiente, implementado mediante HTML, CSS y JavaScript, permitiendo su consulta desde un navegador web sin necesidad de instalar herramientas adicionales.
-
-El formato seleccionado facilita la incorporación de enlaces a los repositorios del proyecto, los manuales del sistema y la aplicación desplegada.
+La presentación académica constituye un recurso digital de apoyo para la exposición de los resultados del proyecto y la consulta de sus principales entregables.
 
 La presentación contempla los siguientes contenidos:
 
@@ -784,10 +780,7 @@ En la Tabla~\ref{tab:anexo_presentacion_final} se presentan los datos de identif
 		Versión del sistema & V2 \\ \hline
 		
 		Formato &
-		Presentación web interactiva \\ \hline
-		
-		Tecnologías &
-		HTML, CSS y JavaScript \\ \hline
+		Presentación académica digital \\ \hline
 		
 		Repositorio previsto &
 		Rhyzome-Documentation \\ \hline
@@ -807,12 +800,30 @@ La presentación constituye un recurso complementario para la revisión de los r
 Los tres primeros sprints se encuentran cerrados según los registros consolidados del capítulo de gestión ágil. El Sprint 4 permanece activo mientras se completa la revisión académica del informe y la atención de observaciones. La presentación no constituye evidencia de cierre formal del sprint.
 
 \pendiente{Finalizar la revisión de la presentación
-	web interactiva RHY-PRES-01, publicar su versión
+	académica RHY-PRES-01, publicar su versión
 	definitiva e incorporar el enlace de acceso
 	al presente apartado.}
 
 % --------------------------------------------------
-% 9.6.2. ACCESO A LA APLICACIÓN DESPLEGADA
+% 9.6.2. VIDEO DEMOSTRATIVO
+% --------------------------------------------------
+
+\subsection{Video demostrativo}
+\label{anexo:video_demostrativo}
+
+Como evidencia complementaria del funcionamiento de Rhyzome V2, se elaboró un video breve, sin narración, orientado a mostrar la navegación por la aplicación desplegada y la interacción con sus principales funcionalidades.
+
+El recurso audiovisual se encuentra disponible en YouTube y puede consultarse mediante el siguiente enlace:
+
+\begin{itemize}
+	\item \href{https://youtu.be/kjLL5Tq66Ns}
+	{Rhyzome V2 -- Demostración funcional de la aplicación}.
+\end{itemize}
+
+El video complementa la descripción del material demostrativo presentada en el apartado~\ref{sec:material_demostrativo}.
+
+% --------------------------------------------------
+% 9.6.3. ACCESO A LA APLICACIÓN DESPLEGADA
 % --------------------------------------------------
 
 \subsection{Acceso a la aplicación desplegada}
@@ -820,7 +831,7 @@ Los tres primeros sprints se encuentran cerrados según los registros consolidad
 
 Como complemento al material de presentación, se incluyen los enlaces correspondientes a los componentes desplegados de Rhyzome.
 
-Estos recursos permiten acceder al aplicación funcional y consultar el estado del servicio del backend, sujeto a la disponibilidad de las plataformas de despliegue utilizadas.
+Estos recursos permiten acceder a la aplicación funcional y consultar el estado del servicio del backend, sujeto a la disponibilidad de las plataformas de despliegue utilizadas.
 
 \begin{itemize}
 	\item \textbf{Aplicación web:}\\
@@ -835,6 +846,6 @@ Estos recursos permiten acceder al aplicación funcional y consultar el estado d
 
 La aplicación desplegada permite realizar demostraciones de las funcionalidades del sistema, incluyendo la generación procedural de mapas, la generación adaptativa basada en niveles de complejidad, la consulta de métricas y la visualización del historial de mapas.
 
-La presentación web, los manuales y los repositorios del proyecto complementan la demostración de la aplicación y proporcionan los recursos necesarios para consultar los resultados obtenidos durante el desarrollo de Rhyzome.
+La presentación académica, el video demostrativo, los manuales y los repositorios del proyecto complementan la demostración de la aplicación y proporcionan los recursos necesarios para consultar los resultados obtenidos durante el desarrollo de Rhyzome.
 
 De esta manera, los anexos del presente informe centralizan el acceso a los principales artefactos técnicos, experimentales y documentales del proyecto, favoreciendo su consulta, mantenimiento y continuidad.
