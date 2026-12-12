@@ -180,8 +180,6 @@ La \href{https://rhyzome.atlassian.net/jira/browse/HU-35}{HU-35}, asociada a la 
 	\end{minipage}
 \end{figure}
 
-\FloatBarrier
-
 \subsection{Definición de criterios de aceptación}
 \label{subsec:criterios_aceptacion}
 
@@ -202,10 +200,8 @@ Los criterios de aceptación establecen condiciones verificables del resultado; 
 		Revisión del informe & Atención de observaciones antes del cierre. \\ \hline
 		
 	\end{tabularx}
+	\notatabla{Elaboración propia a partir de los criterios de aceptación y validación registrados para la HU-35 en Jira.}
 \end{table}
-
-\FloatBarrier
-
 
 \begin{figure}[!htbp]
 	\centering
@@ -286,8 +282,6 @@ La definición de terminado (DoD) establece las condiciones comunes de calidad d
 El cierre requiere verificar los criterios particulares y las condiciones aplicables del DoD, conservar evidencias y actualizar el estado a Listo en Jira (denominado Finalizado en el documento del DoD). En la HU-35, la elaboración de los nueve capítulos ha finalizado, pero la revisión académica y la atención de observaciones continúan. Durante el desarrollo se compartieron progresivamente los enlaces a las versiones de los capítulos con la profesora asesora; los tiempos de revisión fueron superiores a los de elaboración de algunos apartados, lo que permitió avanzar en los capítulos restantes mientras se recibían observaciones.
 
 La historia permanece en curso hasta completar la validación y formalizar su cierre. Los archivos fuente y las modificaciones del informe se gestionan en el repositorio \href{https://github.com/s4bb4k/Rhyzome-Documentation}{Rhyzome-Documentation}, como evidencia complementaria de avance y trazabilidad. La existencia del entregable no implica que se haya verificado íntegramente el DoD.
-
-\FloatBarrier
 
 \subsection{Trazabilidad de las historias de usuario}
 \label{subsec:trazabilidad_historias_usuario}
@@ -389,6 +383,7 @@ Las HU-36, HU-37 y HU-38 reúnen 16 subtareas finalizadas con referencias docume
 		HU-38 & HU-98 & Inventario de entregables & \href{https://rhyzome.atlassian.net/wiki/spaces/~712020f1783df528514a259394d8f9f797f797/pages/36438045}{Confluence} \\ \hline
 		
 	\end{tabularx}
+	\notatabla{Elaboración propia a partir de las historias, subtareas y referencias documentales registradas en Jira y Confluence.}
 \end{table}
 
 \begin{equation}
@@ -425,8 +420,6 @@ La planificación partió de la revisión del backlog, la definición del objeti
 		\textit{Nota.} Elaboración propia a partir de los elementos identificados en los documentos de Sprint Planning registrados en Confluence y la organización del trabajo en Jira. La figura representa una síntesis de la estrategia de planificación adoptada en el contexto del proyecto.
 	\end{minipage}
 \end{figure}
-
-\FloatBarrier
 
 \subsection{Release Plan}
 \label{subsec:release_plan}
@@ -520,9 +513,7 @@ El Release Plan organiza los hitos de evolución del proyecto y no equivale a la
 	\end{minipage}
 \end{figure}
 
-El Release 3.0 aparece publicado sin actividades asociadas en Jira; su reconstrucción se apoya en ClickUp. El Release 6.0 permanecía sin publicar en la captura, con cierre previsto el 13 de diciembre de 2026.
-
-\FloatBarrier
+El Release 3.0 aparece publicado sin actividades asociadas en Jira; su reconstrucción se apoya en ClickUp.
 
 El \href{https://rhyzome.atlassian.net/projects/HU/versions/10002/tab/release-report-all-issues}{Release 6.0} permanece sin publicar, con inicio el 1 de noviembre y publicación prevista el 13 de diciembre de 2026 (Figura~\ref{fig:release6_estado_actual}). Su alcance comprende 31 puntos: 18 del Sprint 3 y 13 del Sprint 4. La publicación queda pendiente del cierre formal.
 
@@ -614,8 +605,6 @@ La Tabla~\ref{tab:distribucion_sprints} presenta el alcance final de los cuatro 
 	\notatabla{Elaboración propia a partir de los registros de Jira y los documentos de Sprint Planning consolidados en Confluence. Los valores entre paréntesis corresponden a las estimaciones individuales en puntos de historia. La consolidación comprende únicamente los sprints gestionados
 		en Jira y no incluye las iteraciones históricas desarrolladas en ClickUp.}
 \end{table}
-
-\FloatBarrier
 
 La Figura~\ref{fig:sprint4_estado_actual} muestra el Sprint 4 activo, con la HU-35 en curso, 13 puntos y un backlog sin actividades pendientes de asignación en el tablero mostrado. Este último dato no equivale al cierre de todas las historias.
 
@@ -767,17 +756,15 @@ $V_s$ es la suma de los puntos $p_i$ de las $n_s$ historias terminadas en el spr
 	\label{eq:velocidad_promedio}
 \end{equation}
 
-El cumplimiento se calcula respecto al alcance final, incluidas las incorporaciones:
+El cumplimiento se calcula respecto al alcance final del sprint, incluidas las incorporaciones y reestimaciones, y no respecto al compromiso inicial:
 
 \begin{equation}
 	C_s =
 	\frac{P_{\mathrm{completados},s}}
-	{P_{\mathrm{comprometidos},s}}
+	{P_{\mathrm{alcance\ final},s}}
 	\times 100
 	\label{eq:cumplimiento_sprint}
 \end{equation}
-
-\FloatBarrier
 
 \subsection{Resultados de velocidad}
 \label{subsec:resultados_velocidad}
@@ -847,14 +834,14 @@ La Tabla~\ref{tab:resultados_velocidad_sprints} presenta 72 de 85 puntos formalm
 	\label{eq:resultado_velocidad_promedio}
 \end{equation}
 
+Si se completa la HU-35, el cumplimiento global proyectado será:
+
 \begin{equation}
 	C_{\mathrm{total}} =
 	\frac{85}{85} \times 100
 	= 100\%
 	\label{eq:cumplimiento_total_sprints}
 \end{equation}
-
-\FloatBarrier
 
 \subsection{Análisis de capacidad y cumplimiento}
 \label{subsec:analisis_capacidad_cumplimiento}
@@ -877,8 +864,6 @@ Los gráficos Burndown comparan la reducción ideal del trabajo con la evolució
 \end{equation}
 
 Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando no existen registros temporales completos; no constituyen reproducciones exactas del historial diario de Jira.
-
-\FloatBarrier
 
 \subsection{Resultados por sprint}
 \label{subsec:resultados_burndown_sprints}
@@ -946,8 +931,6 @@ Los valores intermedios de las curvas son reconstrucciones ilustrativas cuando n
 	\end{minipage}
 	
 	\par\smallskip\footnotesize\textit{Nota.} Elaboración propia. Curvas ilustrativas; el Sprint 4 representa un cierre proyectado.\end{figure}
-
-\FloatBarrier
 
 \subsection{Análisis de desviaciones}
 \label{subsec:analisis_desviaciones_burndown}
@@ -1023,8 +1006,6 @@ El seguimiento se apoyó en Jira, Confluence y GitHub mediante registros individ
 	\end{tabularx}
 	\notatabla{Los enlaces corresponden a los registros internos del proyecto Rhyzome en Confluence. Su consulta puede requerir permisos de acceso.}
 \end{table}
-
-\FloatBarrier
 
 \subsection{Sprint Review}
 \label{subsec:sprint_review}
@@ -1127,8 +1108,6 @@ Las revisiones permitieron inspeccionar los incrementos y contrastarlos con los 
 	\end{tabularx}
 	\notatabla{Elaboración propia a partir de las evidencias identificadas en los documentos de Sprint Review del proyecto.}
 \end{table}
-
-\FloatBarrier
 
 \subsection{Sprint Retrospective}
 \label{subsec:sprint_retrospective}
@@ -1247,8 +1226,6 @@ Las retrospectivas identificaron fortalezas, dificultades y oportunidades de mej
 	\end{tabularx}
 	\notatabla{Elaboración propia a partir del plan de mejora continua documentado en la retrospectiva del Sprint 3. Los estados corresponden al momento de elaboración del registro y no necesariamente a su estado definitivo al cierre del proyecto.}
 \end{table}
-
-\FloatBarrier
 
 \subsection{Impedimentos y decisiones}
 \label{subsec:impedimentos_decisiones}
@@ -1512,8 +1489,6 @@ El desarrollo individual concentró las responsabilidades de planificación, imp
 	\notatabla{Elaboración propia. Las responsabilidades asociadas con Scrum corresponden a una adaptación metodológica al contexto individual del proyecto y no a una asignación formal de roles entre diferentes integrantes.}
 \end{table}
 
-\FloatBarrier
-
 \subsection{Herramientas de gestión y colaboración}
 \label{subsec:herramientas_gestion_colaboracion}
 
@@ -1570,11 +1545,10 @@ El desarrollo individual concentró las responsabilidades de planificación, imp
 
 Las herramientas facilitaron la conservación de evidencias y el control de versiones, aunque la integración entre Jira y GitHub no fue sistemática para todos los cambios.
 
-\par
-\phantomsection
+\subsection{Adaptación de Scrum al contexto académico}
 \label{subsec:adaptacion_scrum_contexto_academico}
 
 La adaptación de Scrum permitió organizar incrementos, inspeccionar resultados y ajustar prioridades conforme a los compromisos académicos \parencite{schwaber2020}. Sus limitaciones incluyen la concentración de responsabilidades, la documentación retrospectiva de parte del trabajo y la ausencia de evidencia de todos los eventos formales de un equipo Scrum.
 
-En conjunto, la gestión proporcionó una base de planificación y trazabilidad para la consolidación de Rhyzome V2 y su validación técnica. Los resultados de pruebas se desarrollan en el capítulo siguiente; el cierre académico definitivo queda condicionado a la verificación de la HU-35 y la publicación del Release 6.0.
+En conjunto, la gestión proporcionó una base de planificación y trazabilidad para la consolidación de Rhyzome y su validación técnica. Los resultados de pruebas se desarrollan en el capítulo siguiente; el cierre académico definitivo queda condicionado a la verificación de la HU-35 y la publicación del Release 6.0.
 \FloatBarrier
