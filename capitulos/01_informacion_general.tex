@@ -1,7 +1,11 @@
 \chapter{Información General del Proyecto}
 \label{cap:01_informacion_general}
 
-El presente capítulo proporciona una descripción general del proyecto \textbf{Rhyzome}, incluyendo su identificación, propósito, equipo de trabajo, organización de responsabilidades, acompañamiento académico y duración. Esta información permite contextualizar el desarrollo del proyecto y establecer las condiciones generales bajo las cuales se llevó a cabo.
+El presente capítulo describe la información general del
+proyecto \textbf{Rhyzome}, incluyendo su identificación,
+propósito, equipo de trabajo, distribución de responsabilidades,
+acompañamiento académico y duración, con el fin de contextualizar
+las condiciones bajo las cuales se desarrolló el proyecto.
 
 % ============================================================
 % 1.1. NOMBRE DEL PROYECTO
@@ -9,13 +13,40 @@ El presente capítulo proporciona una descripción general del proyecto \textbf{
 
 \section{Nombre del proyecto}
 
-El proyecto se denomina \textbf{Rhyzome --- Generador Procedural de Mapas 2D para Videojuegos}.
+El proyecto se denomina \textbf{Rhyzome -- Generador
+	Procedural de Mapas 2D para Videojuegos} y consiste en una
+aplicación web orientada a la generación procedural de
+escenarios bidimensionales mediante la integración de
+algoritmos procedurales y técnicas de aprendizaje automático
+(\textit{Machine Learning}). La aplicación permite generar
+cuatro tipos de escenarios: bosques, desiertos, ciudades
+y mazmorras, utilizando los algoritmos Perlin Noise y
+autómatas celulares. Adicionalmente, incorpora un componente
+inteligente que clasifica los mapas candidatos a partir de
+sus características estructurales y apoya la selección del
+escenario que mejor se ajusta al nivel de complejidad
+solicitado por el usuario.
 
-Rhyzome es una aplicación web orientada a la generación procedural de escenarios bidimensionales para videojuegos, mediante la integración de algoritmos de generación procedural y técnicas de aprendizaje automático (\textbf{Machine Learning}).
+La Figura~\ref{fig:ejemplos_mapas_rhyzome} presenta ejemplos
+de los cuatro tipos de escenarios generados mediante Rhyzome,
+correspondientes al nivel de complejidad medio.
 
-La solución permite generar diferentes tipos de escenarios, como bosques, desiertos, ciudades y mazmorras, utilizando algoritmos como Perlin Noise y Autómatas Celulares. Adicionalmente, incorpora un componente inteligente que analiza las características de los mapas generados y apoya su selección de acuerdo con niveles de complejidad definidos.
-
-El proyecto busca proporcionar una herramienta que facilite la creación y experimentación con escenarios bidimensionales, integrando generación procedural, evaluación de características y técnicas de inteligencia artificial.
+\begin{figure}[htbp]
+	\centering
+	\caption{Ejemplos de escenarios generados mediante Rhyzome}
+	\label{fig:ejemplos_mapas_rhyzome}
+	
+	\includegraphics[width=0.95\textwidth]
+	{imagenes/Mapas/ejemplos_mapas_rhyzome.png}
+	
+	\par\smallskip
+	\raggedright
+	\small
+	\singlespacing
+	\textit{Nota.} Elaboración propia a partir de los
+	escenarios generados mediante Rhyzome con un nivel
+	de complejidad medio.
+\end{figure}
 
 % ============================================================
 % 1.2. EQUIPO DE TRABAJO
@@ -23,69 +54,81 @@ El proyecto busca proporcionar una herramienta que facilite la creación y exper
 
 \section{Nombre del equipo de trabajo}
 
-El equipo de trabajo se identifica con el nombre de \textbf{Rhyzome}. El desarrollo del proyecto se realiza de manera individual en el marco del programa de maestría de la Universidad del Valle.
-
-El equipo está conformado por Christian Andrés Morales Mera, responsable de la planificación, diseño, implementación, validación y documentación del sistema.
-
-La ejecución del proyecto comprende actividades relacionadas con el desarrollo de software, la implementación de algoritmos procedurales, la experimentación con modelos de aprendizaje automático y la gestión de actividades mediante prácticas ágiles.
+El equipo de trabajo se identifica con el nombre de Rhyzome.
+El proyecto se desarrolló de manera individual en el marco
+del programa de maestría de la Universidad del Valle y estuvo
+a cargo de Christian Andrés Morales Mera, responsable de la
+planificación, diseño, implementación, validación y
+documentación del sistema. Estas responsabilidades
+comprendieron actividades de desarrollo de software,
+implementación de algoritmos procedurales, experimentación
+con modelos de aprendizaje automático y gestión del
+proyecto mediante prácticas ágiles.
 
 % ============================================================
 % 1.3. INTEGRANTES Y ROLES SCRUM
 % ============================================================
 
-\section{Integrantes y roles SCRUM}
+\section{Integrantes y roles Scrum}
 
-Para la organización y seguimiento del desarrollo se adoptan prácticas de la metodología  ágil Scrum, adaptadas a las características de un proyecto académico individual.
+Para la organización y seguimiento del desarrollo se
+adoptaron prácticas del marco de trabajo ágil Scrum,
+adaptadas a las características de un proyecto académico
+individual. Debido a que el proyecto contó con un único
+desarrollador, las responsabilidades asociadas a los roles
+de Scrum se concentraron en una misma persona, sin
+constituir un equipo Scrum tradicional.
 
-Debido a que el proyecto cuenta con un único desarrollador, las responsabilidades asociadas a los roles de Scrum se concentran en una misma persona, sin constituir un equipo Scrum tradicional.
-
-La Tabla~\ref{tab:roles_scrum} presenta la
-distribución de responsabilidades.
-
+La Tabla~\ref{tab:roles_scrum} presenta la distribución
+de las responsabilidades asumidas durante el desarrollo
+del proyecto.
 
 \begin{table}[htbp]
-    \centering
-
-    \caption{Roles y responsabilidades en Rhyzome}
-    \label{tab:roles_scrum}
-
-    \renewcommand{\arraystretch}{1.5}
-
-    \begin{tabularx}{\textwidth}{
-        |>{\raggedright\arraybackslash}p{3cm}|
-         >{\raggedright\arraybackslash}X|
-    }
-        \hline
-
-        \rowcolor{gray!15}
-        \textbf{Rol} &
-        \textbf{Responsabilidades} \\
-
-        \hline
-
-        \textbf{Product Owner} & Definir y priorizar los requerimientos, gestionar el Product Backlog y establecer los objetivos de cada entrega. \\
-
-        \hline
-
-        \textbf{Scrum Master} & Organizar las actividades de planificación, seguimiento y retrospectiva, identificando impedimentos y oportunidades de mejora. \\
-
-        \hline
-
-        \textbf{Developer} & Diseñar, implementar, integrar, probar y documentar los componentes del sistema, incluyendo frontend, backend y modelos de aprendizaje automático. \\
-
-        \hline
-
-    \end{tabularx}
-
-    \par\smallskip
-    \raggedright
-
-    \textit{Nota.} Las responsabilidades descritas son asumidas por Christian Andrés Morales Mera como adaptación de Scrum a un proyecto individual.
-
+	\centering
+	\caption{Roles y responsabilidades en Rhyzome}
+	\label{tab:roles_scrum}
+	
+	\estilotabla
+	
+	\begin{tabularx}{\textwidth}{|L{3cm}|Y|}
+		\hline
+		
+		\encabezadotabla
+		\textbf{Rol} &
+		\textbf{Responsabilidades} \\
+		\hline
+		
+		\textbf{Product Owner} &
+		Definir y priorizar los requerimientos, gestionar
+		el Product Backlog y establecer los objetivos
+		de cada entrega. \\
+		\hline
+		
+		\textbf{Scrum Master} &
+		Organizar las actividades de planificación,
+		seguimiento y retrospectiva, identificando
+		impedimentos y oportunidades de mejora. \\
+		\hline
+		
+		\textbf{Developer} &
+		Diseñar, implementar, integrar, probar y documentar
+		los componentes del sistema, incluyendo frontend,
+		backend y modelos de aprendizaje automático. \\
+		\hline
+		
+	\end{tabularx}
+	
+	\notatabla{Las responsabilidades descritas fueron
+		asumidas por Christian Andrés Morales Mera como
+		adaptación de Scrum a un proyecto individual.}
+	
 \end{table}
 
-
-La gestión de actividades se apoya en herramientas como Jira para la planificación y seguimiento de historias de usuario, GitHub para el control de versiones y la integración continua, y Confluence para la organización de documentación y evidencias del proyecto.
+La gestión de actividades se apoyó inicialmente en ClickUp
+y posteriormente en Jira para la planificación y seguimiento
+de historias de usuario, GitHub para el control de versiones
+y la integración continua, y Confluence para la organización
+de la documentación y las evidencias del proyecto.
 
 % ============================================================
 % 1.4. PROFESOR ASESOR
@@ -93,34 +136,114 @@ La gestión de actividades se apoya en herramientas como Jira para la planificac
 
 \section{Profesor asesor}
 
-El acompañamiento académico del proyecto está a cargo de la profesora \textbf{Deisy Chaves Sánchez}, de la Universidad del Valle.
-
-Su participación se enmarca en el proceso de orientación y seguimiento académico del trabajo integrador, contribuyendo a la revisión del avance del proyecto y los entregables establecidos en el contexto de la asignatura.
+El acompañamiento académico del proyecto está a cargo de
+la profesora Deisy Chaves, de la Universidad del Valle.
+Su participación se enmarca en el proceso de orientación
+y seguimiento académico del trabajo integrador, contribuyendo
+a la revisión del avance del proyecto y de los entregables
+establecidos en el contexto de las asignaturas.
 
 % ============================================================
 % 1.5. DURACIÓN TOTAL DEL PROYECTO
 % ============================================================
 
 \section{Duración total del proyecto}
+\label{sec:duracion_proyecto}
 
-El proyecto Rhyzome se desarrolla de manera progresiva a través de las actividades académicas y técnicas correspondientes al trabajo integrador.
+El proyecto Rhyzome se desarrolló durante los periodos
+académicos 2026-1 y 2026-6 de la Universidad del Valle,
+en el marco de los cursos Trabajo Integrador I (750134),
+Trabajo Integrador II (750128) y Trabajo Integrador III
+(750129), con una duración académica estimada de 36 semanas.
 
-Su ejecución contempla las etapas de planificación, análisis de requerimientos, diseño de arquitectura, implementación de algoritmos procedurales, desarrollo del componente inteligente, integración de la aplicación, pruebas, validación y documentación final.
+El primer periodo académico, comprendido entre febrero
+y junio de 2026, correspondió al curso Trabajo Integrador I,
+con una duración estimada de 18 semanas. El segundo periodo
+académico, comprendido entre el 24 de agosto y el 18 de
+diciembre de 2026, se distribuyó de manera consecutiva
+entre los cursos Trabajo Integrador II y Trabajo Integrador III,
+con una duración aproximada de nueve semanas para cada uno.
 
-La gestión del desarrollo se organiza mediante iteraciones y entregas incrementales, permitiendo incorporar mejoras funcionales y técnicas
-durante el ciclo de vida del proyecto.
+Durante estos periodos, el desarrollo se organizó mediante
+iteraciones y entregas incrementales, permitiendo evolucionar
+desde una primera versión de la aplicación hasta la
+consolidación de una segunda versión con una arquitectura
+que separa las responsabilidades del frontend y del backend
+e integra un componente de aprendizaje automático.
 
-\begin{description}
+La Tabla~\ref{tab:duracion_trabajos_integradores} presenta
+la distribución de las semanas de trabajo, las principales
+funcionalidades y entregables desarrollados, así como los
+puntos de historia registrados durante cada trabajo integrador.
 
-    \item[Fecha de inicio:]
-    Enero de 2026.
+\begin{table}[htbp]
+	\centering
+	\caption{Distribución de la ejecución del proyecto
+		por trabajo integrador}
+	\label{tab:duracion_trabajos_integradores}
+	
+	\estilotabla
+	
+	\begin{tabularx}{\textwidth}{
+			|L{3cm}|C{1.5cm}|Y|C{2cm}|}
+		\hline
+		
+		\encabezadotabla
+		\textbf{Curso} &
+		\textbf{Semanas} &
+		\textbf{Funcionalidades y entregables desarrollados} &
+		\textbf{Puntos de historia} \\
+		\hline
+		
+		Trabajo Integrador I &
+		18 &
+		Documentación inicial, planificación, diseño e
+		implementación de la primera versión de Rhyzome (V1). &
+		98 \\
+		\hline
+		
+		Trabajo Integrador II &
+		9 &
+		Consolidación del componente de aprendizaje automático,
+		rediseño arquitectónico e implementación de Rhyzome V2,
+		mediante la separación del frontend en React y del
+		backend en Python. &
+		119 \\
+		\hline
+		
+		Trabajo Integrador III &
+		9 &
+		Consolidación de la versión final de la aplicación,
+		integración de funcionalidades, pruebas, validación,
+		elaboración de manuales y documentación del informe
+		final del proyecto. &
+		31 \\
+		\hline
+		
+		\textbf{Total} &
+		\textbf{36} &
+		-- &
+		\textbf{248} \\
+		\hline
+		
+	\end{tabularx}
+	
+	\notatabla{Elaboración propia a partir de los registros
+		de gestión del proyecto en ClickUp y Jira.
+		Las semanas corresponden a una estimación de la
+		duración académica de cada curso y los puntos de
+		historia corresponden a los valores registrados
+		en las iteraciones de desarrollo.}
+	
+\end{table}
 
-    \item[Fecha de finalización:]
-    Diciembre de 2026.
+Durante Trabajo Integrador II se realizó la migración de
+la gestión del proyecto desde ClickUp hacia Jira, lo que
+implicó el reinicio de la numeración de los sprints.
+Este cambio permitió dar continuidad a la planificación
+y al seguimiento de las actividades del proyecto.
 
-    \item[Duración total:]
-    Aproximadamente 12 meses de desarrollo.
-
-\end{description}
-
-La planificación y el seguimiento de las iteraciones, los sprints y los releases se presentan en el Capítulo~\ref{cap:05_gestion_agil}.
+La planificación, ejecución y seguimiento de las iteraciones,
+así como los resultados obtenidos durante el desarrollo
+del proyecto, se describen a detalle en el
+Capítulo~\ref{cap:05_gestion_agil}.

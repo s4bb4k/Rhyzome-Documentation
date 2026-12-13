@@ -1,0 +1,78 @@
+@startuml
+title Almacenamiento y exportación de mapas - Rhyzome
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+
+skinparam activity {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    DiamondBackgroundColor #FFF2C6
+    DiamondBorderColor #D6B656
+    StartColor #15803D
+    EndColor #334155
+    RoundCorner 15
+}
+
+skinparam swimlane {
+    BorderColor #94A3B8
+    TitleFontStyle bold
+    TitleFontSize 14
+}
+
+|#D9E8FA|Frontend|
+start
+:Visualizar mapa y métricas;
+
+|#E0E5EE|Usuario|
+if (¿Guardar mapa?) then (Sí)
+
+    |Frontend|
+    :Solicitar almacenamiento;
+
+    |#FFF2C6|Supabase|
+    :Guardar mapa asociado al usuario;
+    :Retornar resultado;
+
+    |Frontend|
+    :Mostrar resultado del almacenamiento;
+
+else (No)
+endif
+
+|Usuario|
+if (¿Exportar mapa?) then (Sí)
+
+    :Seleccionar formato de exportación;
+
+    |Frontend|
+    if (¿Formato JSON?) then (Sí)
+        :Generar archivo JSON;
+    else (PNG)
+        :Generar archivo PNG;
+    endif
+
+    :Descargar archivo;
+
+else (No)
+endif
+
+|Usuario|
+:Finalizar operación;
+
+|Frontend|
+:Retornar al Dashboard;
+
+stop
+
+legend bottom
+|= Color |= Componente |
+|<#E0E5EE>   | Usuario |
+|<#D9E8FA>   | Frontend |
+|<#FFF2C6>   | Supabase |
+endlegend
+
+@enduml

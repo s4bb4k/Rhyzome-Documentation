@@ -1,62 +1,253 @@
 \chapter{Contexto y Justificación}
 \label{cap:02_contexto_justificacion}
 
-El desarrollo de videojuegos bidimensionales requiere la construcción de escenarios que integren elementos visuales, distribución espacial y condiciones que permitan la navegación e interacción del jugador.
+El desarrollo de videojuegos bidimensionales requiere la
+construcción de escenarios que integren elementos visuales,
+distribución espacial y condiciones que permitan la navegación
+e interacción del jugador. Una alternativa para apoyar este
+proceso es la generación procedural de contenido
+(\textit{Procedural Content Generation}, PCG), entendida como
+la creación de contenido mediante algoritmos, con un grado
+limitado o variable de intervención humana
+\parencite{shaker2016}.
 
-En este contexto, Rhyzome propone una solución basada en generación procedural de contenido (\textit{Procedural Content Generation}, PCG) \parencite{shaker2016}, complementada con técnicas de aprendizaje automático para apoyar la evaluación y selección de mapas.
-
-El proyecto busca facilitar la creación de escenarios bidimensionales mediante un sistema configurable que permita generar diferentes tipos de terrenos y analizar sus características estructurales.
+En este contexto, Rhyzome propone una aplicación web que
+integra técnicas de generación procedural y aprendizaje
+automático para facilitar la creación, evaluación y selección
+de escenarios bidimensionales, considerando sus características
+estructurales y los niveles de complejidad solicitados por
+el usuario.
 
 % ============================================================
 % 2.1. DESCRIPCIÓN DEL PROBLEMA O NECESIDAD
 % ============================================================
+
 \section{Descripción del problema o necesidad}
 
-La creación de mapas para videojuegos bidimensionales puede requerir un esfuerzo considerable de diseño, especialmente cuando es necesario producir múltiples escenarios con diferentes configuraciones, niveles de complejidad y características de navegación. El diseño manual implica definir la distribución de los elementos del escenario, establecer zonas transitables y obstáculos, mantener la coherencia espacial y comprobar que las características del mapa correspondan con los objetivos de la experiencia de juego. Estas actividades pueden dificultar la generación de múltiples alternativas durante las etapas de experimentación y prototipado.
+La creación de mapas para videojuegos bidimensionales puede
+requerir un esfuerzo considerable de diseño, especialmente
+cuando es necesario producir múltiples escenarios con
+diferentes configuraciones, niveles de complejidad y
+características de navegación. La generación procedural de
+contenido surge como una alternativa para reducir la necesidad
+de producir manualmente cada elemento y facilitar la
+exploración de diferentes configuraciones de contenido
+\parencite{shaker2016,togelius2011}.
 
-La generación procedural constituye una alternativa para automatizar parcialmente este proceso mediante algoritmos capaces de producir escenarios a partir de parámetros y reglas previamente definidos. Sin embargo, la generación automática no garantiza por sí misma que los escenarios obtenidos presenten características estructurales adecuadas, dado que pueden contener regiones aisladas, distribuciones poco equilibradas de obstáculos o niveles de complejidad diferentes de los esperados. Por esta razón, resulta necesario complementar la generación procedural con mecanismos que permitan analizar y evaluar las propiedades de los mapas obtenidos.
+El diseño manual de escenarios implica definir la distribución
+de sus elementos, establecer zonas transitables y obstáculos,
+mantener la coherencia espacial y verificar que las
+características del mapa correspondan con los objetivos de
+la experiencia de juego. Estas actividades pueden limitar
+la cantidad de alternativas que un desarrollador puede
+explorar durante las etapas de experimentación y prototipado.
 
-En respuesta a esta necesidad, Rhyzome integra algoritmos de generación procedural y modelos de aprendizaje automático con el propósito de apoyar la selección de escenarios a partir de características cuantificables. De esta manera, el problema abordado no se limita a la generación automática de mapas, sino que también comprende la evaluación de sus propiedades estructurales y la selección de resultados acordes con los parámetros y niveles de complejidad establecidos por el usuario. 
+La generación procedural permite automatizar parcialmente
+este proceso mediante algoritmos capaces de producir
+escenarios a partir de parámetros y reglas previamente
+definidos. Sin embargo, la generación automática de contenido
+no garantiza por sí misma que los resultados obtenidos
+satisfagan los criterios de calidad o las condiciones
+establecidas por el diseñador. Por esta razón, la evaluación
+del contenido constituye un aspecto relevante dentro de
+los enfoques de generación procedural
+\parencite{togelius2011}.
+
+En el contexto de Rhyzome, las características estructurales
+de un mapa corresponden a propiedades cuantificables
+relacionadas con su organización espacial. Entre ellas
+se encuentran:
+
+\begin{itemize}
+	
+	\item \textbf{Conectividad:} relación entre las regiones
+	transitables del escenario y la posibilidad de establecer
+	conexiones entre ellas.
+	
+	\item \textbf{Accesibilidad:} disponibilidad de espacios
+	que pueden ser alcanzados o recorridos dentro del mapa.
+	
+	\item \textbf{Densidad de obstáculos:} proporción de
+	elementos que restringen el desplazamiento respecto
+	al tamaño total del escenario.
+	
+	\item \textbf{Distribución espacial:} organización de
+	las regiones transitables y los obstáculos dentro
+	del mapa.
+	
+\end{itemize}
+
+Por ejemplo, un escenario generado automáticamente puede
+contener regiones aisladas que dificulten el desplazamiento,
+una concentración excesiva de obstáculos o una distribución
+espacial que no corresponda con el nivel de complejidad
+solicitado. Estos casos evidencian la necesidad de incorporar
+mecanismos adicionales para analizar los resultados de
+la generación procedural.
+
+En respuesta a esta necesidad, Rhyzome integra algoritmos
+de generación procedural, métricas estructurales y modelos
+de aprendizaje automático con el propósito de apoyar la
+clasificación y selección de escenarios. De esta manera,
+el problema abordado no se limita a la generación automática
+de mapas, sino que también comprende la evaluación de sus
+propiedades y la selección de resultados acordes con las
+condiciones establecidas por el usuario.
 
 % ============================================================
-% 2.2. CONTEXTO DE APLICACION
+% 2.2. CONTEXTO DE APLICACIÓN
 % ============================================================
 
 \section{Contexto de aplicación}
 
-Rhyzome se desarrolla en el ámbito de la creación de videojuegos bidimensionales, específicamente en los procesos de generación y experimentación con escenarios virtuales. La aplicación está orientada principalmente a desarrolladores independientes, estudiantes y personas interesadas en la creación de mapas para videojuegos que requieren herramientas capaces de facilitar la construcción de escenarios sin necesidad de diseñar manualmente cada una de sus estructuras. En este contexto, el sistema contempla la generación de cuatro tipos de escenarios:
+Rhyzome se desarrolla en el ámbito de la creación de
+videojuegos bidimensionales, específicamente en los procesos
+de generación, experimentación y prototipado de escenarios
+virtuales. La aplicación está orientada principalmente a
+desarrolladores independientes, estudiantes y personas
+interesadas en la creación de mapas para videojuegos que
+requieren herramientas de apoyo para explorar diferentes
+configuraciones espaciales sin diseñar manualmente cada
+uno de sus elementos.
+
+El proyecto contempla cuatro tipos de escenarios, seleccionados
+con el propósito de representar diferentes configuraciones
+espaciales y permitir la experimentación con distintos
+patrones de distribución de obstáculos y regiones transitables:
 
 \begin{itemize}
-    \item \textbf{Bosque:}
-    escenarios que representan entornos naturales mediante distribuciones espaciales generadas proceduralmente.
-
-    \item \textbf{Desierto:}
-    escenarios orientados a representar terrenos de características áridas.
-
-    \item \textbf{Ciudades:}
-    escenarios que incorporan distribuciones espaciales asociadas con entornos urbanos.
-
-    \item \textbf{Mazmorras:}
-    escenarios compuestos por espacios transitables, obstáculos y regiones conectadas.
+	
+	\item \textbf{Bosque:} representa entornos naturales
+	caracterizados por distribuciones irregulares de
+	vegetación, obstáculos y espacios abiertos.
+	
+	\item \textbf{Desierto:} representa terrenos áridos
+	que permiten explorar configuraciones con espacios
+	abiertos y diferentes concentraciones de obstáculos.
+	
+	\item \textbf{Ciudad:} representa entornos urbanos
+	mediante configuraciones espaciales asociadas con
+	estructuras, obstáculos y zonas de circulación.
+	
+	\item \textbf{Mazmorra:} representa escenarios cerrados
+	compuestos por regiones transitables y obstáculos,
+	en los cuales la conectividad y la accesibilidad
+	constituyen aspectos relevantes para su evaluación.
+	
 \end{itemize}
 
-Para la generación de estos escenarios, Rhyzome utiliza dos algoritmos principales: Perlin Noise \parencite{perlin1985}, empleado para la generación de bosques, desiertos y ciudades, y Autómatas Celulares \parencite{johnson2010}, utilizados para la construcción de mazmorras. La aplicación dispone de una interfaz web que permite configurar los parámetros de generación y visualizar los mapas obtenidos. Asimismo, incorpora un componente de aprendizaje automático que complementa el proceso de generación procedural mediante la evaluación de las características estructurales de los mapas y la selección de escenarios de acuerdo con los niveles de complejidad establecidos por el usuario.
+La selección de estos escenarios responde a una decisión
+de alcance del proyecto. Su diversidad permite analizar
+el comportamiento de los algoritmos procedurales y las
+métricas estructurales ante diferentes configuraciones,
+sin limitar la experimentación a un único tipo de terreno.
 
-El contexto de aplicación del proyecto corresponde principalmente al prototipado, la experimentación y el apoyo al diseño
-de escenarios bidimensionales.
+Para la generación de los escenarios, Rhyzome utiliza
+dos algoritmos principales: Perlin Noise y autómatas
+celulares. Perlin Noise permite obtener variaciones
+espaciales mediante funciones de ruido coherente
+\parencite{perlin1985}, por lo que se emplea en la
+generación de bosques, desiertos y ciudades. Por su
+parte, los autómatas celulares permiten modificar el
+estado de las celdas mediante reglas locales y han sido
+utilizados para la generación procedural de escenarios
+con características similares a cuevas
+\parencite{johnson2010}. En Rhyzome, este algoritmo se
+emplea para la construcción de mazmorras.
+
+La aplicación dispone de una interfaz web que permite
+configurar los parámetros de generación, visualizar los
+mapas obtenidos y consultar sus métricas estructurales.
+Asimismo, incorpora un componente de aprendizaje automático
+que permite clasificar los escenarios según tres niveles
+de complejidad: bajo, medio y alto.
+
+El alcance de Rhyzome se concentra en el apoyo al diseño,
+la experimentación y el prototipado de escenarios
+bidimensionales. Por tanto, la aplicación no pretende
+reemplazar un motor de videojuegos ni desarrollar una
+experiencia de juego completa, sino proporcionar una
+herramienta especializada en la generación y evaluación
+de mapas.
 
 % ============================================================
-% 2.3. JUSTIFICACION TECNICA Y SOCIAL DEL USO DE IA
+% 2.3. JUSTIFICACIÓN TÉCNICA Y SOCIAL DEL USO DE IA
 % ============================================================
 
 \section{Justificación técnica y social del uso de inteligencia artificial}
 
+La incorporación de inteligencia artificial en Rhyzome
+responde a la necesidad de complementar los algoritmos
+de generación procedural con mecanismos que permitan
+analizar y clasificar las características de los mapas
+producidos. La aplicación de técnicas de aprendizaje
+automático en el ámbito de la generación procedural
+también contempla actividades de análisis y evaluación
+del contenido, además de su generación
+\parencite{summerville2018}.
 
-La incorporación de inteligencia artificial en Rhyzome responde a la necesidad de complementar los algoritmos de generación procedural con mecanismos de evaluación que permitan analizar las características de los mapas producidos.
+\textbf{Justificación técnica.} Los algoritmos procedurales
+permiten generar diferentes configuraciones espaciales
+mediante parámetros como dimensiones, semillas y condiciones
+específicas de generación. No obstante, estos algoritmos
+no determinan necesariamente si los escenarios obtenidos
+corresponden con el nivel de complejidad esperado por
+el usuario.
 
-Desde una perspectiva técnica, los algoritmos procedurales permiten generar diferentes configuraciones espaciales mediante parámetros como dimensiones, semillas y condiciones específicas de generación. No obstante, estos algoritmos no determinan necesariamente si los escenarios generados corresponden con el nivel de complejidad esperado por el usuario. Por esta razón, Rhyzome incorpora modelos de aprendizaje automático supervisado que utilizan características estructurales de los mapas, como la accesibilidad, la conectividad, la densidad de obstáculos y la distribución de regiones transitables, para clasificar su nivel de complejidad y apoyar la selección de escenarios acordes con los parámetros establecidos. De esta manera, la inteligencia artificial no reemplaza los algoritmos procedurales, sino que complementa su funcionamiento mediante un proceso de evaluación y selección. Desde una perspectiva social y educativa, Rhyzome busca facilitar el acceso a herramientas de experimentación con generación procedural e inteligencia artificial, proporcionando un recurso de apoyo para estudiantes y desarrolladores interesados en comprender la relación entre los parámetros de generación, las características estructurales de los mapas y los resultados obtenidos. Asimismo, el proyecto permite explorar la aplicación de técnicas de aprendizaje automático en un contexto práctico de desarrollo de videojuegos.
+El aprendizaje automático supervisado permite construir
+modelos de clasificación a partir de observaciones
+previamente etiquetadas y sus características asociadas
+\parencite{james2023}. En Rhyzome, este enfoque se utiliza
+para establecer relaciones entre las propiedades
+estructurales de los mapas y las categorías de complejidad
+definidas durante la experimentación.
 
-La pertinencia de la solución radica, por tanto, en la integración de generación procedural, evaluación cuantitativa y aprendizaje automático dentro de una misma herramienta.
+El componente inteligente analiza características como
+la accesibilidad, la conectividad, la densidad de obstáculos
+y la distribución de regiones transitables para clasificar
+los mapas candidatos y apoyar la selección de aquellos
+que mejor se ajusten al nivel de complejidad solicitado.
+
+De esta manera, el aprendizaje automático no reemplaza
+los algoritmos procedurales ni genera directamente los
+escenarios. Su función consiste en complementar el proceso
+mediante la clasificación de los resultados y el apoyo
+a la selección de mapas.
+
+La complejidad considerada en Rhyzome corresponde a una
+caracterización estructural de los escenarios y no a una
+medición directa de la dificultad experimentada por un
+jugador, dado que esta última también depende de factores
+como las mecánicas de juego, los objetivos y las habilidades
+del usuario.
+
+\textbf{Justificación social y educativa.} Rhyzome busca
+facilitar el acceso a herramientas de experimentación con
+generación procedural e inteligencia artificial, proporcionando
+un recurso de apoyo para estudiantes, desarrolladores
+independientes y personas interesadas en la creación
+de videojuegos.
+
+La disponibilidad de una aplicación web permite explorar
+diferentes configuraciones de mapas sin requerir la
+implementación directa de los algoritmos por parte del
+usuario. Asimismo, la visualización de métricas y niveles
+de complejidad facilita la comprensión de la relación
+entre los parámetros de generación y las características
+estructurales de los escenarios obtenidos.
+
+Desde una perspectiva académica, el proyecto constituye
+un caso de aplicación práctica de técnicas de aprendizaje
+automático integradas en un sistema de software, permitiendo
+articular conocimientos relacionados con algoritmos,
+experimentación, desarrollo de aplicaciones y evaluación
+de resultados.
+
+La pertinencia de la solución radica, por tanto, en la
+integración de generación procedural, evaluación cuantitativa
+y aprendizaje automático dentro de una misma herramienta
+orientada al apoyo del diseño y la experimentación con
+escenarios bidimensionales.
 
 % ============================================================
 % 2.4. OBJETIVO GENERAL
@@ -64,25 +255,45 @@ La pertinencia de la solución radica, por tanto, en la integración de generaci
 
 \section{Objetivo general}
 
-Desarrollar una aplicación web para la generación procedural de mapas bidimensionales orientados a videojuegos, mediante la implementación de los algoritmos Perlin Noise y Autómatas Celulares y la integración de modelos de aprendizaje automático que permitan evaluar características estructurales y apoyar la selección de escenarios según niveles de complejidad definidos.
+Desarrollar una aplicación web para la generación procedural
+de mapas bidimensionales orientados a videojuegos, mediante
+la implementación de los algoritmos Perlin Noise y Autómatas
+Celulares y la integración de modelos de aprendizaje
+automático que permitan evaluar características estructurales
+y apoyar la selección de escenarios según niveles de
+complejidad definidos.
 
 % ============================================================
-% 2.5. OBJETIVOS ESPECIFICOS
+% 2.5. OBJETIVOS ESPECÍFICOS
 % ============================================================
 
 \section{Objetivos específicos}
 
 \begin{enumerate}
-
-    \item Diseñar e implementar algoritmos de generación procedural basados en Perlin Noise y Autómatas Celulares para producir diferentes tipos de escenarios bidimensionales.
-    
-    \item Definir e implementar métricas de evaluación que permitan caracterizar las propiedades estructurales de los mapas generados, considerando aspectos como accesibilidad, conectividad y distribución de obstáculos.
-    
-    \item Desarrollar y evaluar modelos de aprendizaje automático supervisado para clasificar los mapas según niveles de complejidad, utilizando conjuntos de datos experimentales y métricas de desempeño.
-
-    \item Integrar los algoritmos procedurales y el componente inteligente en una aplicación web que permita configurar parámetros, generar escenarios y visualizar los resultados obtenidos.
-
-    \item Validar el funcionamiento del sistema mediante pruebas funcionales, de integración y evaluación de resultados,     verificando el cumplimiento de los requerimientos establecidos.
-    
+	
+	\item Diseñar e implementar algoritmos de generación
+	procedural basados en Perlin Noise y Autómatas Celulares
+	para producir diferentes tipos de escenarios
+	bidimensionales.
+	
+	\item Definir e implementar métricas de evaluación
+	que permitan caracterizar las propiedades estructurales
+	de los mapas generados, considerando aspectos como
+	accesibilidad, conectividad y distribución de obstáculos.
+	
+	\item Desarrollar y evaluar modelos de aprendizaje
+	automático supervisado para clasificar los mapas según
+	niveles de complejidad, utilizando conjuntos de datos
+	experimentales y métricas de desempeño.
+	
+	\item Integrar los algoritmos procedurales y el componente
+	inteligente en una aplicación web que permita configurar
+	parámetros, generar escenarios y visualizar los
+	resultados obtenidos.
+	
+	\item Validar el funcionamiento del sistema mediante
+	pruebas funcionales, de integración y evaluación de
+	resultados, verificando el cumplimiento de los
+	requerimientos establecidos.
+	
 \end{enumerate}
-

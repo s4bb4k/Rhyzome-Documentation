@@ -1,17 +1,442 @@
 \chapter{Lecciones Aprendidas y Mejora Continua}
 \label{cap:08_lecciones}
 
+El desarrollo del proyecto Rhyzome constituyó una experiencia de aprendizaje que permitió integrar conocimientos de ingeniería de software, generación procedural, aprendizaje automático, gestión de proyectos y documentación técnica y académica.
+
+Durante la ejecución del proyecto se presentaron diferentes situaciones que requirieron ajustes en la planificación, la implementación y la organización de las actividades. Estas situaciones permitieron identificar oportunidades de mejora tanto en el sistema desarrollado como en el proceso utilizado para su construcción.
+
+Al tratarse de un proyecto de desarrollo individual, la experiencia también permitió reconocer la importancia de aplicar prácticas de planificación, seguimiento, documentación y validación, independientemente del tamaño del proyecto o del número de personas involucradas.
+
+En este capítulo se presentan las principales dificultades identificadas, los cambios realizados durante la ejecución del proyecto, las fortalezas y debilidades del proceso de desarrollo, las oportunidades de mejora del sistema y los aprendizajes personales y profesionales derivados de la experiencia.
+
+% ============================================================
 \section{Dificultades técnicas y organizativas}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:dificultades_tecnicas_organizativas}
 
+Durante el desarrollo de Rhyzome se presentaron dificultades asociadas con la integración de tecnologías, la configuración de los ambientes, la gestión de las actividades y la elaboración de la documentación del proyecto.
+
+Si bien los aspectos técnicos requirieron ajustes y actividades de validación, estos pudieron abordarse mediante prácticas habituales de desarrollo de software, investigación, experimentación y resolución de problemas.
+
+La principal dificultad identificada estuvo relacionada con la gestión documental, particularmente con la necesidad de mantener una relación coherente entre las actividades realizadas, las decisiones adoptadas, las evidencias recopiladas y los resultados presentados en el informe final.
+
+\subsection{Dificultades técnicas}
+
+La integración de algoritmos de generación procedural con modelos de aprendizaje automático representó uno de los principales retos técnicos del proyecto, debido a la necesidad de establecer mecanismos que permitieran generar, evaluar y clasificar mapas de manera consistente.
+
+Asimismo, fue necesario realizar ajustes relacionados con la compatibilidad de las dependencias, la integración entre el frontend y el backend, la configuración de los servicios de autenticación y el despliegue de la aplicación en ambientes de nube.
+
+Otro aspecto identificado correspondió a los tiempos de respuesta de la generación adaptativa, especialmente cuando se evaluaban múltiples candidatos para seleccionar un mapa asociado con un nivel de complejidad determinado.
+
+Estas situaciones fueron abordadas mediante actividades de análisis, pruebas, ajustes de configuración y optimización, permitiendo consolidar una versión funcional del prototipo.
+
+Las dificultades técnicas no representaron impedimentos definitivos para el desarrollo del sistema, sino situaciones propias de un proceso iterativo de construcción e integración de software.
+
+\subsection{Dificultades organizativas y documentales}
+
+La elaboración y consolidación de la documentación constituyó el principal desafío organizativo del proyecto.
+
+A diferencia de un desarrollo individual orientado exclusivamente a la implementación de funcionalidades, el contexto académico requirió mantener evidencias verificables de las actividades realizadas, justificar las decisiones técnicas y establecer una relación entre los objetivos, los requerimientos, la implementación y los resultados obtenidos.
+
+Esta necesidad implicó dedicar tiempo adicional a la organización de historias de usuario, registros de actividades, decisiones técnicas, pruebas, resultados experimentales y evidencias de despliegue.
+
+También fue necesario consolidar información distribuida entre diferentes herramientas y repositorios, procurando mantener la coherencia entre la documentación de gestión, el código fuente y el informe final.
+
+Como resultado de esta experiencia, se identificó que la documentación no debe considerarse únicamente una actividad posterior a la implementación, sino un componente transversal del ciclo de vida del software.
+
+La documentación incremental permite reducir el esfuerzo de reconstrucción de información, facilitar la recuperación de decisiones anteriores y mejorar la trazabilidad del proyecto.
+
+\subsection{Síntesis de las dificultades identificadas}
+
+En la Tabla~\ref{tab:dificultades_lecciones} se resumen las principales dificultades identificadas durante el desarrollo del proyecto, las acciones adoptadas y las lecciones derivadas de cada situación.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Dificultades identificadas y lecciones aprendidas}
+	\label{tab:dificultades_lecciones}
+	\small
+	\begin{tabular}{
+			|p{0.25\textwidth}
+			|p{0.30\textwidth}
+			|p{0.33\textwidth}|
+		}
+		\hline
+		\textbf{Dificultad} &
+		\textbf{Acción adoptada} &
+		\textbf{Lección aprendida} \\
+		\hline
+		
+		Integración de generación procedural y aprendizaje automático &
+		Separación de responsabilidades y validación de los
+		componentes del sistema. &
+		La integración de diferentes tecnologías requiere
+		contratos y responsabilidades claramente definidos. \\
+		\hline
+		
+		Compatibilidad de dependencias &
+		Revisión de versiones y configuración de los ambientes
+		de ejecución. &
+		El control de dependencias es fundamental para la
+		reproducibilidad del sistema. \\
+		\hline
+		
+		Rendimiento de la generación adaptativa &
+		Medición de tiempos de respuesta e incorporación de
+		optimizaciones. &
+		Las decisiones de optimización deben fundamentarse
+		en mediciones y resultados verificables. \\
+		\hline
+		
+		Restricciones de infraestructura &
+		Configuración y validación de los servicios de
+		despliegue utilizados. &
+		Las características del ambiente de ejecución deben
+		considerarse desde las etapas de diseño. \\
+		\hline
+		
+		Organización de actividades &
+		Revisión y reorganización de las historias de usuario
+		y actividades del proyecto. &
+		La planificación debe mantenerse actualizada durante
+		todo el proceso de desarrollo. \\
+		\hline
+		
+		Gestión documental &
+		Consolidación de evidencias, decisiones técnicas,
+		resultados y manuales del sistema. &
+		La documentación debe elaborarse de manera incremental
+		y formar parte del proceso de desarrollo. \\
+		\hline
+		
+	\end{tabular}
+	
+	\vspace{0.2cm}
+	{\footnotesize Fuente: elaboración propia.}
+\end{table}
+
+En términos generales, las dificultades identificadas permitieron reconocer que la construcción de una solución de software no depende exclusivamente de la capacidad de implementar funcionalidades, sino también de la organización, la planificación y la capacidad de comunicar y justificar las decisiones adoptadas.
+
+% ============================================================
 \section{Cambios en la planificación}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:cambios_planificacion}
 
-\section{Fortalezas y debilidades del equipo}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+La planificación del proyecto experimentó diferentes ajustes durante su ejecución, como consecuencia de los resultados obtenidos en las iteraciones, las necesidades identificadas durante la implementación y las actividades de validación del sistema.
 
+Estos cambios respondieron a la naturaleza iterativa del desarrollo y permitieron orientar los esfuerzos hacia la consolidación de una versión funcional del prototipo, manteniendo el propósito principal del proyecto.
+
+\subsection{Evolución del alcance funcional}
+
+Durante el desarrollo de Rhyzome fue necesario revisar y priorizar las funcionalidades del sistema, considerando su aporte a los objetivos del proyecto y el esfuerzo requerido para su implementación.
+
+La consolidación de la versión V2 permitió concentrar los esfuerzos en la generación procedural de mapas, la evaluación mediante métricas, la clasificación de complejidad y la generación adaptativa.
+
+De manera complementaria, se incorporaron ajustes relacionados con la autenticación, la protección de rutas, la presentación de los mapas y la consulta del historial de generación.
+
+La experiencia permitió reconocer la importancia de diferenciar las funcionalidades esenciales para el cumplimiento de los objetivos de aquellas que pueden incorporarse como mejoras posteriores.
+
+\subsection{Ajustes en la experiencia de usuario}
+
+Durante la evolución del frontend se identificó la necesidad de reorganizar la interfaz de generación de mapas, buscando facilitar la configuración de los parámetros y la interpretación de los resultados obtenidos.
+
+Esta decisión implicó incorporar actividades adicionales de rediseño y ajuste de los componentes visuales del sistema.
+
+El proceso permitió reconocer que la experiencia de usuario debe considerarse como parte integral del desarrollo y no únicamente como una actividad de presentación realizada al finalizar la implementación.
+
+\subsection{Reorganización de las actividades y entregables}
+
+La gestión del proyecto requirió ajustes en la organización de las historias de usuario, las actividades de desarrollo y los entregables asociados con cada iteración.
+
+La transición de ClickUp a Jira implicó reorganizar la información de seguimiento y consolidar los registros correspondientes a las actividades del proyecto.
+
+Asimismo, durante la elaboración del informe final se identificó la conveniencia de separar los manuales de instalación y configuración, usuario y mantenimiento técnico en documentos independientes.
+
+Esta decisión permitió organizar los entregables de acuerdo con su propósito y público objetivo, evitando incorporar información operativa excesivamente detallada dentro del informe académico.
+
+La reorganización de las actividades y los entregables evidenció la necesidad de mantener una planificación flexible, capaz de adaptarse a los cambios sin perder la trazabilidad ni la relación
+con los objetivos establecidos.
+
+% ============================================================
+\section{Fortalezas y debilidades del proceso de desarrollo}
+\label{sec:fortalezas_debilidades}
+
+Rhyzome fue desarrollado de manera individual, contando con el acompañamiento académico correspondiente al proceso de formación.
+
+Esta modalidad permitió asumir directamente las responsabilidades asociadas con el análisis, el diseño, la implementación, la experimentación, las pruebas, el despliegue y la documentación del sistema.
+
+El desarrollo individual presentó ventajas relacionadas con la autonomía y la toma de decisiones, pero también implicó desafíos asociados con la distribución del tiempo y la necesidad de atender simultáneamente diferentes áreas del proyecto.
+
+\subsection{Fortalezas identificadas}
+
+Una de las principales fortalezas correspondió a la experiencia previa en desarrollo de software, particularmente en la construcción de componentes backend y la integración de servicios.
+
+Esta experiencia facilitó la implementación de la arquitectura, la definición de responsabilidades entre componentes y la resolución de dificultades técnicas durante el desarrollo.
+
+También se identificó como fortaleza la capacidad de investigar e incorporar tecnologías y conocimientos relacionados con áreas diferentes al desarrollo tradicional de aplicaciones, como la generación procedural y el aprendizaje automático.
+
+El uso de repositorios independientes, herramientas de control de versiones, pruebas automatizadas y mecanismos de integración continua contribuyó a mantener una estructura organizada para la evolución del sistema.
+
+Finalmente, la capacidad de adaptar las decisiones técnicas y organizativas a las necesidades identificadas durante el proyecto permitió consolidar los diferentes componentes del prototipo.
+
+\subsection{Debilidades identificadas}
+
+La concentración de responsabilidades en un único desarrollador representó una de las principales limitaciones del proceso.
+
+La necesidad de atender actividades de implementación, experimentación, validación y documentación implicó distribuir el tiempo disponible entre tareas con diferentes niveles de complejidad y esfuerzo.
+
+Asimismo, se identificó una oportunidad de mejora en la documentación incremental de las actividades, debido a que parte de la información requirió procesos posteriores de organización y consolidación.
+
+Otra limitación estuvo relacionada con la disponibilidad de recursos de infraestructura, considerando que el prototipo fue desplegado mediante servicios con restricciones propias de los planes utilizados.
+
+Estas debilidades permitieron identificar aspectos que pueden mejorarse en futuros proyectos, especialmente en lo relacionado con la gestión del tiempo, la planificación de entregables y la incorporación temprana de actividades documentales.
+
+\subsection{Síntesis de fortalezas y debilidades}
+
+La Tabla~\ref{tab:fortalezas_debilidades} presenta una síntesis de las fortalezas y debilidades identificadas durante el proceso de desarrollo.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Fortalezas y debilidades del proceso de desarrollo}
+	\label{tab:fortalezas_debilidades}
+	\small
+	\begin{tabular}{
+			|p{0.43\textwidth}
+			|p{0.45\textwidth}|
+		}
+		\hline
+		\textbf{Fortalezas} &
+		\textbf{Debilidades} \\
+		\hline
+		
+		Experiencia previa en desarrollo de software. &
+		Concentración de responsabilidades en un único
+		desarrollador. \\
+		\hline
+		
+		Capacidad de investigación y aprendizaje autónomo. &
+		Distribución del tiempo entre actividades técnicas,
+		experimentales y documentales. \\
+		\hline
+		
+		Aplicación de prácticas de arquitectura y control
+		de versiones. &
+		Necesidad de fortalecer la documentación incremental. \\
+		\hline
+		
+		Capacidad de adaptación frente a cambios técnicos
+		y funcionales. &
+		Esfuerzo adicional para consolidar información y
+		evidencias de diferentes fuentes. \\
+		\hline
+		
+		Incorporación de pruebas automatizadas y mecanismos
+		de integración continua. &
+		Restricciones de los recursos de infraestructura
+		utilizados para el despliegue. \\
+		\hline
+		
+		Autonomía en la toma de decisiones y ejecución
+		de actividades. &
+		Capacidad limitada para ejecutar simultáneamente
+		diferentes actividades del proyecto. \\
+		\hline
+		
+	\end{tabular}
+	
+	\vspace{0.2cm}
+	{\footnotesize Fuente: elaboración propia.}
+\end{table}
+
+El análisis realizado permite reconocer que las prácticas de ingeniería de software y gestión de proyectos también resultan pertinentes en iniciativas individuales, debido a que contribuyen a mejorar la organización, la mantenibilidad y la continuidad del desarrollo.
+
+% ============================================================
 \section{Proyecciones de mejora del sistema}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:proyecciones_mejora}
 
+La versión V2 de Rhyzome constituye un prototipo funcional orientado a la generación procedural de mapas bidimensionales y a la aplicación de técnicas de aprendizaje automático para la clasificación de complejidad y la generación adaptativa.
+
+Sin embargo, durante su desarrollo se identificaron diferentes oportunidades de mejora que podrían considerarse en futuras iteraciones del sistema.
+
+Estas oportunidades no constituyen compromisos de implementación dentro del alcance actual del proyecto, sino posibles líneas de evolución técnica, funcional y experimental.
+
+\subsection{Optimización del rendimiento}
+
+Una de las principales oportunidades de mejora corresponde a la optimización del proceso de generación adaptativa, debido a que este requiere generar y evaluar múltiples mapas candidatos antes de seleccionar un resultado.
+
+Aunque se incorporaron optimizaciones durante el desarrollo, futuras iteraciones podrían explorar mecanismos de procesamiento paralelo, estrategias de selección de candidatos y mejoras en los algoritmos utilizados para calcular las métricas.
+
+También sería pertinente ampliar las pruebas de rendimiento considerando diferentes dimensiones de mapas, cantidades de candidatos y configuraciones de infraestructura.
+
+\subsection{Evolución del componente de aprendizaje automático}
+
+El componente de aprendizaje automático podría evolucionar mediante la evaluación de nuevas características descriptivas, estrategias de clasificación y modelos que permitan mejorar la identificación de los niveles de complejidad.
+
+Adicionalmente, sería posible ampliar la diversidad del conjunto de datos y analizar el comportamiento de los modelos frente a configuraciones diferentes de aquellas consideradas durante el entrenamiento.
+
+Estas actividades permitirían estudiar la capacidad de generalización de los modelos y fortalecer la evaluación experimental del sistema.
+
+\subsection{Ampliación de las capacidades de generación procedural}
+
+La arquitectura del sistema permite considerar la incorporación de nuevos algoritmos de generación procedural y tipos de terreno.
+
+Entre las posibles alternativas se encuentran la generación de estructuras mediante particionamiento espacial, la incorporación de nuevos mecanismos de distribución de elementos y la combinación de diferentes técnicas de generación.
+
+Estas alternativas podrían ampliar la diversidad de los mapas obtenidos y permitir la exploración de nuevos escenarios de aplicación.
+
+\subsection{Experiencia de usuario e interoperabilidad}
+
+La evolución del sistema también podría contemplar mejoras relacionadas con la interacción de los usuarios, la visualización de métricas y la configuración de los parámetros de generación.
+
+Las observaciones obtenidas mediante actividades de evaluación de usabilidad pueden constituir un insumo para priorizar futuros ajustes en la interfaz.
+
+Otra oportunidad de mejora corresponde a la incorporación de mecanismos de exportación de mapas hacia formatos compatibles con herramientas y motores de desarrollo de videojuegos.
+
+Esta funcionalidad permitiría ampliar las posibilidades de utilización de los mapas generados en escenarios externos al prototipo.
+
+\subsection{Infraestructura y mantenimiento}
+
+Desde la perspectiva de infraestructura, futuras iteraciones podrían evaluar alternativas de despliegue que proporcionen mayores recursos computacionales y reduzcan los tiempos asociados con la disponibilidad inicial de los servicios.
+
+Asimismo, sería pertinente incorporar mecanismos de observabilidad que permitan realizar un seguimiento más detallado del comportamiento del sistema, identificar errores y analizar el rendimiento de los componentes.
+
+Estas mejoras contribuirían a facilitar las actividades de mantenimiento y evolución del prototipo.
+
+\subsection{Priorización de las oportunidades de mejora}
+
+La Tabla~\ref{tab:proyecciones_mejora} presenta una priorización preliminar de las oportunidades de mejora, considerando su posible aporte al funcionamiento, la usabilidad y la evolución del sistema.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Proyecciones de mejora del sistema Rhyzome}
+	\label{tab:proyecciones_mejora}
+	\small
+	\begin{tabular}{
+			|p{0.22\textwidth}
+			|p{0.50\textwidth}
+			|p{0.15\textwidth}|
+		}
+		\hline
+		\textbf{Área} &
+		\textbf{Oportunidad de mejora} &
+		\textbf{Prioridad} \\
+		\hline
+		
+		Rendimiento &
+		Optimización de la generación adaptativa y del
+		procesamiento de mapas candidatos. &
+		Alta \\
+		\hline
+		
+		Experiencia de usuario &
+		Incorporación de mejoras derivadas de las
+		evaluaciones de usabilidad. &
+		Alta \\
+		\hline
+		
+		Aprendizaje automático &
+		Evaluación de nuevas características, modelos
+		y estrategias de clasificación. &
+		Media \\
+		\hline
+		
+		Experimentación &
+		Ampliación de la diversidad del conjunto de datos
+		y evaluación de la capacidad de generalización. &
+		Media \\
+		\hline
+		
+		Generación procedural &
+		Incorporación de nuevos algoritmos y tipos
+		de terreno. &
+		Media \\
+		\hline
+		
+		Interoperabilidad &
+		Exportación de mapas a formatos compatibles
+		con motores de videojuegos. &
+		Media \\
+		\hline
+		
+		Infraestructura &
+		Evaluación de alternativas de despliegue con
+		mayores recursos computacionales. &
+		Media \\
+		\hline
+		
+		Mantenimiento &
+		Incorporación de mecanismos de observabilidad
+		y seguimiento del comportamiento del sistema. &
+		Media \\
+		\hline
+		
+	\end{tabular}
+	
+	\vspace{0.2cm}
+	{\footnotesize Fuente: elaboración propia.}
+\end{table}
+
+La priorización presentada tiene un carácter orientativo y podría modificarse de acuerdo con las necesidades de futuros usuarios, los recursos disponibles y los objetivos establecidos para nuevas versiones del sistema.
+
+% ============================================================
 \section{Aprendizajes personales y profesionales}
-\pendiente{Desarrollar este apartado con metodología, resultados, decisiones y evidencias verificables.}
+\label{sec:aprendizajes_personales_profesionales}
+
+El desarrollo de Rhyzome permitió fortalecer conocimientos técnicos y adquirir una perspectiva más amplia sobre los procesos asociados con la construcción de soluciones de software.
+
+Más allá de la implementación del prototipo, la experiencia permitió reconocer la importancia de incorporar prácticas de organización, planificación, documentación y validación como elementos fundamentales del desarrollo.
+
+\subsection{Aprendizajes personales}
+
+Desde una perspectiva personal, uno de los principales aprendizajes correspondió al reconocimiento de la importancia de trabajar de manera organizada y planificada, incluso cuando se trata de proyectos de iniciativa individual.
+
+Habitualmente, el desarrollo de proyectos personales puede estar orientado principalmente a la implementación de funcionalidades, mediante un proceso flexible en el que las actividades se definen conforme surgen nuevas necesidades o ideas.
+
+Si bien esta forma de trabajo permite avanzar rápidamente en determinadas etapas, también puede dificultar el seguimiento de las actividades, la recuperación de decisiones anteriores y la identificación del estado real del proyecto.
+
+La experiencia adquirida durante el desarrollo de Rhyzome permitió comprender que la planificación no debe considerarse una práctica exclusiva de proyectos empresariales o de equipos conformados por múltiples desarrolladores.
+
+Por el contrario, su aplicación en proyectos individuales contribuye a establecer objetivos claros, organizar las actividades, identificar prioridades y mantener una visión general del progreso alcanzado.
+
+De igual manera, la documentación permitió reconocer el valor de registrar no solamente los resultados obtenidos, sino también las razones que fundamentan las decisiones adoptadas durante el desarrollo.
+
+Este aprendizaje representa un cambio en la perspectiva personal sobre la construcción de software, al incorporar la organización y la documentación como prácticas que aportan valor al proyecto y facilitan su continuidad, independientemente de su tamaño o propósito.
+
+\subsection{Aprendizajes profesionales}
+
+Desde la perspectiva profesional, el proyecto permitió ampliar los conocimientos relacionados con la aplicación del aprendizaje automático dentro del desarrollo de soluciones de software.
+
+La experiencia previa en desarrollo de aplicaciones constituyó una base para la implementación de los componentes del sistema. Sin embargo, la incorporación de modelos de aprendizaje automático requirió comprender aspectos adicionales relacionados con la preparación de datos, la selección de características, el entrenamiento, la evaluación y la integración de los modelos.
+
+Este proceso permitió reconocer que la incorporación de aprendizaje automático en una aplicación no se limita al entrenamiento de un modelo, sino que requiere considerar su relación con los demás componentes del sistema, las características de los datos, la reproducibilidad de los resultados y las condiciones del ambiente de ejecución.
+
+Asimismo, se adquirieron conocimientos sobre herramientas y prácticas que pueden incorporarse al ejercicio profesional cotidiano, particularmente en actividades relacionadas con la gestión de proyectos, la automatización de pruebas, la integración continua, el despliegue de aplicaciones y la documentación de decisiones técnicas.
+
+El proyecto también permitió fortalecer la capacidad de analizar problemas desde una perspectiva experimental, en la que las decisiones pueden fundamentarse mediante métricas, pruebas y resultados verificables, en lugar de depender exclusivamente de apreciaciones derivadas de la implementación.
+
+Estos conocimientos complementan la experiencia profesional en desarrollo de software y proporcionan elementos para abordar futuros proyectos que requieran integrar técnicas de inteligencia artificial con soluciones de ingeniería de software.
+
+\subsection{Aplicación de los aprendizajes en futuros proyectos}
+
+Los aprendizajes obtenidos durante el desarrollo de Rhyzome pueden trasladarse tanto a iniciativas personales como a proyectos desarrollados en contextos profesionales.
+
+Entre las prácticas que se considera pertinente incorporar en futuros desarrollos se encuentran:
+
+\begin{itemize}
+	
+	\item Establecer objetivos y alcances antes de iniciar la implementación de funcionalidades.
+	
+	\item Mantener una planificación proporcional al tamaño	y las características del proyecto.
+	
+	\item Documentar las decisiones técnicas y las evidencias de manera incremental.
+	
+	\item Incorporar actividades de validación y pruebas durante las diferentes etapas del desarrollo.
+	
+	\item Evaluar las alternativas tecnológicas mediante criterios técnicos y resultados verificables.
+	
+	\item Considerar los requisitos de reproducibilidad, mantenimiento y despliegue desde las etapas iniciales.
+	
+	\item Explorar la aplicación de técnicas de aprendizaje automático cuando estas aporten valor a la solución del problema identificado.
+	
+\end{itemize}
+
+En conjunto, la experiencia permitió comprender que la calidad de un proyecto de software no depende únicamente de las funcionalidades implementadas, sino también del proceso mediante el cual estas son planificadas, construidas, evaluadas y documentadas.
+
+Rhyzome representó, por tanto, una oportunidad para fortalecer las competencias técnicas adquiridas durante la formación académica y complementar la experiencia profesional mediante una perspectiva más organizada, documentada y orientada a la mejora continua.

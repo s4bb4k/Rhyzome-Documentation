@@ -1,0 +1,90 @@
+@startuml
+title Consulta de mapas y cierre de sesión - Rhyzome
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+
+skinparam activity {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    DiamondBackgroundColor #FFF2C6
+    DiamondBorderColor #D6B656
+    StartColor #15803D
+    EndColor #334155
+    RoundCorner 15
+}
+
+skinparam swimlane {
+    BorderColor #94A3B8
+    TitleFontStyle bold
+    TitleFontSize 14
+}
+
+|#E0E5EE|Usuario|
+start
+
+repeat
+
+    |Usuario|
+    :Seleccionar operación;
+
+    if (¿Consultar mapas almacenados?) then (Sí)
+
+        |#D9E8FA|Frontend|
+        :Solicitar mapas almacenados;
+
+        |#FFF2C6|Supabase|
+        :Consultar mapas asociados al usuario;
+        :Retornar listado de mapas;
+
+        |Frontend|
+        :Mostrar listado de mapas;
+
+        |Usuario|
+        :Seleccionar mapa;
+
+        |Frontend|
+        :Visualizar mapa seleccionado;
+
+    else (No)
+
+        |Usuario|
+        :Seleccionar otra operación;
+
+        |Frontend|
+        :Acceder a funcionalidad correspondiente;
+
+    endif
+
+    |Usuario|
+
+repeat while (¿Realizar otra operación?) is (Sí)
+->No;
+
+|Usuario|
+:Cerrar sesión;
+
+|Frontend|
+:Solicitar cierre de sesión;
+
+|Supabase|
+:Finalizar sesión activa;
+
+|Frontend|
+:Limpiar estado de autenticación;
+:Redirigir al inicio de sesión;
+
+|Usuario|
+stop
+
+legend bottom
+|= Color |= Componente |
+|<#E0E5EE>   | Usuario |
+|<#D9E8FA>   | Frontend |
+|<#FFF2C6>   | Supabase |
+endlegend
+
+@enduml
